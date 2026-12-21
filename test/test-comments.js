@@ -91,6 +91,11 @@ wb.xlsx
         ],
       };
 
+      sheet.getCell('C3').comment = {
+        texts: ['This\nIs\nA\nComment\nThat\nNeed\nA\nLargeBox'],
+        autoShape: true,
+      };
+
       // sheet.getCell('D2').value = 'Zoo';
       // sheet.getCell('D2').comment = 'Plain Text Comment';
     });
