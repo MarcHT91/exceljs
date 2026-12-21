@@ -18,6 +18,7 @@ export declare enum DocumentType {
 export const enum PaperSize {
 	Legal = 5,
 	Executive = 7,
+	A3 = 8,
 	A4 = 9,
 	A5 = 11,
 	B5 = 13,
@@ -299,6 +300,7 @@ export interface Style {
 	protection: Partial<Protection>;
 	border: Partial<Borders>;
 	fill: Fill;
+	quotePrefix: boolean;
 }
 
 export type DataValidationOperator =
@@ -658,6 +660,7 @@ export interface Column {
 	font?: Partial<Font>;
 	alignment?: Partial<Alignment>;
 	protection?: Partial<Protection>;
+	quotePrefix?: boolean;
 
 	toString(): string
 	equivalentTo(other: Column): boolean

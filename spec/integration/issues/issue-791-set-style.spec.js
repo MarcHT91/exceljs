@@ -13,7 +13,9 @@ describe('github issues', () => {
           );
           const b2 = sheet.getCell('B2');
           b2.font = {...b2.font, color: {argb: 'FFFFAA00'}};
-          expect(sheet.getCell('B2').style).to.be.equal(
+          // exceljs/exceljs#2781: direct style setters clone the style object,
+          // so modifying B2 no longer affects D5 (the issue #791 bug)
+          expect(sheet.getCell('B2').style).to.not.be.equal(
             sheet.getCell('D5').style
           );
 
@@ -38,7 +40,9 @@ describe('github issues', () => {
             pattern: 'solid',
             fgColor: {argb: 'FF789ABC'},
           };
-          expect(sheet.getCell('G2').style).to.be.equal(
+          // exceljs/exceljs#2781: direct style setters clone the style object,
+          // so modifying G2 no longer affects I9 (the issue #791 bug)
+          expect(sheet.getCell('G2').style).to.not.be.equal(
             sheet.getCell('I9').style
           );
 
