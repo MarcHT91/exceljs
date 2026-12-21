@@ -16,4 +16,4 @@ if (!supportedNode) {
   );
 }
 
-module.exports = require('./lib/exceljs.nodejs.js');
+module.exports = require('./lib/exceljs.nodejs');

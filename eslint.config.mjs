@@ -31,7 +31,7 @@ const rules = {
   'no-unassigned-vars': 'off',
   'no-useless-assignment': 'off',
   'no-continue': 'off',
-  'no-mixed-operators': ['error', {allowSamePrecedence: true}],
+  'no-mixed-operators': 'off',
   'no-multi-assign': 'off',
   'no-param-reassign': 'off',
   'no-path-concat': 'off',
