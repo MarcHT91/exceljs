@@ -137,7 +137,12 @@ describe('WorkbookReader', () => {
         this.timeout(20000);
         const workbook = new ExcelJS.Workbook();
         workbook.xlsx
-            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx') )
+            // extra-large.xlsx declares a 153MB uncompressed sheet1.xml, above the
+            // 128MB per-entry default of the PR #3085 decompression guard, so this
+            // legitimate large file needs the documented override.
+            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx'), {
+              maxEntryUncompressedSize: 256 * 1024 * 1024,
+            })
             .then(
                 result => {
                   expect(result._worksheets[1]._rows.length).to.equal(512781);
