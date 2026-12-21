@@ -287,10 +287,7 @@ describe('WorksheetWriter', () => {
       ws.columns = [{key: 'id'}, {key: 'name'}];
       ws.addRow([1, 'First']).commit();
 
-      const [second, third] = ws.addRows([
-        [2, 'Second'],
-        {id: 3, name: 'Third'},
-      ]);
+      const [second, third] = ws.addRows([[2, 'Second'], {id: 3, name: 'Third'}]);
       expect(second.number).to.equal(2);
       expect(third.number).to.equal(3);
       second.getCell('name').value = 'Updated';
