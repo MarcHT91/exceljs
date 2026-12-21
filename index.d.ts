@@ -524,7 +524,7 @@ export interface RowModel {
 export interface Row extends Style {
 	readonly worksheet: Worksheet;
 	readonly hasValues: boolean;
-	readonly dimensions: number;
+	readonly dimensions: { min: number; max: number } | null;
 	model: Partial<RowModel> | null;
 	/**
 	 * Set a specific row height
@@ -539,7 +539,6 @@ export interface Row extends Style {
 	/**
 	 * Get a row as a sparse array
 	 */
-	// readonly values: CellValue[];
 	values: CellValue[];
 
 	/**
@@ -635,7 +634,7 @@ export interface Column {
 	/**
 	 * The cell values in the column
 	 */
-	values: CellValue;
+	values: CellValue[];
 
 	/**
 	 * Column letter key
@@ -913,19 +912,77 @@ export class Anchor implements IAnchor {
 
 	constructor(model?: IAnchor | object);
 }
-export interface ImageRange {
+export interface DrawingRange {
 	tl: Anchor;
 	br: Anchor;
 }
 
-export interface ImagePosition {
+export interface DrawingPosition {
 	tl: { col: number; row: number };
 	ext: { width: number; height: number };
 }
 
-export interface ImageHyperlinkValue {
+export interface DrawingHyperlinkValue {
 	hyperlink: string;
 	tooltip?: string;
+}
+
+export interface ShapeProps {
+	/**
+	 * Defined as DocumentFormat.OpenXml.Drawing.ShapeTypeValues in Open API Spec.
+	 * See https://learn.microsoft.com/ja-jp/dotnet/api/documentformat.openxml.drawing.shapetypevalues
+	 */
+	type: string;
+	rotation?: number;
+	horizontalFlip?: boolean;
+	verticalFlip?: boolean;
+	fill?: ShapeFill;
+	outline?: ShapeOutline;
+	textBody?: ShapeTextBody;
+}
+
+export type ShapeFill = {
+	type: 'solid',
+	color: { theme?: string, rgb?: string }
+}
+
+export interface ShapeArrowEnd {
+	type?: 'triangle' | 'arrow' | 'stealth' | 'diamond' | 'oval';
+	length?: 'lg' | 'med' | 'sm';
+	width?: 'lg' | 'med' | 'sm';
+}
+
+export type ShapeOutline = {
+	weight?: number,
+	color?: { theme?: string, rgb?: string },
+	dash?: 'solid' | 'sysDot' | 'sysDash' | 'dash' | 'dashDot' | 'lgDash' | 'lgDashDot' | 'lgDashDotDot',
+	arrow?: {
+		head?: ShapeArrowEnd,
+		tail?: ShapeArrowEnd
+	}
+}
+
+export type ShapeTextBody = {
+	paragraphs: ShapeParagraph[],
+	vertAlign?: 't' | 'ctr' | 'b',
+}
+
+export type ShapeParagraph = {
+	runs: ShapeRun[],
+	alignment?: 'l' | 'ctr' | 'r',
+}
+
+export type ShapeRun = {
+	text: string,
+	font?: Partial<ShapeRunFont>,
+}
+
+export type ShapeRunFont = {
+	size: number,
+	color: { theme?: string, rgb?: string },
+	bold: boolean,
+	italic: boolean,
+	underline: 'sng' | 'dbl' | 'none',
 }
 
 export interface Range extends Location {
@@ -982,6 +1039,23 @@ export interface RowBreak {
 	man: number;
 }
 
+/**
+ * @see {@link Media}
+ */
+export interface WorksheetMedia {
+	type: 'image' | 'background'; // image, background
+	hyperlinks?: string;
+	imageId: number;
+	range:
+		| string
+		| ({ editAs?: string } & DrawingRange & {
+				hyperlinks?: DrawingHyperlinkValue;
+			})
+		| ({ editAs?: string } & DrawingPosition & {
+				hyperlinks?: DrawingHyperlinkValue;
+			});
+}
+
 export interface WorksheetModel {
 	id: number;
 	name: string;
@@ -992,7 +1066,7 @@ export interface WorksheetModel {
 	rowBreaks: RowBreak[];
 	views: WorksheetView[];
 	autoFilter: AutoFilter;
-	media: Media[];
+	media: WorksheetMedia[];
 	merges: Range['range'][];
 }
 export type WorksheetState = 'visible' | 'hidden' | 'veryHidden';
@@ -1079,13 +1153,14 @@ export interface DataBarRuleType extends ConditionalFormattingBaseRule {
 	axisPosition?: 'auto' | 'middle' | 'none';
 	direction?: 'context' | 'leftToRight' | 'rightToLeft';
 	cfvo?: Cvfo[];
+	color?: Partial<Color>;
 }
 
 export type ConditionalFormattingRule = ExpressionRuleType | CellIsRuleType | Top10RuleType | AboveAverageRuleType | ColorScaleRuleType | IconSetRuleType
 	| ContainsTextRuleType | TimePeriodRuleType | DataBarRuleType;
 
 
-export type RowValues = CellValue[] | { [key: string]: CellValue } | undefined | null; 
+export type RowValues = CellValue[] | { [key: string]: CellValue } | undefined | null;
 
 export interface ConditionalFormattingOptions {
 	ref: string;
@@ -1343,12 +1418,12 @@ export interface Worksheet {
 	 * Using the image id from `Workbook.addImage`,
 	 * embed an image within the worksheet to cover a range
 	 */
-	addImage(imageId: number, range: string | { editAs?: string; } & ImageRange & { hyperlinks?: ImageHyperlinkValue } | { editAs?: string; } & ImagePosition & { hyperlinks?: ImageHyperlinkValue }): void;
+	addImage(imageId: number, range: string | { editAs?: string; } & DrawingRange & { hyperlinks?: DrawingHyperlinkValue } | { editAs?: string; } & DrawingPosition & { hyperlinks?: DrawingHyperlinkValue }): void;
 
 	getImages(): Array<{
 		type: 'image',
-		imageId: string;
-		range: ImageRange;
+		imageId: string,
+		range: DrawingRange,
 	}>;
 
 	/**
@@ -1356,6 +1431,12 @@ export interface Worksheet {
 	 */
 	addHFImage(imageId: number, options: { id: string, width: string, height: string }): void
 
+	addShape(props: ShapeProps, range: string | { editAs?: string; } & DrawingRange | { editAs?: string; } & DrawingPosition, hyperlinks?: DrawingHyperlinkValue ): void;
+
+	getShapes(): Array<{
+		props: ShapeProps,
+		range: DrawingRange,
+	}>
 
 	commit(): Promise<void>;
 
@@ -1364,7 +1445,8 @@ export interface Worksheet {
 	/**
 	 * Worksheet protection
 	 */
-	protect(password: string, options: Partial<WorksheetProtection>): Promise<void>;
+	protect(password?: string, options?: Partial<WorksheetProtection>): Promise<void>;
+
 	unprotect(): void;
 
 	/**
@@ -1625,7 +1707,7 @@ export interface Csv {
 }
 
 export interface Media {
-	type: string;	// image,background
+	type: 'image' | 'background';	// image,background
 	name: string;
 	extension: string;
 	buffer: Buffer;
@@ -1691,6 +1773,17 @@ export interface DefinedNames {
 	model: DefinedNamesModel;
 }
 
+/**
+ * @see {@link Media}
+ */
+export interface WorkbookMedia extends Omit<Media, 'buffer'> {
+	type: 'image' | 'background'; // image, background
+	name: string;
+	extension: string;
+	buffer: Uint8Array;
+	index: number;
+}
+
 export interface WorkbookModel {
 	creator: string;
 	lastModifiedBy: string;
@@ -1713,7 +1806,7 @@ export interface WorkbookModel {
 	revision: Date;
 	contentStatus: string;
 	themes: string[];
-	media: Media[];
+	media: WorkbookModel[];
 }
 
 export class Workbook {
