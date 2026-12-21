@@ -1,16 +1,20 @@
 {
-  "name": "@deranged/exceljs",
+  "name": "exceljs-hardened",
   "version": "4.4.1",
-  "description": "Fixes the problem with writing a file using streams and not using RAM based on 'exeljs'",
+  "description": "Unofficial security-hardened fork of exceljs, patching known unpatched vulnerabilities in the upstream (unmaintained) project. Not affiliated with the original exceljs maintainers.",
   "private": false,
   "license": "MIT",
-  "author": {
-    "name": "shuntagami",
-    "email": "shuntagami23@gmail.com"
-  },
+  "author": "mateo@callec.net",
+  "contributors": [
+    {
+      "name": "Guyon Roche",
+      "email": "guyon@live.com",
+      "note": "original exceljs author — not involved in this fork's security patches"
+    }
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/shuntagami/exceljs.git"
+    "url": "https://github.com/mateocallec/exceljs-hardened.git"
   },
   "engines": {
     "node": "^22.22.1 || ^24.11.0 || ^26.0.0"
@@ -85,7 +89,10 @@
     "views",
     "frozen",
     "split",
-    "pageSetup"
+    "pageSetup",
+    "security",
+    "hardened",
+    "patched"
   ],
   "dependencies": {
     "archiver": "^8.0.0",
@@ -142,9 +149,9 @@
     "fsevents@2.3.3": true
   },
   "bugs": {
-    "url": "https://github.com/GitSamson/exceljs/issues"
+    "url": "https://github.com/mateocallec/exceljs-hardened/issues"
   },
-  "homepage": "https://github.com/GitSamson/exceljs#readme",
+  "homepage": "https://github.com/mateocallec/exceljs-hardened#readme",
   "directories": {
     "lib": "lib",
     "test": "test"

@@ -1,4 +1,4 @@
-# ExcelJS
+# exceljs-hardened
 
 This is a fork of the "exceljs" package, which fixes the problem with writing a file using streams and not using RAM.
 It solves the problem of writing large exel files
@@ -7,7 +7,7 @@ It solves the problem of writing large exel files
 # Installation
 
 ```shell
-npm install @mito3p/exceljs
+npm install exceljs-hardened
 ```
 
 # Whats new!
@@ -193,3 +193,84 @@ pivotSheet.addPivotTable({
 - Excel applies the pivot table style's auto-sizing
 - Column widths adjust based on content
 - Standard Excel pivot table behavior
+
+# Formulas
+
+Notes:
+* ExcelJS cannot process the formula to generate a result, it must be supplied.
+* Function semantic names must be in English and the separator must be a comma.
+* Do not enter a leading `=` before the formula.
+
+# Security hardening (from exceljs/exceljs#3085)
+
+See [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md) for the complete security notes.
+
+## What's patched
+
+| ID | Vulnerability | Fixed in | Status |
+|---|---|---|---|
+| VULN-01 | Prototype pollution in `_.deepMerge()` (`lib/utils/under-dash.js`) | `5.0.0` | Patched |
+| VULN-02 | Arbitrary local file read via `addImage({filename})` (`lib/doc/workbook.js`, `lib/xlsx/xlsx.js`) | `5.0.0` | Patched |
+| VULN-03 | CSV / formula injection in `CSV.write()` (`lib/csv/csv.js`) | `5.0.0` | Patched |
+| VULN-04 | Decompression bomb / memory exhaustion in `Workbook#load()` (`lib/xlsx/xlsx.js`) | `5.0.0` | Patched |
+
+All four issues identified in the original audit are now patched and
+verified against live proof-of-concept exploits (see
+[`../../poc/exceljs`](../../poc/exceljs) — the same PoC tools that
+demonstrated each vulnerability were re-run against a demo app wired to
+this fork to confirm the fixes hold).
+
+See [`SECURITY.md`](./SECURITY.md) for how to report new issues, and each
+patch's inline `[exceljs-hardened]` comments in the source for the
+technical rationale.
+
+## Installing
+
+```bash
+npm install exceljs-hardened
+```
+
+The API is otherwise unchanged from upstream `exceljs@4.4.0` — this is a
+drop-in replacement:
+
+```diff
+- const ExcelJS = require('exceljs');
++ const ExcelJS = require('exceljs-hardened');
+```
+
+## What this fork does *not* do
+
+- It does not track every upstream change — it starts from `exceljs@4.4.0`
+  plus the specific security patches above. If upstream ever becomes
+  active again, migrating back to the official package is recommended.
+- It makes no claim of a full, independent security audit beyond the
+  four issues listed above.
+
+## Upgrading from `4.x`
+
+`5.0.0` deliberately breaks a few edge cases that upstream `4.4.0` used
+to allow silently, because those edge cases were the exploitable
+behavior:
+
+- `addImage({filename})` now throws on a raw path containing `..`, and
+  `Workbook.utils.safeJoin()` (new) is the supported way to build such a
+  path from user input — see the VULN-02 section above.
+- `Workbook#load()` now throws by default on any zip entry declaring
+  more than 128MB uncompressed, or an archive totalling more than 512MB
+  — both configurable via `options.maxEntryUncompressedSize` /
+  `options.maxTotalUncompressedSize` if your legitimate files are larger.
+- `CSV.write()` now prefixes formula-trigger characters with `'` by
+  default — opt out per-call with `{escapeFormulas: false}` if you rely
+  on the raw output.
+
+If you hit one of these in an existing app, it means the input in
+question matches the exact shape that was exploitable — that's the
+point. Adjust the input, raise the relevant limit deliberately, or opt
+out for that call site if you've already validated it's safe.
+
+## License
+
+MIT, same as upstream — see [`LICENSE`](./LICENSE). Original copyright
+(c) 2014-2019 Guyon Roche is preserved as required by the license; the
+security patches in this fork are additional contributions on top of
+that original work.

@@ -67,5 +67,6 @@ _SpecRunner.html
 
 # Ignore xlsx files generated during testing
 *.xlsx
+!test/data/simple_excel.xlsx
 enpm-lock.yaml
 *{}

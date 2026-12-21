@@ -162,7 +162,12 @@ describe('WorkbookReader', () => {
         this.timeout(20000);
         const workbook = new ExcelJS.Workbook();
         workbook.xlsx
-            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx') )
+            // extra-large.xlsx declares a 153MB uncompressed sheet1.xml, above the
+            // 128MB per-entry default of the PR #3085 decompression guard, so this
+            // legitimate large file needs the documented override.
+            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx'), {
+              maxEntryUncompressedSize: 256 * 1024 * 1024,
+            })
             .then(
                 result => {
                   expect(result._worksheets[1]._rows.length).to.equal(512781);
@@ -457,6 +462,22 @@ describe('WorkbookReader', () => {
       return workbook.xlsx.read(
         fs.createReadStream('./spec/integration/data/xlsx-parse-test.xlsx')
       );
+    });
+  });
+
+  describe('HAN CELL compatibility', () => {
+    it('should read files created by HAN CELL (Korean spreadsheet software)', async () => {
+      const workbook = new ExcelJS.Workbook();
+      await workbook.xlsx.readFile('./spec/integration/data/hancell-file.xlsx');
+
+      const worksheet = workbook.getWorksheet(1);
+      expect(worksheet).to.be.ok;
+      expect(worksheet.name).to.equal('no build');
+      expect(worksheet.rowCount).to.equal(2);
+
+      // Verify data can be read
+      expect(worksheet.getCell('A1').value).to.be.ok;
+      expect(worksheet.getCell('G2').value).to.equal(90);
     });
   });
 });
