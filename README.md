@@ -8,7 +8,7 @@ Reverse engineered from Excel spreadsheet files as a project.
 
 # Translations
 
-* [中文文档](README_zh.md)
+- [中文文档](README_zh.md)
 
 # Installation
 
@@ -59,7 +59,7 @@ npm install exceljs
 Contributions are very welcome! It helps me know what features are desired or what bugs are causing the most pain.
 
 I have just one request; If you submit a pull request for a bugfix, please add a unit-test or integration-test (in the spec folder) that catches the problem.
- Even a PR that just has a failing test is fine - I can analyse what the test is doing and fix the code from that.
+Even a PR that just has a failing test is fine - I can analyse what the test is doing and fix the code from that.
 
 Note: Please try to avoid modifying the package version in a PR.
 Versions are updated on release and any change will most likely result in merge collisions.
@@ -190,9 +190,9 @@ const ExcelJS = require('exceljs/dist/es5');
 ```
 
 **Note:** The ES5 build has an implicit dependency on a number of polyfills which are no longer
- explicitly added by exceljs.
- You will need to add "core-js" and "regenerator-runtime" to your dependencies and
- include the following requires in your code before the exceljs import:
+explicitly added by exceljs.
+You will need to add "core-js" and "regenerator-runtime" to your dependencies and
+include the following requires in your code before the exceljs import:
 
 ```javascript
 // polyfills required by exceljs
@@ -232,17 +232,18 @@ try {
 ExcelJS publishes two browserified bundles inside the dist/ folder:
 
 One with implicit dependencies on core-js polyfills...
+
 ```html
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/6.26.0/polyfill.js"></script>
 <script src="exceljs.js"></script>
 ```
 
 And one without...
+
 ```html
 <script src="--your-project's-pollyfills-here--"></script>
 <script src="exceljs.bare.js"></script>
 ```
-
 
 # Interface[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -281,10 +282,15 @@ The Workbook views controls how many separate windows Excel will open when viewi
 ```javascript
 workbook.views = [
   {
-    x: 0, y: 0, width: 10000, height: 20000,
-    firstSheet: 0, activeTab: 1, visibility: 'visible'
-  }
-]
+    x: 0,
+    y: 0,
+    width: 10000,
+    height: 20000,
+    firstSheet: 0,
+    activeTab: 1,
+    visibility: 'visible',
+  },
+];
 ```
 
 ## Add a Worksheet[⬆](#contents)<!-- Link generated with jump2header -->
@@ -299,22 +305,22 @@ For Example:
 
 ```javascript
 // create a sheet with red tab colour
-const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFC0000'}}});
+const sheet = workbook.addWorksheet('My Sheet', {properties: {tabColor: {argb: 'FFC0000'}}});
 
 // create a sheet where the grid lines are hidden
 const sheet = workbook.addWorksheet('My Sheet', {views: [{showGridLines: false}]});
 
 // create a sheet with the first row and column frozen
-const sheet = workbook.addWorksheet('My Sheet', {views:[{state: 'frozen', xSplit: 1, ySplit:1}]});
+const sheet = workbook.addWorksheet('My Sheet', {views: [{state: 'frozen', xSplit: 1, ySplit: 1}]});
 
 // Create worksheets with headers and footers
 const sheet = workbook.addWorksheet('My Sheet', {
-  headerFooter:{firstHeader: "Hello Exceljs", firstFooter: "Hello World"}
+  headerFooter: {firstHeader: 'Hello Exceljs', firstFooter: 'Hello World'},
 });
 
 // create new sheet with pageSetup settings for A4 - landscape
-const worksheet =  workbook.addWorksheet('My Sheet', {
-  pageSetup:{paperSize: 9, orientation:'landscape'}
+const worksheet = workbook.addWorksheet('My Sheet', {
+  pageSetup: {paperSize: 9, orientation: 'landscape'},
 });
 ```
 
@@ -329,10 +335,11 @@ For Example:
 const sheet = workbook.addWorksheet('My Sheet');
 
 // Remove the worksheet using worksheet id
-workbook.removeWorksheet(sheet.id)
+workbook.removeWorksheet(sheet.id);
 ```
 
 ## Access Worksheets[⬆](#contents)<!-- Link generated with jump2header -->
+
 ```javascript
 // Iterate over all sheets
 // Note: workbook.worksheets.forEach will still work but this is better
@@ -353,7 +360,6 @@ const worksheet = workbook.getWorksheet(1);
 
 // access by `worksheets` array:
 workbook.worksheets[0]; //the first one;
-
 ```
 
 It's important to know that `workbook.getWorksheet(1) != Workbook.worksheets[0]` and `workbook.getWorksheet(1) != Workbook.worksheets[1]`,
@@ -378,10 +384,10 @@ Worksheets support a property bucket to allow control over some features of the 
 
 ```javascript
 // create new sheet with properties
-const worksheet = workbook.addWorksheet('sheet', {properties:{tabColor:{argb:'FF00FF00'}}});
+const worksheet = workbook.addWorksheet('sheet', {properties: {tabColor: {argb: 'FF00FF00'}}});
 
 // create a new sheet writer with properties
-const worksheetWriter = workbookWriter.addWorksheet('sheet', {properties:{outlineLevelCol:1}});
+const worksheetWriter = workbookWriter.addWorksheet('sheet', {properties: {outlineLevelCol: 1}});
 
 // adjust properties afterwards (not supported by worksheet-writer)
 worksheet.properties.outlineLevelCol = 2;
@@ -390,26 +396,25 @@ worksheet.properties.defaultRowHeight = 15;
 
 **Supported Properties**
 
-| Name             | Default    | Description |
-| ---------------- | ---------- | ----------- |
-| tabColor         | undefined  | Color of the tabs |
+| Name             | Default    | Description                        |
+| ---------------- | ---------- | ---------------------------------- |
+| tabColor         | undefined  | Color of the tabs                  |
 | outlineLevelCol  | 0          | The worksheet column outline level |
-| outlineLevelRow  | 0          | The worksheet row outline level |
-| defaultRowHeight | 15         | Default row height |
-| defaultColWidth  | (optional) | Default column width |
-| dyDescent        | 55         | TBD |
+| outlineLevelRow  | 0          | The worksheet row outline level    |
+| defaultRowHeight | 15         | Default row height                 |
+| defaultColWidth  | (optional) | Default column width               |
+| dyDescent        | 55         | TBD                                |
 
 ### Worksheet Metrics[⬆](#contents)<!-- Link generated with jump2header -->
 
 Some new metrics have been added to Worksheet...
 
-| Name              | Description |
-| ----------------- | ----------- |
-| rowCount          | The total row size of the document. Equal to the row number of the last row that has values. |
+| Name              | Description                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------- |
+| rowCount          | The total row size of the document. Equal to the row number of the last row that has values.                          |
 | actualRowCount    | A count of the number of rows that have values. If a mid-document row is empty, it will not be included in the count. |
-| columnCount       | The total column size of the document. Equal to the maximum cell count from all of the rows |
-| actualColumnCount | A count of the number of columns that have values. |
-
+| columnCount       | The total column size of the document. Equal to the maximum cell count from all of the rows                           |
+| actualColumnCount | A count of the number of columns that have values.                                                                    |
 
 ## Page Setup[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -417,20 +422,23 @@ All properties that can affect the printing of a sheet are held in a pageSetup o
 
 ```javascript
 // create new sheet with pageSetup settings for A4 - landscape
-const worksheet =  workbook.addWorksheet('sheet', {
-  pageSetup:{paperSize: 9, orientation:'landscape'}
+const worksheet = workbook.addWorksheet('sheet', {
+  pageSetup: {paperSize: 9, orientation: 'landscape'},
 });
 
 // create a new sheet writer with pageSetup settings for fit-to-page
 const worksheetWriter = workbookWriter.addWorksheet('sheet', {
-  pageSetup:{fitToPage: true, fitToHeight: 5, fitToWidth: 7}
+  pageSetup: {fitToPage: true, fitToHeight: 5, fitToWidth: 7},
 });
 
 // adjust pageSetup settings afterwards
 worksheet.pageSetup.margins = {
-  left: 0.7, right: 0.7,
-  top: 0.75, bottom: 0.75,
-  header: 0.3, footer: 0.3
+  left: 0.7,
+  right: 0.7,
+  top: 0.75,
+  bottom: 0.75,
+  header: 0.3,
+  footer: 0.3,
 };
 
 // Set Print Area for a sheet
@@ -448,46 +456,46 @@ worksheet.pageSetup.printTitlesColumn = 'A:C';
 
 **Supported pageSetup settings**
 
-| Name                  | Default       | Description |
-| --------------------- | ------------- | ----------- |
-| margins               |               | Whitespace on the borders of the page. Units are inches. |
-| orientation           | 'portrait'    | Orientation of the page - i.e. taller (portrait) or wider (landscape) |
-| horizontalDpi         | 4294967295    | Horizontal Dots per Inch. Default value is -1 |
-| verticalDpi           | 4294967295    | Vertical Dots per Inch. Default value is -1 |
-| fitToPage             |               | Whether to use fitToWidth and fitToHeight or scale settings. Default is based on presence of these settings in the pageSetup object - if both are present, scale wins (i.e. default will be false) |
-| pageOrder             | 'downThenOver'| Which order to print the pages - one of ['downThenOver', 'overThenDown'] |
-| blackAndWhite         | false         | Print without colour |
-| draft                 | false         | Print with less quality (and ink) |
-| cellComments          | 'None'        | Where to place comments - one of ['atEnd', 'asDisplayed', 'None'] |
-| errors                | 'displayed'   | Where to show errors - one of ['dash', 'blank', 'NA', 'displayed'] |
-| scale                 | 100           | Percentage value to increase or reduce the size of the print. Active when fitToPage is false |
-| fitToWidth            | 1             | How many pages wide the sheet should print on to. Active when fitToPage is true  |
-| fitToHeight           | 1             | How many pages high the sheet should print on to. Active when fitToPage is true  |
-| paperSize             |               | What paper size to use (see below) |
-| showRowColHeaders     | false         | Whether to show the row numbers and column letters |
-| showGridLines         | false         | Whether to show grid lines |
-| firstPageNumber       |               | Which number to use for the first page |
-| horizontalCentered    | false         | Whether to center the sheet data horizontally |
-| verticalCentered      | false         | Whether to center the sheet data vertically |
+| Name               | Default        | Description                                                                                                                                                                                        |
+| ------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| margins            |                | Whitespace on the borders of the page. Units are inches.                                                                                                                                           |
+| orientation        | 'portrait'     | Orientation of the page - i.e. taller (portrait) or wider (landscape)                                                                                                                              |
+| horizontalDpi      | 4294967295     | Horizontal Dots per Inch. Default value is -1                                                                                                                                                      |
+| verticalDpi        | 4294967295     | Vertical Dots per Inch. Default value is -1                                                                                                                                                        |
+| fitToPage          |                | Whether to use fitToWidth and fitToHeight or scale settings. Default is based on presence of these settings in the pageSetup object - if both are present, scale wins (i.e. default will be false) |
+| pageOrder          | 'downThenOver' | Which order to print the pages - one of ['downThenOver', 'overThenDown']                                                                                                                           |
+| blackAndWhite      | false          | Print without colour                                                                                                                                                                               |
+| draft              | false          | Print with less quality (and ink)                                                                                                                                                                  |
+| cellComments       | 'None'         | Where to place comments - one of ['atEnd', 'asDisplayed', 'None']                                                                                                                                  |
+| errors             | 'displayed'    | Where to show errors - one of ['dash', 'blank', 'NA', 'displayed']                                                                                                                                 |
+| scale              | 100            | Percentage value to increase or reduce the size of the print. Active when fitToPage is false                                                                                                       |
+| fitToWidth         | 1              | How many pages wide the sheet should print on to. Active when fitToPage is true                                                                                                                    |
+| fitToHeight        | 1              | How many pages high the sheet should print on to. Active when fitToPage is true                                                                                                                    |
+| paperSize          |                | What paper size to use (see below)                                                                                                                                                                 |
+| showRowColHeaders  | false          | Whether to show the row numbers and column letters                                                                                                                                                 |
+| showGridLines      | false          | Whether to show grid lines                                                                                                                                                                         |
+| firstPageNumber    |                | Which number to use for the first page                                                                                                                                                             |
+| horizontalCentered | false          | Whether to center the sheet data horizontally                                                                                                                                                      |
+| verticalCentered   | false          | Whether to center the sheet data vertically                                                                                                                                                        |
 
 **Example Paper Sizes**
 
 | Name                          | Value     |
 | ----------------------------- | --------- |
 | Letter                        | undefined |
-| Legal                         |  5        |
-| Executive                     |  7        |
-| A3                            |  8        |
-| A4                            |  9        |
-| A5                            |  11       |
-| B5 (JIS)                      |  13       |
-| Envelope #10                  |  20       |
-| Envelope DL                   |  27       |
-| Envelope C5                   |  28       |
-| Envelope B5                   |  34       |
-| Envelope Monarch              |  37       |
-| Double Japan Postcard Rotated |  82       |
-| 16K 197x273 mm                |  119      |
+| Legal                         | 5         |
+| Executive                     | 7         |
+| A3                            | 8         |
+| A4                            | 9         |
+| A5                            | 11        |
+| B5 (JIS)                      | 13        |
+| Envelope #10                  | 20        |
+| Envelope DL                   | 27        |
+| Envelope C5                   | 28        |
+| Envelope B5                   | 34        |
+| Envelope Monarch              | 37        |
+| Double Japan Postcard Rotated | 82        |
+| 16K 197x273 mm                | 119       |
 
 ## Headers and Footers[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -498,122 +506,117 @@ In addition, you can set different texts for the first page and even page.
 Note: Images are not currently supported.
 
 ```javascript
-
 // Create worksheets with headers and footers
 var sheet = workbook.addWorksheet('sheet', {
-  headerFooter:{firstHeader: "Hello Exceljs", firstFooter: "Hello World"}
+  headerFooter: {firstHeader: 'Hello Exceljs', firstFooter: 'Hello World'},
 });
 // Create worksheets with headers and footers
 var worksheetWriter = workbookWriter.addWorksheet('sheet', {
-  headerFooter:{firstHeader: "Hello Exceljs", firstFooter: "Hello World"}
+  headerFooter: {firstHeader: 'Hello Exceljs', firstFooter: 'Hello World'},
 });
 // Set footer (default centered), result: "Page 2 of 16"
-worksheet.headerFooter.oddFooter = "Page &P of &N";
+worksheet.headerFooter.oddFooter = 'Page &P of &N';
 
 // Set the footer (default centered) to bold, resulting in: "Page 2 of 16"
-worksheet.headerFooter.oddFooter = "Page &P of &N";
+worksheet.headerFooter.oddFooter = 'Page &P of &N';
 
 // Set the left footer to 18px and italicize. Result: "Page 2 of 16"
-worksheet.headerFooter.oddFooter = "&LPage &P of &N";
+worksheet.headerFooter.oddFooter = '&LPage &P of &N';
 
 // Set the middle header to gray Aril, the result: "52 exceljs"
-worksheet.headerFooter.oddHeader = "&C&KCCCCCC&\"Aril\"52 exceljs";
+worksheet.headerFooter.oddHeader = '&C&KCCCCCC&"Aril"52 exceljs';
 
 // Set the left, center, and right text of the footer. Result: “Exceljs” in the footer left. “demo.xlsx” in the footer center. “Page 2” in the footer right
-worksheet.headerFooter.oddFooter = "&Lexceljs&C&F&RPage &P";
+worksheet.headerFooter.oddFooter = '&Lexceljs&C&F&RPage &P';
 
 // Add different header & footer for the first page
 worksheet.headerFooter.differentFirst = true;
-worksheet.headerFooter.firstHeader = "Hello Exceljs";
-worksheet.headerFooter.firstFooter = "Hello World"
+worksheet.headerFooter.firstHeader = 'Hello Exceljs';
+worksheet.headerFooter.firstFooter = 'Hello World';
 ```
 
 **Supported headerFooter settings**
 
-| Name              | Default   | Description |
-| ----------------- | --------- | ----------- |
-| differentFirst    | false     | Set the value of differentFirst as true, which indicates that headers/footers for first page are different from the other pages |
-| differentOddEven  | false     | Set the value of differentOddEven as true, which indicates that headers/footers for odd and even pages are different |
-| oddHeader         | null      | Set header string for odd(default) pages, could format the string |
-| oddFooter         | null      | Set footer string for odd(default) pages, could format the string |
-| evenHeader        | null      | Set header string for even pages, could format the string |
-| evenFooter        | null      | Set footer string for even pages, could format the string |
-| firstHeader       | null      | Set header string for the first page, could format the string |
-| firstFooter       | null      | Set footer string for the first page, could format the string |
+| Name             | Default | Description                                                                                                                     |
+| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| differentFirst   | false   | Set the value of differentFirst as true, which indicates that headers/footers for first page are different from the other pages |
+| differentOddEven | false   | Set the value of differentOddEven as true, which indicates that headers/footers for odd and even pages are different            |
+| oddHeader        | null    | Set header string for odd(default) pages, could format the string                                                               |
+| oddFooter        | null    | Set footer string for odd(default) pages, could format the string                                                               |
+| evenHeader       | null    | Set header string for even pages, could format the string                                                                       |
+| evenFooter       | null    | Set footer string for even pages, could format the string                                                                       |
+| firstHeader      | null    | Set header string for the first page, could format the string                                                                   |
+| firstFooter      | null    | Set footer string for the first page, could format the string                                                                   |
 
 **Script Commands**
 
-| Commands     | Description |
-| ------------ | ----------- |
-| &L           | Set position to the left |
-| &C           | Set position to the center |
-| &R           | Set position to the right |
-| &P           | The current page number |
-| &N           | The total number of pages |
-| &D           | The current date |
-| &T           | The current time |
-| &G           | A picture |
-| &A           | The worksheet name |
-| &F           | The file name |
-| &B           | Make text bold |
-| &I           | Italicize text |
-| &U           | Underline text |
-| &"font name" | font name, for example &"Aril" |
-| &font size   | font size, for example 12 |
+| Commands     | Description                      |
+| ------------ | -------------------------------- |
+| &L           | Set position to the left         |
+| &C           | Set position to the center       |
+| &R           | Set position to the right        |
+| &P           | The current page number          |
+| &N           | The total number of pages        |
+| &D           | The current date                 |
+| &T           | The current time                 |
+| &G           | A picture                        |
+| &A           | The worksheet name               |
+| &F           | The file name                    |
+| &B           | Make text bold                   |
+| &I           | Italicize text                   |
+| &U           | Underline text                   |
+| &"font name" | font name, for example &"Aril"   |
+| &font size   | font size, for example 12        |
 | &KHEXCode    | font color, for example &KCCCCCC |
 
 ## Worksheet Views[⬆](#contents)<!-- Link generated with jump2header -->
 
 Worksheets now support a list of views, that control how Excel presents the sheet:
 
-* frozen - where a number of rows and columns to the top and left are frozen in place. Only the bottom right section will scroll
-* split - where the view is split into 4 sections, each semi-independently scrollable.
+- frozen - where a number of rows and columns to the top and left are frozen in place. Only the bottom right section will scroll
+- split - where the view is split into 4 sections, each semi-independently scrollable.
 
 Each view also supports various properties:
 
-| Name              | Default   | Description |
-| ----------------- | --------- | ----------- |
-| state             | 'normal'  | Controls the view state - one of normal, frozen or split |
-| rightToLeft       | false     | Sets the worksheet view's orientation to right-to-left |
-| activeCell        | undefined | The currently selected cell |
-| showRuler         | true      | Shows or hides the ruler in Page Layout |
-| showRowColHeaders | true      | Shows or hides the row and column headers (e.g. A1, B1 at the top and 1,2,3 on the left |
-| showGridLines     | true      | Shows or hides the gridlines (shown for cells where borders have not been defined) |
-| zoomScale         | 100       | Percentage zoom to use for the view |
-| zoomScaleNormal   | 100       | Normal zoom for the view |
+| Name              | Default   | Description                                                                                                     |
+| ----------------- | --------- | --------------------------------------------------------------------------------------------------------------- |
+| state             | 'normal'  | Controls the view state - one of normal, frozen or split                                                        |
+| rightToLeft       | false     | Sets the worksheet view's orientation to right-to-left                                                          |
+| activeCell        | undefined | The currently selected cell                                                                                     |
+| showRuler         | true      | Shows or hides the ruler in Page Layout                                                                         |
+| showRowColHeaders | true      | Shows or hides the row and column headers (e.g. A1, B1 at the top and 1,2,3 on the left                         |
+| showGridLines     | true      | Shows or hides the gridlines (shown for cells where borders have not been defined)                              |
+| zoomScale         | 100       | Percentage zoom to use for the view                                                                             |
+| zoomScaleNormal   | 100       | Normal zoom for the view                                                                                        |
 | style             | undefined | Presentation style - one of pageBreakPreview or pageLayout. Note pageLayout is not compatible with frozen views |
 
 ### Frozen Views[⬆](#contents)<!-- Link generated with jump2header -->
 
 Frozen views support the following extra properties:
 
-| Name              | Default   | Description |
-| ----------------- | --------- | ----------- |
-| xSplit            | 0         | How many columns to freeze. To freeze rows only, set this to 0 or undefined |
-| ySplit            | 0         | How many rows to freeze. To freeze columns only, set this to 0 or undefined |
-| topLeftCell       | special   | Which cell will be top-left in the bottom-right pane. Note: cannot be a frozen cell. Defaults to first unfrozen cell |
+| Name        | Default | Description                                                                                                          |
+| ----------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| xSplit      | 0       | How many columns to freeze. To freeze rows only, set this to 0 or undefined                                          |
+| ySplit      | 0       | How many rows to freeze. To freeze columns only, set this to 0 or undefined                                          |
+| topLeftCell | special | Which cell will be top-left in the bottom-right pane. Note: cannot be a frozen cell. Defaults to first unfrozen cell |
 
 ```javascript
-worksheet.views = [
-  {state: 'frozen', xSplit: 2, ySplit: 3, topLeftCell: 'G10', activeCell: 'A1'}
-];
+worksheet.views = [{state: 'frozen', xSplit: 2, ySplit: 3, topLeftCell: 'G10', activeCell: 'A1'}];
 ```
 
 ### Split Views[⬆](#contents)<!-- Link generated with jump2header -->
 
 Split views support the following extra properties:
 
-| Name              | Default   | Description |
-| ----------------- | --------- | ----------- |
-| xSplit            | 0         | How many points from the left to place the splitter. To split vertically, set this to 0 or undefined |
-| ySplit            | 0         | How many points from the top to place the splitter. To split horizontally, set this to 0 or undefined  |
-| topLeftCell       | undefined | Which cell will be top-left in the bottom-right pane. |
-| activePane        | undefined | Which pane will be active - one of topLeft, topRight, bottomLeft and bottomRight |
+| Name        | Default   | Description                                                                                           |
+| ----------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| xSplit      | 0         | How many points from the left to place the splitter. To split vertically, set this to 0 or undefined  |
+| ySplit      | 0         | How many points from the top to place the splitter. To split horizontally, set this to 0 or undefined |
+| topLeftCell | undefined | Which cell will be top-left in the bottom-right pane.                                                 |
+| activePane  | undefined | Which pane will be active - one of topLeft, topRight, bottomLeft and bottomRight                      |
 
 ```javascript
-worksheet.views = [
-  {state: 'split', xSplit: 2000, ySplit: 3000, topLeftCell: 'G10', activeCell: 'A1'}
-];
+worksheet.views = [{state: 'split', xSplit: 2000, ySplit: 3000, topLeftCell: 'G10', activeCell: 'A1'}];
 ```
 
 ## Auto filters[⬆](#contents)<!-- Link generated with jump2header -->
@@ -632,20 +635,20 @@ following values:
 worksheet.autoFilter = {
   from: 'A1',
   to: 'C1',
-}
+};
 
 // Set an auto filter from the cell in row 3 and column 1
 // to the cell in row 5 and column 12
 worksheet.autoFilter = {
   from: {
     row: 3,
-    column: 1
+    column: 1,
   },
   to: {
     row: 5,
-    column: 12
-  }
-}
+    column: 12,
+  },
+};
 
 // Set an auto filter from D3 to the
 // cell in row 7 and column 5
@@ -653,9 +656,9 @@ worksheet.autoFilter = {
   from: 'D3',
   to: {
     row: 7,
-    column: 5
-  }
-}
+    column: 5,
+  },
+};
 ```
 
 ## Columns[⬆](#contents)<!-- Link generated with jump2header -->
@@ -665,9 +668,9 @@ worksheet.autoFilter = {
 // Note: these column structures are a workbook-building convenience only,
 // apart from the column width, they will not be fully persisted.
 worksheet.columns = [
-  { header: 'Id', key: 'id', width: 10 },
-  { header: 'Name', key: 'name', width: 32 },
-  { header: 'D.O.B.', key: 'DOB', width: 10, outlineLevel: 1 }
+  {header: 'Id', key: 'id', width: 10},
+  {header: 'Name', key: 'name', width: 32},
+  {header: 'D.O.B.', key: 'DOB', width: 10, outlineLevel: 1},
 ];
 
 // Access an individual columns by key, letter and 1-based column number
@@ -705,29 +708,28 @@ dobCol.eachCell(function(cell, rowNumber) {
 });
 
 // iterate over all current cells in this column including empty cells
-dobCol.eachCell({ includeEmpty: true }, function(cell, rowNumber) {
+dobCol.eachCell({includeEmpty: true}, function(cell, rowNumber) {
   // ...
 });
 
 // add a column of new values
-worksheet.getColumn(6).values = [1,2,3,4,5];
+worksheet.getColumn(6).values = [1, 2, 3, 4, 5];
 
 // add a sparse column of values
-worksheet.getColumn(7).values = [,,2,3,,5,,7,,,,11];
+worksheet.getColumn(7).values = [, , 2, 3, , 5, , 7, , , , 11];
 
 // cut one or more columns (columns to the right are shifted left)
 // If column properties have been defined, they will be cut or moved accordingly
 // Known Issue: If a splice causes any merged cells to move, the results may be unpredictable
-worksheet.spliceColumns(3,2);
+worksheet.spliceColumns(3, 2);
 
 // remove one column and insert two more.
 // Note: columns 4 and above will be shifted right by 1 column.
 // Also: If the worksheet has more rows than values in the column inserts,
 //  the rows will still be shifted as if the values existed
-const newCol3Values = [1,2,3,4,5];
+const newCol3Values = [1, 2, 3, 4, 5];
 const newCol4Values = ['one', 'two', 'three', 'four', 'five'];
 worksheet.spliceColumns(3, 1, newCol3Values, newCol4Values);
-
 ```
 
 ## Rows[⬆](#contents)<!-- Link generated with jump2header -->
@@ -756,7 +758,6 @@ worksheet.getRow(5).outlineLevel = 1;
 expect(worksheet.getRow(4).collapsed).to.equal(false);
 expect(worksheet.getRow(5).collapsed).to.equal(true);
 
-
 row.getCell(1).value = 5; // A5's value set to 5
 row.getCell('name').value = 'Zeb'; // B5's value set to 'Zeb' - assuming column 2 is still keyed by name
 row.getCell('C').value = new Date(); // C5's value set to now
@@ -767,13 +768,13 @@ row = worksheet.getRow(4).values;
 expect(row[5]).toEqual('Kyle');
 
 // assign row values by contiguous array (where array element 0 has a value)
-row.values = [1,2,3];
+row.values = [1, 2, 3];
 expect(row.getCell(1).value).toEqual(1);
 expect(row.getCell(2).value).toEqual(2);
 expect(row.getCell(3).value).toEqual(3);
 
 // assign row values by sparse array  (where array element 0 is undefined)
-const values = []
+const values = [];
 values[5] = 7;
 values[10] = 'Hello, World!';
 row.values = values;
@@ -785,7 +786,7 @@ expect(row.getCell(10).value).toEqual('Hello, World!');
 row.values = {
   id: 13,
   name: 'Thing 1',
-  dob: new Date()
+  dob: new Date(),
 };
 
 // Insert a page break below the row
@@ -797,7 +798,7 @@ worksheet.eachRow(function(row, rowNumber) {
 });
 
 // Iterate over all rows (including empty rows) in a worksheet
-worksheet.eachRow({ includeEmpty: true }, function(row, rowNumber) {
+worksheet.eachRow({includeEmpty: true}, function(row, rowNumber) {
   console.log('Row ' + rowNumber + ' = ' + JSON.stringify(row.values));
 });
 
@@ -807,7 +808,7 @@ row.eachCell(function(cell, colNumber) {
 });
 
 // Iterate over all cells in a row (including empty cells)
-row.eachCell({ includeEmpty: true }, function(cell, colNumber) {
+row.eachCell({includeEmpty: true}, function(cell, colNumber) {
   console.log('Cell ' + colNumber + ' = ' + cell.value);
 });
 
@@ -875,7 +876,6 @@ myInput.value = cell.text;
 
 // use html-safe string for rendering...
 const html = '<div>' + cell.html + '</div>';
-
 ```
 
 ## Merged Cells[⬆](#contents)<!-- Link generated with jump2header -->
@@ -903,7 +903,7 @@ expect(worksheet.getCell('B5').style.font).not.toBe(myFonts.arial);
 worksheet.mergeCells('K10', 'M12');
 
 // merge by start row, start column, end row, end column (equivalent to K10:M12)
-worksheet.mergeCells(10,11,12,13);
+worksheet.mergeCells(10, 11, 12, 13);
 ```
 
 ## Insert Rows[⬆](#contents)<!-- Link generated with jump2header -->
@@ -913,8 +913,8 @@ insertRow(pos, value, style = 'n')
 insertRows(pos, values, style = 'n')
 
 // Insert a couple of Rows by key-value, shifting down rows every time
-worksheet.insertRow(1, {id: 1, name: 'John Doe', dob: new Date(1970,1,1)});
-worksheet.insertRow(1, {id: 2, name: 'Jane Doe', dob: new Date(1965,1,7)});
+worksheet.insertRow(1, {id: 1, name: 'John Doe', dob: new Date(1970, 1, 1)});
+worksheet.insertRow(1, {id: 2, name: 'Jane Doe', dob: new Date(1965, 1, 7)});
 
 // Insert a row by contiguous Array (assign to columns A, B & C)
 worksheet.insertRow(1, [3, 'Sam', new Date()]);
@@ -939,8 +939,8 @@ const insertedRowOriginal = worksheet.insertRow(1, rowValues, 'o');
 
 // Insert an array of rows, in position 1, shifting down current position 1 and later rows by 2 rows
 var rows = [
-  [5,'Bob',new Date()], // row by array
-  {id:6, name: 'Barbara', dob: new Date()}
+  [5, 'Bob', new Date()], // row by array
+  {id: 6, name: 'Barbara', dob: new Date()},
 ];
 // insert new rows and return them as array of row objects
 const insertedRows = worksheet.insertRows(1, rows);
@@ -990,7 +990,7 @@ row.splice(4, 1, 'new value 1', 'new value 2');
 ## Duplicate a Row[⬆](#contents)<!-- Link generated with jump2header -->
 
 ```javascript
-duplicateRow(start, amount = 1, insert = true)
+duplicateRow(start, (amount = 1), (insert = true));
 
 const wb = new ExcelJS.Workbook();
 const ws = wb.addWorksheet('duplicateTest');
@@ -1001,21 +1001,19 @@ ws.getCell('A4').value = 'Four';
 
 // This line will duplicate the row 'One' twice but it will replace rows 'Two' and 'Three'
 // if third param was true so it would insert 2 new rows with the values and styles of row 'One'
-ws.duplicateRow(1,2,false);
+ws.duplicateRow(1, 2, false);
 ```
 
-| Parameter | Description | Default Value |
-| -------------- | ----------------- | -------- |
-| start          | Row number you want to duplicate (first in excel is 1) |  |
-| amount    | The times you want to duplicate the row | 1 |
-| insert            | *true* if you want to insert new rows for the duplicates, or *false* if you want to replace them | *true* |
-
-
+| Parameter | Description                                                                                      | Default Value |
+| --------- | ------------------------------------------------------------------------------------------------ | ------------- |
+| start     | Row number you want to duplicate (first in excel is 1)                                           |               |
+| amount    | The times you want to duplicate the row                                                          | 1             |
+| insert    | _true_ if you want to insert new rows for the duplicates, or _false_ if you want to replace them | _true_        |
 
 ## Defined Names[⬆](#contents)<!-- Link generated with jump2header -->
 
 Individual cells (or multiple groups of cells) can have names assigned to them.
- The names can be used in formulas and data validation (and probably more).
+The names can be used in formulas and data validation (and probably more).
 
 ```javascript
 // assign (or get) a name for a cell (will overwrite any other names that cell had)
@@ -1037,26 +1035,26 @@ Cells can define what values are valid or not and provide prompting to the user 
 
 Validation types can be one of the following:
 
-| Type       | Description |
-| ---------- | ----------- |
+| Type       | Description                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------ |
 | list       | Define a discrete set of valid values. Excel will offer these in a dropdown for easy entry |
-| whole      | The value must be a whole number |
-| decimal    | The value must be a decimal number |
-| textLength | The value may be text but the length is controlled |
-| custom     | A custom formula controls the valid values |
+| whole      | The value must be a whole number                                                           |
+| decimal    | The value must be a decimal number                                                         |
+| textLength | The value may be text but the length is controlled                                         |
+| custom     | A custom formula controls the valid values                                                 |
 
 For types other than list or custom, the following operators affect the validation:
 
-| Operator              | Description |
-| --------------------  | ----------- |
-| between               | Values must lie between formula results |
-| notBetween            | Values must not lie between formula results |
-| equal                 | Value must equal formula result |
-| notEqual              | Value must not equal formula result |
-| greaterThan           | Value must be greater than formula result |
-| lessThan              | Value must be less than formula result |
-| greaterThanOrEqual    | Value must be greater than or equal to formula result |
-| lessThanOrEqual       | Value must be less than or equal to formula result |
+| Operator           | Description                                           |
+| ------------------ | ----------------------------------------------------- |
+| between            | Values must lie between formula results               |
+| notBetween         | Values must not lie between formula results           |
+| equal              | Value must equal formula result                       |
+| notEqual           | Value must not equal formula result                   |
+| greaterThan        | Value must be greater than formula result             |
+| lessThan           | Value must be less than formula result                |
+| greaterThanOrEqual | Value must be greater than or equal to formula result |
+| lessThanOrEqual    | Value must be less than or equal to formula result    |
 
 ```javascript
 // Specify list of valid values (One, Two, Three, Four).
@@ -1064,7 +1062,7 @@ For types other than list or custom, the following operators affect the validati
 worksheet.getCell('A1').dataValidation = {
   type: 'list',
   allowBlank: true,
-  formulae: ['"One,Two,Three,Four"']
+  formulae: ['"One,Two,Three,Four"'],
 };
 
 // Specify list of valid values from a range.
@@ -1072,7 +1070,7 @@ worksheet.getCell('A1').dataValidation = {
 worksheet.getCell('A1').dataValidation = {
   type: 'list',
   allowBlank: true,
-  formulae: ['$D$5:$F$5']
+  formulae: ['$D$5:$F$5'],
 };
 
 // Specify Cell must be a whole number that is not 5.
@@ -1084,7 +1082,7 @@ worksheet.getCell('A1').dataValidation = {
   formulae: [5],
   errorStyle: 'error',
   errorTitle: 'Five',
-  error: 'The value must not be Five'
+  error: 'The value must not be Five',
 };
 
 // Specify Cell must be a decimal number between 1.5 and 7.
@@ -1096,7 +1094,7 @@ worksheet.getCell('A1').dataValidation = {
   showInputMessage: true,
   formulae: [1.5, 7],
   promptTitle: 'Decimal',
-  prompt: 'The value must between 1.5 and 7'
+  prompt: 'The value must between 1.5 and 7',
 };
 
 // Specify Cell must be have a text length less than 15
@@ -1105,7 +1103,7 @@ worksheet.getCell('A1').dataValidation = {
   operator: 'lessThan',
   showErrorMessage: true,
   allowBlank: true,
-  formulae: [15]
+  formulae: [15],
 };
 
 // Specify Cell must be have be a date before 1st Jan 2016
@@ -1114,7 +1112,7 @@ worksheet.getCell('A1').dataValidation = {
   operator: 'lessThan',
   showErrorMessage: true,
   allowBlank: true,
-  formulae: [new Date(2016,0,1)]
+  formulae: [new Date(2016, 0, 1)],
 };
 ```
 
@@ -1129,22 +1127,22 @@ worksheet.getCell('A1').note = 'Hello, ExcelJS!';
 // colourful formatted note
 ws.getCell('B1').note = {
   texts: [
-    {'font': {'size': 12, 'color': {'theme': 0}, 'name': 'Calibri', 'family': 2, 'scheme': 'minor'}, 'text': 'This is '},
-    {'font': {'italic': true, 'size': 12, 'color': {'theme': 0}, 'name': 'Calibri', 'scheme': 'minor'}, 'text': 'a'},
-    {'font': {'size': 12, 'color': {'theme': 1}, 'name': 'Calibri', 'family': 2, 'scheme': 'minor'}, 'text': ' '},
-    {'font': {'size': 12, 'color': {'argb': 'FFFF6600'}, 'name': 'Calibri', 'scheme': 'minor'}, 'text': 'colorful'},
-    {'font': {'size': 12, 'color': {'theme': 1}, 'name': 'Calibri', 'family': 2, 'scheme': 'minor'}, 'text': ' text '},
-    {'font': {'size': 12, 'color': {'argb': 'FFCCFFCC'}, 'name': 'Calibri', 'scheme': 'minor'}, 'text': 'with'},
-    {'font': {'size': 12, 'color': {'theme': 1}, 'name': 'Calibri', 'family': 2, 'scheme': 'minor'}, 'text': ' in-cell '},
-    {'font': {'bold': true, 'size': 12, 'color': {'theme': 1}, 'name': 'Calibri', 'family': 2, 'scheme': 'minor'}, 'text': 'format'},
+    {font: {size: 12, color: {theme: 0}, name: 'Calibri', family: 2, scheme: 'minor'}, text: 'This is '},
+    {font: {italic: true, size: 12, color: {theme: 0}, name: 'Calibri', scheme: 'minor'}, text: 'a'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' '},
+    {font: {size: 12, color: {argb: 'FFFF6600'}, name: 'Calibri', scheme: 'minor'}, text: 'colorful'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' text '},
+    {font: {size: 12, color: {argb: 'FFCCFFCC'}, name: 'Calibri', scheme: 'minor'}, text: 'with'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' in-cell '},
+    {font: {bold: true, size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: 'format'},
   ],
   margins: {
     insetmode: 'custom',
-    inset: [0.25, 0.25, 0.35, 0.35]
+    inset: [0.25, 0.25, 0.35, 0.35],
   },
   protection: {
     locked: True,
-    lockText: False
+    lockText: False,
   },
   editAs: 'twoCells',
 };
@@ -1154,12 +1152,12 @@ ws.getCell('B1').note = {
 
 The following table defines the properties supported by cell comments.
 
-| Field     | Required | Default Value | Description |
-| --------  | -------- | ------------- | ----------- |
-| texts     | Y        |               | The text of the comment |
-| margins | N        | {}  | Determines the value of margins for automatic or custom cell comments
-| protection   | N        | {} | Specifying the lock status of objects and object text using protection attributes |
-| editAs   | N        | 'absolute' | Use the 'editAs' attribute to specify how the annotation is anchored to the cell  |
+| Field      | Required | Default Value | Description                                                                       |
+| ---------- | -------- | ------------- | --------------------------------------------------------------------------------- |
+| texts      | Y        |               | The text of the comment                                                           |
+| margins    | N        | {}            | Determines the value of margins for automatic or custom cell comments             |
+| protection | N        | {}            | Specifying the lock status of objects and object text using protection attributes |
+| editAs     | N        | 'absolute'    | Use the 'editAs' attribute to specify how the annotation is anchored to the cell  |
 
 ### Cell Comments Margins
 
@@ -1168,18 +1166,18 @@ Determine the page margin setting mode of the cell annotation, automatic or cust
 ```javascript
 ws.getCell('B1').note.margins = {
   insetmode: 'custom',
-  inset: [0.25, 0.25, 0.35, 0.35]
-}
+  inset: [0.25, 0.25, 0.35, 0.35],
+};
 ```
 
 ### Supported Margins Properties[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Property     | Required | Default Value | Description |
-| --------  | -------- | ------------- | ----------- |
-| insetmode     | N        |    'auto'           | Determines whether comment margins are set automatically and the value is 'auto' or 'custom' |
-| inset | N        | [0.13, 0.13, 0.25, 0.25]  | Whitespace on the borders of the comment. Units are centimeter. Direction is left, top, right, bottom |
+| Property  | Required | Default Value            | Description                                                                                           |
+| --------- | -------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| insetmode | N        | 'auto'                   | Determines whether comment margins are set automatically and the value is 'auto' or 'custom'          |
+| inset     | N        | [0.13, 0.13, 0.25, 0.25] | Whitespace on the borders of the comment. Units are centimeter. Direction is left, top, right, bottom |
 
-Note: This  ```inset``` setting takes effect only when the value of ```insetmode``` is 'custom'.
+Note: This `inset` setting takes effect only when the value of `insetmode` is 'custom'.
 
 ### Cell Comments Protection
 
@@ -1194,10 +1192,10 @@ ws.getCell('B1').note.protection = {
 
 ### Supported Protection Properties[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Property     | Required | Default Value | Description |
-| --------  | -------- | ------------- | ----------- |
-| locked     | N        |    'True'           | This element specifies that the object is locked when the sheet is protected |
-| lockText | N        | 'True'  | This element specifies that the text of the object is locked |
+| Property | Required | Default Value | Description                                                                  |
+| -------- | -------- | ------------- | ---------------------------------------------------------------------------- |
+| locked   | N        | 'True'        | This element specifies that the object is locked when the sheet is protected |
+| lockText | N        | 'True'        | This element specifies that the text of the object is locked                 |
 
 Note: Locked objects are valid only when the worksheet is protected.
 
@@ -1210,11 +1208,11 @@ It can have one of the following values:
 ws.getCell('B1').note.editAs = 'twoCells';
 ```
 
-| Value     | Description |
-| --------- | ----------- |
-| twoCells | It specifies that the size and position of the note varies with cells |
-| oneCells   | It specifies that the size of the note is fixed and the position changes with the cell |
-| absolute  | This is the default. Comments will not be moved or sized with cells |
+| Value    | Description                                                                            |
+| -------- | -------------------------------------------------------------------------------------- |
+| twoCells | It specifies that the size and position of the note varies with cells                  |
+| oneCells | It specifies that the size of the note is fixed and the position changes with the cell |
+| absolute | This is the default. Comments will not be moved or sized with cells                    |
 
 ## Tables[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -1226,7 +1224,7 @@ To add a table to a worksheet, define a table model and call addTable:
 // add a table to a sheet
 ws.addTable({
   name: 'MyTable',
-  ref: 'A1',
+  ref: 'A1', // reference where to insert the table
   headerRow: true,
   totalsRow: true,
   style: {
@@ -1238,11 +1236,35 @@ ws.addTable({
     {name: 'Amount', totalsRowFunction: 'sum', filterButton: false},
   ],
   rows: [
-    [new Date('2019-07-20'), 70.10],
-    [new Date('2019-07-21'), 70.60],
-    [new Date('2019-07-22'), 70.10],
+    [new Date('2019-07-20'), 70.1],
+    [new Date('2019-07-21'), 70.6],
+    [new Date('2019-07-22'), 70.1],
   ],
 });
+
+// define a table from existing worksheet data
+ws.addTable({
+  name: 'MyTable',
+  tableRef: 'A1:D2', //define Range of existing data
+  headerRow: true,
+  totalsRow: true,
+  style: {
+    theme: 'TableStyleDark3',
+    showRowStripes: true,
+  },
+  columns: [
+    {name: 'Date', totalsRowLabel: 'Totals:', filterButton: true},
+    {name: 'Amount', totalsRowFunction: 'sum', filterButton: false},
+  ],
+});
+```
+
+To remove a table from worksheet
+
+```javascript
+ws.removeTable('MyTable'); // keep data in worksheet
+
+ws.removeTable('MyTable', true); // delete data in worksheet
 ```
 
 Note: Adding a table to a worksheet will modify the sheet by placing
@@ -1254,42 +1276,42 @@ totals) will be overwritten.
 
 The following table defines the properties supported by tables.
 
-| Table Property | Description       | Required | Default Value |
-| -------------- | ----------------- | -------- | ------------- |
-| name           | The name of the table | Y |    |
-| displayName    | The display name of the table | N | name |
-| ref            | Top left cell of the table | Y |   |
-| headerRow      | Show headers at top of table | N | true |
-| totalsRow      | Show totals at bottom of table | N | false |
-| style          | Extra style properties | N | {} |
-| columns        | Column definitions | Y |   |
-| rows           | Rows of data | Y |   |
+| Table Property | Description                    | Required | Default Value |
+| -------------- | ------------------------------ | -------- | ------------- |
+| name           | The name of the table          | Y        |               |
+| displayName    | The display name of the table  | N        | name          |
+| ref            | Top left cell of the table     | Y        |               |
+| headerRow      | Show headers at top of table   | N        | true          |
+| totalsRow      | Show totals at bottom of table | N        | false         |
+| style          | Extra style properties         | N        | {}            |
+| columns        | Column definitions             | Y        |               |
+| rows           | Rows of data                   | Y        |               |
 
 ### Table Style Properties[⬆](#contents)<!-- Link generated with jump2header -->
 
 The following table defines the properties supported within the table
 style property.
 
-| Style Property     | Description       | Required | Default Value |
-| ------------------ | ----------------- | -------- | ------------- |
-| theme              | The colour theme of the table | N |  'TableStyleMedium2'  |
-| showFirstColumn    | Highlight the first column (bold) | N |  false  |
-| showLastColumn     | Highlight the last column (bold) | N |  false  |
-| showRowStripes     | Alternate rows shown with background colour | N |  false  |
-| showColumnStripes  | Alternate rows shown with background colour | N |  false  |
+| Style Property    | Description                                 | Required | Default Value       |
+| ----------------- | ------------------------------------------- | -------- | ------------------- |
+| theme             | The colour theme of the table               | N        | 'TableStyleMedium2' |
+| showFirstColumn   | Highlight the first column (bold)           | N        | false               |
+| showLastColumn    | Highlight the last column (bold)            | N        | false               |
+| showRowStripes    | Alternate rows shown with background colour | N        | false               |
+| showColumnStripes | Alternate rows shown with background colour | N        | false               |
 
 ### Table Column Properties[⬆](#contents)<!-- Link generated with jump2header -->
 
 The following table defines the properties supported within each table
 column.
 
-| Column Property    | Description       | Required | Default Value |
-| ------------------ | ----------------- | -------- | ------------- |
-| name               | The name of the column, also used in the header | Y |    |
-| filterButton       | Switches the filter control in the header | N |  false  |
-| totalsRowLabel     | Label to describe the totals row (first column) | N | 'Total' |
-| totalsRowFunction  | Name of the totals function | N | 'none' |
-| totalsRowFormula   | Optional formula for custom functions | N |   |
+| Column Property   | Description                                     | Required | Default Value |
+| ----------------- | ----------------------------------------------- | -------- | ------------- |
+| name              | The name of the column, also used in the header | Y        |               |
+| filterButton      | Switches the filter control in the header       | N        | false         |
+| totalsRowLabel    | Label to describe the totals row (first column) | N        | 'Total'       |
+| totalsRowFunction | Name of the totals function                     | N        | 'none'        |
+| totalsRowFormula  | Optional formula for custom functions           | N        |               |
 
 ### Totals Functions[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -1298,30 +1320,30 @@ defined by columns. If any value other than 'custom' is used, it is not
 necessary to include the associated formula as this will be inserted
 by the table.
 
-| Totals Functions   | Description       |
-| ------------------ | ----------------- |
-| none               | No totals function for this column |
-| average            | Compute average for the column |
-| countNums          | Count the entries that are numbers |
-| count              | Count of entries |
-| max                | The maximum value in this column |
-| min                | The minimum value in this column |
-| stdDev             | The standard deviation for this column |
-| var                | The variance for this column |
-| sum                | The sum of entries for this column |
-| custom             | A custom formula. Requires an associated totalsRowFormula value. |
+| Totals Functions | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| none             | No totals function for this column                               |
+| average          | Compute average for the column                                   |
+| countNums        | Count the entries that are numbers                               |
+| count            | Count of entries                                                 |
+| max              | The maximum value in this column                                 |
+| min              | The minimum value in this column                                 |
+| stdDev           | The standard deviation for this column                           |
+| var              | The variance for this column                                     |
+| sum              | The sum of entries for this column                               |
+| custom           | A custom formula. Requires an associated totalsRowFormula value. |
 
 ### Table Style Themes[⬆](#contents)<!-- Link generated with jump2header -->
 
 Valid theme names follow the following pattern:
 
-* "TableStyle[Shade][Number]"
+- "TableStyle[Shade][number]"
 
 Shades, Numbers can be one of:
 
-* Light, 1-21
-* Medium, 1-28
-* Dark, 1-11
+- Light, 1-21
+- Medium, 1-28
+- Dark, 1-11
 
 For no theme, use the value null.
 
@@ -1391,11 +1413,7 @@ const table = ws.getTable('MyTable');
 table.removeColumns(1, 1);
 
 // insert new column (with data) at index 1
-table.addColumn(
-  {name: 'Letter', totalsRowFunction: 'custom', totalsRowFormula: 'ROW()', totalsRowResult: 6, filterButton: true},
-  ['a', 'b', 'c', 'd'],
-  2
-);
+table.addColumn({name: 'Letter', totalsRowFunction: 'custom', totalsRowFormula: 'ROW()', totalsRowResult: 6, filterButton: true}, ['a', 'b', 'c', 'd'], 2);
 
 // commit the table changes into the sheet
 table.commit();
@@ -1412,7 +1430,7 @@ const column = table.getColumn(1);
 // set some properties
 column.name = 'Code';
 column.filterButton = true;
-column.style = {font:{bold: true, name: 'Comic Sans MS'}};
+column.style = {font: {bold: true, name: 'Comic Sans MS'}};
 column.totalsRowLabel = 'Totals';
 column.totalsRowFunction = 'custom';
 column.totalsRowFormula = 'ROW()';
@@ -1422,18 +1440,17 @@ column.totalsRowResult = 10;
 table.commit();
 ```
 
-
 ## Styles[⬆](#contents)<!-- Link generated with jump2header -->
 
 Cells, Rows and Columns each support a rich set of styles and formats that affect how the cells are displayed.
 
 Styles are set by assigning the following properties:
 
-* <a href="#number-formats">numFmt</a>
-* <a href="#fonts">font</a>
-* <a href="#alignment">alignment</a>
-* <a href="#borders">border</a>
-* <a href="#fills">fill</a>
+- <a href="#number-formats">numFmt</a>
+- <a href="#fonts">font</a>
+- <a href="#alignment">alignment</a>
+- <a href="#borders">border</a>
+- <a href="#fills">fill</a>
 
 ```javascript
 // assign a style to a cell
@@ -1441,30 +1458,30 @@ ws.getCell('A1').numFmt = '0.00%';
 
 // Apply styles to worksheet columns
 ws.columns = [
-  { header: 'Id', key: 'id', width: 10 },
-  { header: 'Name', key: 'name', width: 32, style: { font: { name: 'Arial Black' } } },
-  { header: 'D.O.B.', key: 'DOB', width: 10, style: { numFmt: 'dd/mm/yyyy' } }
+  {header: 'Id', key: 'id', width: 10},
+  {header: 'Name', key: 'name', width: 32, style: {font: {name: 'Arial Black'}}},
+  {header: 'D.O.B.', key: 'DOB', width: 10, style: {numFmt: 'dd/mm/yyyy'}},
 ];
 
 // Set Column 3 to Currency Format
-ws.getColumn(3).numFmt = '"£"#,##0.00;[Red]\-"£"#,##0.00';
+ws.getColumn(3).numFmt = '"£"#,##0.00;[Red]-"£"#,##0.00';
 
 // Set Row 2 to Comic Sans.
-ws.getRow(2).font = { name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true };
+ws.getRow(2).font = {name: 'Comic Sans MS', family: 4, size: 16, underline: 'double', bold: true};
 ```
 
 When a style is applied to a row or column, it will be applied to all currently existing cells in that row or column.
- Also, any new cell that is created will inherit its initial styles from the row and column it belongs to.
+Also, any new cell that is created will inherit its initial styles from the row and column it belongs to.
 
 If a cell's row and column both define a specific style (e.g. font), the cell will use the row style over the column style.
- However if the row and column define different styles (e.g. column.numFmt and row.font), the cell will inherit the font from the row and the numFmt from the column.
+However if the row and column define different styles (e.g. column.numFmt and row.font), the cell will inherit the font from the row and the numFmt from the column.
 
 Caveat: All the above properties (with the exception of numFmt, which is a string), are JS object structures.
- If the same style object is assigned to more than one spreadsheet entity, then each entity will share the same style object.
- If the style object is later modified before the spreadsheet is serialized, then all entities referencing that style object will be modified too.
- This behaviour is intended to prioritize performance by reducing the number of JS objects created.
- If you want the style objects to be independent, you will need to clone them before assigning them.
- Also, by default, when a document is read from file (or stream) if spreadsheet entities share similar styles, then they will reference the same style object too.
+If the same style object is assigned to more than one spreadsheet entity, then each entity will share the same style object.
+If the style object is later modified before the spreadsheet is serialized, then all entities referencing that style object will be modified too.
+This behaviour is intended to prioritize performance by reducing the number of JS objects created.
+If you want the style objects to be independent, you will need to clone them before assigning them.
+Also, by default, when a document is read from file (or stream) if spreadsheet entities share similar styles, then they will reference the same style object too.
 
 ### Number Formats[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -1481,33 +1498,32 @@ ws.getCell('B1').numFmt = '0.00%';
 ### Fonts[⬆](#contents)<!-- Link generated with jump2header -->
 
 ```javascript
-
 // for the wannabe graphic designers out there
 ws.getCell('A1').font = {
   name: 'Comic Sans MS',
   family: 4,
   size: 16,
   underline: true,
-  bold: true
+  bold: true,
 };
 
 // for the graduate graphic designers...
 ws.getCell('A2').font = {
   name: 'Arial Black',
-  color: { argb: 'FF00FF00' },
+  color: {argb: 'FF00FF00'},
   family: 2,
   size: 14,
-  italic: true
+  italic: true,
 };
 
 // for the vertical align
 ws.getCell('A3').font = {
-  vertAlign: 'superscript'
+  vertAlign: 'superscript',
 };
 
 // note: the cell will store a reference to the font object assigned.
 // If the font object is changed afterwards, the cell font will change also...
-const font = { name: 'Arial', size: 12 };
+const font = {name: 'Arial', size: 12};
 ws.getCell('A3').font = font;
 font.size = 20; // Cell A3 now has font size 20!
 
@@ -1515,39 +1531,39 @@ font.size = 20; // Cell A3 now has font size 20!
 // the workbook is read from file or stream
 ```
 
-| Font Property | Description       | Example Value(s) |
-| ------------- | ----------------- | ---------------- |
-| name          | Font name. | 'Arial', 'Calibri', etc. |
-| family        | Font family for fallback. An integer value. | 1 - Serif, 2 - Sans Serif, 3 - Mono, Others - unknown |
-| scheme        | Font scheme. | 'minor', 'major', 'none' |
-| charset       | Font charset. An integer value. | 1, 2, etc. |
-| size          | Font size. An integer value. | 9, 10, 12, 16, etc. |
-| color         | Colour description, an object containing an ARGB value. | { argb: 'FFFF0000'} |
-| bold          | Font **weight** | true, false |
-| italic        | Font *slope* | true, false |
-| underline     | Font <u>underline</u> style | true, false, 'none', 'single', 'double', 'singleAccounting', 'doubleAccounting' |
-| strike        | Font <strike>strikethrough</strike> | true, false |
-| outline       | Font outline | true, false |
-| vertAlign     | Vertical align | 'superscript', 'subscript'
+| Font Property | Description                                             | Example Value(s)                                                                |
+| ------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| name          | Font name.                                              | 'Arial', 'Calibri', etc.                                                        |
+| family        | Font family for fallback. An integer value.             | 1 - Serif, 2 - Sans Serif, 3 - Mono, Others - unknown                           |
+| scheme        | Font scheme.                                            | 'minor', 'major', 'none'                                                        |
+| charset       | Font charset. An integer value.                         | 1, 2, etc.                                                                      |
+| size          | Font size. An integer value.                            | 9, 10, 12, 16, etc.                                                             |
+| color         | Colour description, an object containing an ARGB value. | { argb: 'FFFF0000'}                                                             |
+| bold          | Font **weight**                                         | true, false                                                                     |
+| italic        | Font _slope_                                            | true, false                                                                     |
+| underline     | Font <u>underline</u> style                             | true, false, 'none', 'single', 'double', 'singleAccounting', 'doubleAccounting' |
+| strike        | Font <strike>strikethrough</strike>                     | true, false                                                                     |
+| outline       | Font outline                                            | true, false                                                                     |
+| vertAlign     | Vertical align                                          | 'superscript', 'subscript'                                                      |
 
 ### Alignment[⬆](#contents)<!-- Link generated with jump2header -->
 
 ```javascript
 // set cell alignment to top-left, middle-center, bottom-right
-ws.getCell('A1').alignment = { vertical: 'top', horizontal: 'left' };
-ws.getCell('B1').alignment = { vertical: 'middle', horizontal: 'center' };
-ws.getCell('C1').alignment = { vertical: 'bottom', horizontal: 'right' };
+ws.getCell('A1').alignment = {vertical: 'top', horizontal: 'left'};
+ws.getCell('B1').alignment = {vertical: 'middle', horizontal: 'center'};
+ws.getCell('C1').alignment = {vertical: 'bottom', horizontal: 'right'};
 
 // set cell to wrap-text
-ws.getCell('D1').alignment = { wrapText: true };
+ws.getCell('D1').alignment = {wrapText: true};
 
 // set cell indent to 1
-ws.getCell('E1').alignment = { indent: 1 };
+ws.getCell('E1').alignment = {indent: 1};
 
 // set cell text rotation to 30deg upwards, 45deg downwards and vertical text
-ws.getCell('F1').alignment = { textRotation: 30 };
-ws.getCell('G1').alignment = { textRotation: -45 };
-ws.getCell('H1').alignment = { textRotation: 'vertical' };
+ws.getCell('F1').alignment = {textRotation: 30};
+ws.getCell('G1').alignment = {textRotation: -45};
+ws.getCell('H1').alignment = {textRotation: 'vertical'};
 ```
 
 **Valid Alignment Property Values**
@@ -1562,46 +1578,45 @@ ws.getCell('H1').alignment = { textRotation: 'vertical' };
 | centerContinuous |             |          |             |         |              |              |
 | distributed      |             |          |             |         |              |              |
 
-
 ### Borders[⬆](#contents)<!-- Link generated with jump2header -->
 
 ```javascript
 // set single thin border around A1
 ws.getCell('A1').border = {
-  top: {style:'thin'},
-  left: {style:'thin'},
-  bottom: {style:'thin'},
-  right: {style:'thin'}
+  top: {style: 'thin'},
+  left: {style: 'thin'},
+  bottom: {style: 'thin'},
+  right: {style: 'thin'},
 };
 
 // set double thin green border around A3
 ws.getCell('A3').border = {
-  top: {style:'double', color: {argb:'FF00FF00'}},
-  left: {style:'double', color: {argb:'FF00FF00'}},
-  bottom: {style:'double', color: {argb:'FF00FF00'}},
-  right: {style:'double', color: {argb:'FF00FF00'}}
+  top: {style: 'double', color: {argb: 'FF00FF00'}},
+  left: {style: 'double', color: {argb: 'FF00FF00'}},
+  bottom: {style: 'double', color: {argb: 'FF00FF00'}},
+  right: {style: 'double', color: {argb: 'FF00FF00'}},
 };
 
 // set thick red cross in A5
 ws.getCell('A5').border = {
-  diagonal: {up: true, down: true, style:'thick', color: {argb:'FFFF0000'}}
+  diagonal: {up: true, down: true, style: 'thick', color: {argb: 'FFFF0000'}},
 };
 ```
 
 **Valid Border Styles**
 
-* thin
-* dotted
-* dashDot
-* hair
-* dashDotDot
-* slantDashDot
-* mediumDashed
-* mediumDashDotDot
-* mediumDashDot
-* medium
-* double
-* thick
+- thin
+- dotted
+- dashDot
+- hair
+- dashDotDot
+- slantDashDot
+- mediumDashed
+- mediumDashDotDot
+- mediumDashDot
+- medium
+- double
+- thick
 
 ### Fills[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -1609,16 +1624,16 @@ ws.getCell('A5').border = {
 // fill A1 with red darkVertical stripes
 ws.getCell('A1').fill = {
   type: 'pattern',
-  pattern:'darkVertical',
-  fgColor:{argb:'FFFF0000'}
+  pattern: 'darkVertical',
+  fgColor: {argb: 'FFFF0000'},
 };
 
 // fill A2 with yellow dark trellis and blue behind
 ws.getCell('A2').fill = {
   type: 'pattern',
-  pattern:'darkTrellis',
-  fgColor:{argb:'FFFFFF00'},
-  bgColor:{argb:'FF0000FF'}
+  pattern: 'darkTrellis',
+  fgColor: {argb: 'FFFFFF00'},
+  bgColor: {argb: 'FF0000FF'},
 };
 
 // fill A3 with solid coral
@@ -1634,33 +1649,32 @@ ws.getCell('A4').fill = {
   gradient: 'angle',
   degree: 0,
   stops: [
-    {position:0, color:{argb:'FF0000FF'}},
-    {position:0.5, color:{argb:'FFFFFFFF'}},
-    {position:1, color:{argb:'FF0000FF'}}
-  ]
+    {position: 0, color: {argb: 'FF0000FF'}},
+    {position: 0.5, color: {argb: 'FFFFFFFF'}},
+    {position: 1, color: {argb: 'FF0000FF'}},
+  ],
 };
-
 
 // fill A5 with red-green gradient from center
 ws.getCell('A5').fill = {
   type: 'gradient',
   gradient: 'path',
-  center:{left:0.5,top:0.5},
+  center: {left: 0.5, top: 0.5},
   stops: [
-    {position:0, color:{argb:'FFFF0000'}},
-    {position:1, color:{argb:'FF00FF00'}}
-  ]
+    {position: 0, color: {argb: 'FFFF0000'}},
+    {position: 1, color: {argb: 'FF00FF00'}},
+  ],
 };
 ```
 
 #### Pattern Fills[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Property | Required | Description |
-| -------- | -------- | ----------- |
-| type     | Y        | Value: 'pattern'<br/>Specifies this fill uses patterns |
+| Property | Required | Description                                                                                  |
+| -------- | -------- | -------------------------------------------------------------------------------------------- |
+| type     | Y        | Value: 'pattern'<br/>Specifies this fill uses patterns                                       |
 | pattern  | Y        | Specifies type of pattern (see <a href="#valid-pattern-types">Valid Pattern Types</a> below) |
-| fgColor  | N        | Specifies the pattern foreground color. Default is black. |
-| bgColor  | N        | Specifies the pattern background color. Default is white. |
+| fgColor  | N        | Specifies the pattern foreground color. Default is black.                                    |
+| bgColor  | N        | Specifies the pattern background color. Default is white.                                    |
 
 Note: If you want to fill a cell using the `solid` pattern, then you don't need to specify `bgColor`.
 See example above for cell `A3` with a `solid` pattern and a coral `fgColor`.
@@ -1668,34 +1682,34 @@ See example above for cell `A3` with a `solid` pattern and a coral `fgColor`.
 
 **Valid Pattern Types**
 
-* none
-* solid
-* darkGray
-* mediumGray
-* lightGray
-* gray125
-* gray0625
-* darkHorizontal
-* darkVertical
-* darkDown
-* darkUp
-* darkGrid
-* darkTrellis
-* lightHorizontal
-* lightVertical
-* lightDown
-* lightUp
-* lightGrid
-* lightTrellis
+- none
+- solid
+- darkGray
+- mediumGray
+- lightGray
+- gray125
+- gray0625
+- darkHorizontal
+- darkVertical
+- darkDown
+- darkUp
+- darkGrid
+- darkTrellis
+- lightHorizontal
+- lightVertical
+- lightDown
+- lightUp
+- lightGrid
+- lightTrellis
 
 #### Gradient Fills[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Property | Required | Description |
-| -------- | -------- | ----------- |
-| type     | Y        | Value: 'gradient'<br/>Specifies this fill uses gradients |
-| gradient | Y        | Specifies gradient type. One of ['angle', 'path'] |
-| degree   | angle    | For 'angle' gradient, specifies the direction of the gradient. 0 is from the left to the right. Values from 1 - 359 rotates the direction clockwise |
-| center   | path     | For 'path' gradient. Specifies the relative coordinates for the start of the path. 'left' and 'top' values range from 0 to 1 |
+| Property | Required | Description                                                                                                                                                                                                                |
+| -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type     | Y        | Value: 'gradient'<br/>Specifies this fill uses gradients                                                                                                                                                                   |
+| gradient | Y        | Specifies gradient type. One of ['angle', 'path']                                                                                                                                                                          |
+| degree   | angle    | For 'angle' gradient, specifies the direction of the gradient. 0 is from the left to the right. Values from 1 - 359 rotates the direction clockwise                                                                        |
+| center   | path     | For 'path' gradient. Specifies the relative coordinates for the start of the path. 'left' and 'top' values range from 0 to 1                                                                                               |
 | stops    | Y        | Specifies the gradient colour sequence. Is an array of objects containing position and color starting with position 0 and ending with position 1. Intermediary positions may be used to specify other colours on the path. |
 
 **Caveats**
@@ -1708,27 +1722,25 @@ Take care with this fill to be sure it is supported by the target XLSX viewers.
 ### Rich Text[⬆](#contents)<!-- Link generated with jump2header -->
 
 Individual cells now support rich text or in-cell formatting.
- Rich text values can control the font properties of any number of sub-strings within the text value.
- See <a href="font">Fonts</a> for a complete list of details on what font properties are supported.
+Rich text values can control the font properties of any number of sub-strings within the text value.
+See <a href="font">Fonts</a> for a complete list of details on what font properties are supported.
 
 ```javascript
-
 ws.getCell('A1').value = {
-  'richText': [
-    {'font': {'size': 12,'color': {'theme': 0},'name': 'Calibri','family': 2,'scheme': 'minor'},'text': 'This is '},
-    {'font': {'italic': true,'size': 12,'color': {'theme': 0},'name': 'Calibri','scheme': 'minor'},'text': 'a'},
-    {'font': {'size': 12,'color': {'theme': 1},'name': 'Calibri','family': 2,'scheme': 'minor'},'text': ' '},
-    {'font': {'size': 12,'color': {'argb': 'FFFF6600'},'name': 'Calibri','scheme': 'minor'},'text': 'colorful'},
-    {'font': {'size': 12,'color': {'theme': 1},'name': 'Calibri','family': 2,'scheme': 'minor'},'text': ' text '},
-    {'font': {'size': 12,'color': {'argb': 'FFCCFFCC'},'name': 'Calibri','scheme': 'minor'},'text': 'with'},
-    {'font': {'size': 12,'color': {'theme': 1},'name': 'Calibri','family': 2,'scheme': 'minor'},'text': ' in-cell '},
-    {'font': {'bold': true,'size': 12,'color': {'theme': 1},'name': 'Calibri','family': 2,'scheme': 'minor'},'text': 'format'}
-  ]
+  richText: [
+    {font: {size: 12, color: {theme: 0}, name: 'Calibri', family: 2, scheme: 'minor'}, text: 'This is '},
+    {font: {italic: true, size: 12, color: {theme: 0}, name: 'Calibri', scheme: 'minor'}, text: 'a'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' '},
+    {font: {size: 12, color: {argb: 'FFFF6600'}, name: 'Calibri', scheme: 'minor'}, text: 'colorful'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' text '},
+    {font: {size: 12, color: {argb: 'FFCCFFCC'}, name: 'Calibri', scheme: 'minor'}, text: 'with'},
+    {font: {size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: ' in-cell '},
+    {font: {bold: true, size: 12, color: {theme: 1}, name: 'Calibri', family: 2, scheme: 'minor'}, text: 'format'},
+  ],
 };
 
 expect(ws.getCell('A1').text).to.equal('This is a colorful text with in-cell format');
 expect(ws.getCell('A1').type).to.equal(Excel.ValueType.RichText);
-
 ```
 
 ### Cell Protection[⬆](#contents)<!-- Link generated with jump2header -->
@@ -1744,9 +1756,9 @@ ws.getCell('A1').protection = {
 
 **Supported Protection Properties**
 
-| Property | Default | Description |
-| -------- | ------- | ----------- |
-| locked   | true    | Specifies whether a cell will be locked if the sheet is protected. |
+| Property | Default | Description                                                                   |
+| -------- | ------- | ----------------------------------------------------------------------------- |
+| locked   | true    | Specifies whether a cell will be locked if the sheet is protected.            |
 | hidden   | false   | Specifies whether a cell's formula will be visible if the sheet is protected. |
 
 ## Conditional Formatting[⬆](#contents)<!-- Link generated with jump2header -->
@@ -1780,178 +1792,180 @@ worksheet.addConditionalFormatting({
       type: 'expression',
       formulae: ['MOD(ROW()+COLUMN(),2)=0'],
       style: {fill: {type: 'pattern', pattern: 'solid', bgColor: {argb: 'FF00FF00'}}},
-    }
-  ]
-})
+    },
+  ],
+});
 ```
 
 **Supported Conditional Formatting Rule Types**
 
-| Type         | Description |
-| ------------ | ----------- |
-| expression   | Any custom function may be used to activate the rule. |
-| cellIs       | Compares cell value with supplied formula using specified operator |
-| top10        | Applies formatting to cells with values in top (or bottom) ranges |
-| aboveAverage | Applies formatting to cells with values above (or below) average |
-| colorScale   | Applies a coloured background to cells based on where their values lie in the range |
-| iconSet      | Adds one of a range of icons to cells based on value |
-| containsText | Applies formatting based on whether cell a specific text |
+| Type         | Description                                                                           |
+| ------------ | ------------------------------------------------------------------------------------- |
+| expression   | Any custom function may be used to activate the rule.                                 |
+| cellIs       | Compares cell value with supplied formula using specified operator                    |
+| top10        | Applies formatting to cells with values in top (or bottom) ranges                     |
+| aboveAverage | Applies formatting to cells with values above (or below) average                      |
+| colorScale   | Applies a coloured background to cells based on where their values lie in the range   |
+| iconSet      | Adds one of a range of icons to cells based on value                                  |
+| containsText | Applies formatting based on whether cell a specific text                              |
 | timePeriod   | Applies formatting based on whether cell datetime value lies within a specified range |
 
 ### Expression[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field    | Optional | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| type     |          |         | 'expression' |
-| priority | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| formulae |          |         | array of 1 formula string that returns a true/false value. To reference the cell value, use the top-left cell address |
-| style    |          |         | style structure to apply if the formula returns true |
+| Field    | Optional | Default      | Description                                                                                                           |
+| -------- | -------- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| type     |          |              | 'expression'                                                                                                          |
+| priority | Y        | &lt;auto&gt; | determines priority ordering of styles                                                                                |
+| formulae |          |              | array of 1 formula string that returns a true/false value. To reference the cell value, use the top-left cell address |
+| style    |          |              | style structure to apply if the formula returns true                                                                  |
 
 ### Cell Is[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field    | Optional | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| type     |          |         | 'cellIs' |
-| priority | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| operator |          |         | how to compare cell value with formula result |
-| formulae |          |         | array of 1 formula string that returns the value to compare against each cell |
-| style    |          |         | style structure to apply if the comparison returns true |
+| Field    | Optional | Default      | Description                                                                   |
+| -------- | -------- | ------------ | ----------------------------------------------------------------------------- |
+| type     |          |              | 'cellIs'                                                                      |
+| priority | Y        | &lt;auto&gt; | determines priority ordering of styles                                        |
+| operator |          |              | how to compare cell value with formula result                                 |
+| formulae |          |              | array of 1 formula string that returns the value to compare against each cell |
+| style    |          |              | style structure to apply if the comparison returns true                       |
 
 **Cell Is Operators**
 
-| Operator    | Description |
-| ----------- | ----------- |
-| equal       | Apply format if cell value equals formula value |
-| greaterThan | Apply format if cell value is greater than formula value |
-| lessThan    | Apply format if cell value is less than formula value |
+| Operator    | Description                                                          |
+| ----------- | -------------------------------------------------------------------- |
+| equal       | Apply format if cell value equals formula value                      |
+| greaterThan | Apply format if cell value is greater than formula value             |
+| lessThan    | Apply format if cell value is less than formula value                |
 | between     | Apply format if cell value is between two formula values (inclusive) |
-
 
 ### Top 10[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field    | Optional | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| type     |          |         | 'top10' |
-| priority | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| rank     | Y        | 10      | specifies how many top (or bottom) values are included in the formatting |
-| percent  | Y        | false   | if true, the rank field is a percentage, not an absolute |
-| bottom   | Y        | false   | if true, the bottom values are included instead of the top |
-| style    |          |         | style structure to apply if the comparison returns true |
+| Field    | Optional | Default      | Description                                                              |
+| -------- | -------- | ------------ | ------------------------------------------------------------------------ |
+| type     |          |              | 'top10'                                                                  |
+| priority | Y        | &lt;auto&gt; | determines priority ordering of styles                                   |
+| rank     | Y        | 10           | specifies how many top (or bottom) values are included in the formatting |
+| percent  | Y        | false        | if true, the rank field is a percentage, not an absolute                 |
+| bottom   | Y        | false        | if true, the bottom values are included instead of the top               |
+| style    |          |              | style structure to apply if the comparison returns true                  |
 
 ### Above Average[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field         | Optional | Default | Description |
-| ------------- | -------- | ------- | ----------- |
-| type          |          |         | 'aboveAverage' |
-| priority      | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| aboveAverage  | Y        | false   | if true, the rank field is a percentage, not an absolute |
-| style         |          |         | style structure to apply if the comparison returns true |
+| Field        | Optional | Default      | Description                                              |
+| ------------ | -------- | ------------ | -------------------------------------------------------- |
+| type         |          |              | 'aboveAverage'                                           |
+| priority     | Y        | &lt;auto&gt; | determines priority ordering of styles                   |
+| aboveAverage | Y        | false        | if true, the rank field is a percentage, not an absolute |
+| style        |          |              | style structure to apply if the comparison returns true  |
 
 ### Color Scale[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field         | Optional | Default | Description |
-| ------------- | -------- | ------- | ----------- |
-| type          |          |         | 'colorScale' |
-| priority      | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| cfvo          |          |         | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range |
-| color         |          |         | corresponding array of colours to use at given way points |
-| style         |          |         | style structure to apply if the comparison returns true |
+| Field    | Optional | Default      | Description                                                                                   |
+| -------- | -------- | ------------ | --------------------------------------------------------------------------------------------- |
+| type     |          |              | 'colorScale'                                                                                  |
+| priority | Y        | &lt;auto&gt; | determines priority ordering of styles                                                        |
+| cfvo     |          |              | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range |
+| color    |          |              | corresponding array of colours to use at given way points                                     |
+| style    |          |              | style structure to apply if the comparison returns true                                       |
 
 ### Icon Set[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field         | Optional | Default | Description |
-| ------------- | -------- | ------- | ----------- |
-| type          |          |         | 'iconSet' |
-| priority      | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| iconSet       | Y        | 3TrafficLights | name of icon set to use |
-| showValue     |          | true    | Specifies whether the cells in the applied range display the icon and cell value, or the icon only |
-| reverse       |          | false   | Specifies whether the icons in the icon set specified in iconSet are show in reserve order. If custom equals "true" this value must be ignored |
-| custom        |          |  false  | Specifies whether a custom set of icons is used |
-| cfvo          |          |         | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range |
-| style         |          |         | style structure to apply if the comparison returns true |
+| Field     | Optional | Default        | Description                                                                                                                                    |
+| --------- | -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| type      |          |                | 'iconSet'                                                                                                                                      |
+| priority  | Y        | &lt;auto&gt;   | determines priority ordering of styles                                                                                                         |
+| iconSet   | Y        | 3TrafficLights | name of icon set to use                                                                                                                        |
+| showValue |          | true           | Specifies whether the cells in the applied range display the icon and cell value, or the icon only                                             |
+| reverse   |          | false          | Specifies whether the icons in the icon set specified in iconSet are show in reserve order. If custom equals "true" this value must be ignored |
+| custom    |          | false          | Specifies whether a custom set of icons is used                                                                                                |
+| cfvo      |          |                | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range                                                  |
+| style     |          |                | style structure to apply if the comparison returns true                                                                                        |
 
 ### Data Bar[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field      | Optional | Default | Description |
-| ---------- | -------- | ------- | ----------- |
-| type       |          |         | 'dataBar' |
-| priority   | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| minLength  |          | 0       | Specifies the length of the shortest data bar in this conditional formatting range |
-| maxLength  |          | 100     | Specifies the length of the longest data bar in this conditional formatting range |
-| showValue  |          | true    | Specifies whether the cells in the conditional formatting range display both the data bar and the numeric value or the data bar |
-| gradient   |          | true    | Specifies whether the data bar has a gradient fill |
-| border     |          | true    | Specifies whether the data bar has a border |
-| negativeBarColorSameAsPositive  |                | true        | Specifies whether the data bar has a negative bar color that is different from the positive bar color |
-| negativeBarBorderColorSameAsPositive  |          | true        | Specifies whether the data bar has a negative border color that is different from the positive border color |
-| axisPosition  |       | 'auto'             | Specifies the axis position for the data bar |
-| direction  |          | 'leftToRight'      | Specifies the direction of the data bar |
-| cfvo          |          |         | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range |
-| style         |          |         | style structure to apply if the comparison returns true |
+| Field                                | Optional | Default       | Description                                                                                                                     |
+| ------------------------------------ | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| type                                 |          |               | 'dataBar'                                                                                                                       |
+| priority                             | Y        | &lt;auto&gt;  | determines priority ordering of styles                                                                                          |
+| minLength                            |          | 0             | Specifies the length of the shortest data bar in this conditional formatting range                                              |
+| maxLength                            |          | 100           | Specifies the length of the longest data bar in this conditional formatting range                                               |
+| showValue                            |          | true          | Specifies whether the cells in the conditional formatting range display both the data bar and the numeric value or the data bar |
+| gradient                             |          | true          | Specifies whether the data bar has a gradient fill                                                                              |
+| border                               |          | true          | Specifies whether the data bar has a border                                                                                     |
+| negativeBarColorSameAsPositive       |          | true          | Specifies whether the data bar has a negative bar color that is different from the positive bar color                           |
+| negativeBarBorderColorSameAsPositive |          | true          | Specifies whether the data bar has a negative border color that is different from the positive border color                     |
+| axisPosition                         |          | 'auto'        | Specifies the axis position for the data bar                                                                                    |
+| direction                            |          | 'leftToRight' | Specifies the direction of the data bar                                                                                         |
+| cfvo                                 |          |               | array of 2 to 5 Conditional Formatting Value Objects specifying way-points in the value range                                   |
+| style                                |          |               | style structure to apply if the comparison returns true                                                                         |
 
 ### Contains Text[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field    | Optional | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| type     |          |         | 'containsText' |
-| priority | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| operator |          |         | type of text comparison |
-| text     |          |         | text to search for |
-| style    |          |         | style structure to apply if the comparison returns true |
+| Field    | Optional | Default      | Description                                             |
+| -------- | -------- | ------------ | ------------------------------------------------------- |
+| type     |          |              | 'containsText'                                          |
+| priority | Y        | &lt;auto&gt; | determines priority ordering of styles                  |
+| operator |          |              | type of text comparison                                 |
+| text     |          |              | text to search for                                      |
+| style    |          |              | style structure to apply if the comparison returns true |
 
 **Contains Text Operators**
 
-| Operator          | Description |
-| ----------------- | ----------- |
+| Operator          | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
 | containsText      | Apply format if cell value contains the value specified in the 'text' field |
-| containsBlanks    | Apply format if cell value contains blanks |
-| notContainsBlanks | Apply format if cell value does not contain blanks |
-| containsErrors    | Apply format if cell value contains errors |
-| notContainsErrors | Apply format if cell value does not contain errors |
+| containsBlanks    | Apply format if cell value contains blanks                                  |
+| notContainsBlanks | Apply format if cell value does not contain blanks                          |
+| containsErrors    | Apply format if cell value contains errors                                  |
+| notContainsErrors | Apply format if cell value does not contain errors                          |
 
 ### Time Period[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field      | Optional | Default | Description |
-| ---------- | -------- | ------- | ----------- |
-| type       |          |         | 'timePeriod' |
-| priority   | Y        | &lt;auto&gt;  | determines priority ordering of styles |
-| timePeriod |          |         | what time period to compare cell value to |
-| style      |          |         | style structure to apply if the comparison returns true |
+| Field      | Optional | Default      | Description                                             |
+| ---------- | -------- | ------------ | ------------------------------------------------------- |
+| type       |          |              | 'timePeriod'                                            |
+| priority   | Y        | &lt;auto&gt; | determines priority ordering of styles                  |
+| timePeriod |          |              | what time period to compare cell value to               |
+| style      |          |              | style structure to apply if the comparison returns true |
 
 **Time Periods**
 
-| Time Period       | Description |
-| ----------------- | ----------- |
-| lastWeek          | Apply format if cell value falls within the last week |
-| thisWeek          | Apply format if cell value falls in this week |
-| nextWeek          | Apply format if cell value falls in the next week |
-| yesterday         | Apply format if cell value is equal to yesterday |
-| today             | Apply format if cell value is equal to today |
-| tomorrow          | Apply format if cell value is equal to tomorrow |
-| last7Days         | Apply format if cell value falls within the last 7 days |
-| lastMonth         | Apply format if cell value falls in last month |
-| thisMonth         | Apply format if cell value falls in this month |
-| nextMonth         | Apply format if cell value falls in next month |
+| Time Period | Description                                             |
+| ----------- | ------------------------------------------------------- |
+| lastWeek    | Apply format if cell value falls within the last week   |
+| thisWeek    | Apply format if cell value falls in this week           |
+| nextWeek    | Apply format if cell value falls in the next week       |
+| yesterday   | Apply format if cell value is equal to yesterday        |
+| today       | Apply format if cell value is equal to today            |
+| tomorrow    | Apply format if cell value is equal to tomorrow         |
+| last7Days   | Apply format if cell value falls within the last 7 days |
+| lastMonth   | Apply format if cell value falls in last month          |
+| thisMonth   | Apply format if cell value falls in this month          |
+| nextMonth   | Apply format if cell value falls in next month          |
 
 ## Outline Levels[⬆](#contents)<!-- Link generated with jump2header -->
 
 Excel supports outlining; where rows or columns can be expanded or collapsed depending on what level of detail the user wishes to view.
 
 Outline levels can be defined in column setup:
+
 ```javascript
 worksheet.columns = [
-  { header: 'Id', key: 'id', width: 10 },
-  { header: 'Name', key: 'name', width: 32 },
-  { header: 'D.O.B.', key: 'DOB', width: 10, outlineLevel: 1 }
+  {header: 'Id', key: 'id', width: 10},
+  {header: 'Name', key: 'name', width: 32},
+  {header: 'D.O.B.', key: 'DOB', width: 10, outlineLevel: 1},
 ];
 ```
 
 Or directly on the row or column
+
 ```javascript
 worksheet.getColumn(3).outlineLevel = 1;
 worksheet.getRow(3).outlineLevel = 1;
 ```
 
 The sheet outline levels can be set on the worksheet
+
 ```javascript
 // set column outline level
 worksheet.properties.outlineLevelCol = 1;
@@ -1961,6 +1975,7 @@ worksheet.properties.outlineLevelRow = 1;
 ```
 
 Note: adjusting outline levels on rows or columns or the outline levels on the worksheet will incur a side effect of also modifying the collapsed property of all rows or columns affected by the property change. E.g.:
+
 ```javascript
 worksheet.properties.outlineLevelCol = 1;
 
@@ -2008,7 +2023,7 @@ const imageId2 = workbook.addImage({
 });
 
 // add image to workbook by base64
-const myBase64Image = "data:image/png;base64,iVBORw0KG...";
+const myBase64Image = 'data:image/png;base64,iVBORw0KG...';
 const imageId2 = workbook.addImage({
   base64: myBase64Image,
   extension: 'png',
@@ -2042,25 +2057,25 @@ Fractions of cells can be specified by using floating point numbers, e.g. the mi
 ```javascript
 // insert an image over part of B2:D6
 worksheet.addImage(imageId2, {
-  tl: { col: 1.5, row: 1.5 },
-  br: { col: 3.5, row: 5.5 }
+  tl: {col: 1.5, row: 1.5},
+  br: {col: 3.5, row: 5.5},
 });
 ```
 
 The cell range can also have the property 'editAs' which will control how the image is anchored to the cell(s)
 It can have one of the following values:
 
-| Value     | Description |
-| --------- | ----------- |
-| undefined | It specifies the image will be moved and sized with cells |
+| Value     | Description                                                       |
+| --------- | ----------------------------------------------------------------- |
+| undefined | It specifies the image will be moved and sized with cells         |
 | oneCell   | This is the default. Image will be moved with cells but not sized |
-| absolute  | Image will not be moved or sized with cells |
+| absolute  | Image will not be moved or sized with cells                       |
 
 ```javascript
 ws.addImage(imageId, {
-  tl: { col: 0.1125, row: 0.4 },
-  br: { col: 2.101046875, row: 3.4 },
-  editAs: 'oneCell'
+  tl: {col: 0.1125, row: 0.4},
+  br: {col: 2.101046875, row: 3.4},
+  editAs: 'oneCell',
 });
 ```
 
@@ -2070,8 +2085,8 @@ You can add an image to a cell and then define its width and height in pixels at
 
 ```javascript
 worksheet.addImage(imageId2, {
-  tl: { col: 0, row: 0 },
-  ext: { width: 500, height: 200 }
+  tl: {col: 0, row: 0},
+  ext: {width: 500, height: 200},
 });
 ```
 
@@ -2081,12 +2096,12 @@ You can add an image with hyperlinks to a cell, and defines the hyperlinks in im
 
 ```javascript
 worksheet.addImage(imageId2, {
-  tl: { col: 0, row: 0 },
-  ext: { width: 500, height: 200 },
+  tl: {col: 0, row: 0},
+  ext: {width: 500, height: 200},
   hyperlinks: {
     hyperlink: 'http://www.somewhere.com',
-    tooltip: 'http://www.somewhere.com'
-  }
+    tooltip: 'http://www.somewhere.com',
+  },
 });
 ```
 
@@ -2104,7 +2119,6 @@ Worksheet protection can also be removed:
 worksheet.unprotect();
 ```
 
-
 See <a href="#cell-protection">Cell Protection</a> for details on how
 to modify individual cell protection.
 
@@ -2116,24 +2130,22 @@ faster or more resilient.
 
 ### Sheet Protection Options[⬆](#contents)<!-- Link generated with jump2header -->
 
-| Field               | Default | Description |
-| ------------------- | ------- | ----------- |
-| selectLockedCells   | true    | Lets the user select locked cells |
-| selectUnlockedCells | true    | Lets the user select unlocked cells |
-| formatCells         | false   | Lets the user format cells |
-| formatColumns       | false   | Lets the user format columns |
-| formatRows          | false   | Lets the user format rows |
-| insertRows          | false   | Lets the user insert rows |
-| insertColumns       | false   | Lets the user insert columns |
-| insertHyperlinks    | false   | Lets the user insert hyperlinks |
-| deleteRows          | false   | Lets the user delete rows |
-| deleteColumns       | false   | Lets the user delete columns |
-| sort                | false   | Lets the user sort data |
-| autoFilter          | false   | Lets the user filter data in tables |
-| pivotTables         | false   | Lets the user use pivot tables |
+| Field               | Default | Description                                                             |
+| ------------------- | ------- | ----------------------------------------------------------------------- |
+| selectLockedCells   | true    | Lets the user select locked cells                                       |
+| selectUnlockedCells | true    | Lets the user select unlocked cells                                     |
+| formatCells         | false   | Lets the user format cells                                              |
+| formatColumns       | false   | Lets the user format columns                                            |
+| formatRows          | false   | Lets the user format rows                                               |
+| insertRows          | false   | Lets the user insert rows                                               |
+| insertColumns       | false   | Lets the user insert columns                                            |
+| insertHyperlinks    | false   | Lets the user insert hyperlinks                                         |
+| deleteRows          | false   | Lets the user delete rows                                               |
+| deleteColumns       | false   | Lets the user delete columns                                            |
+| sort                | false   | Lets the user sort data                                                 |
+| autoFilter          | false   | Lets the user filter data in tables                                     |
+| pivotTables         | false   | Lets the user use pivot tables                                          |
 | spinCount           | 100000  | The number of hash iterations performed when protecting or unprotecting |
-
-
 
 ## File I/O[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2153,12 +2165,10 @@ const workbook = new Excel.Workbook();
 await workbook.xlsx.readFile(filename);
 // ... use workbook
 
-
 // read from a stream
 const workbook = new Excel.Workbook();
 await workbook.xlsx.read(stream);
 // ... use workbook
-
 
 // load from buffer
 const workbook = new Excel.Workbook();
@@ -2196,12 +2206,12 @@ const buffer = await workbook.xlsx.writeBuffer();
 
 Options supported when reading CSV files.
 
-| Field            |  Required   |    Type     |Description  |
-| ---------------- | ----------- | ----------- | ----------- |
-| dateFormats      |     N       |  Array      | Specify the date encoding format of dayjs. |
-| map              |     N       |  Function   | Custom Array.prototype.map() callback function for processing data. |
-| sheetName        |     N       |  String     | Specify worksheet name. |
-| parserOptions    |     N       |  Object     | [parseOptions options](https://c2fo.github.io/fast-csv/docs/parsing/options)  @fast-csv/format module to write csv data. |
+| Field         | Required | Type     | Description                                                                                                             |
+| ------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| dateFormats   | N        | Array    | Specify the date encoding format of dayjs.                                                                              |
+| map           | N        | Function | Custom Array.prototype.map() callback function for processing data.                                                     |
+| sheetName     | N        | String   | Specify worksheet name.                                                                                                 |
+| parserOptions | N        | Object   | [parseOptions options](https://c2fo.github.io/fast-csv/docs/parsing/options) @fast-csv/format module to write csv data. |
 
 ```javascript
 // read from a file
@@ -2209,27 +2219,24 @@ const workbook = new Excel.Workbook();
 const worksheet = await workbook.csv.readFile(filename);
 // ... use workbook or worksheet
 
-
 // read from a stream
 const workbook = new Excel.Workbook();
 const worksheet = await workbook.csv.read(stream);
 // ... use workbook or worksheet
 
-
 // read from a file with European Dates
 const workbook = new Excel.Workbook();
 const options = {
-  dateFormats: ['DD/MM/YYYY']
+  dateFormats: ['DD/MM/YYYY'],
 };
 const worksheet = await workbook.csv.readFile(filename, options);
 // ... use workbook or worksheet
-
 
 // read from a file with custom value parsing
 const workbook = new Excel.Workbook();
 const options = {
   map(value, index) {
-    switch(index) {
+    switch (index) {
       case 0:
         // column 1 is string
         return value;
@@ -2256,14 +2263,14 @@ const worksheet = await workbook.csv.readFile(filename, options);
 
 The CSV parser uses [fast-csv](https://www.npmjs.com/package/fast-csv) to read the CSV file.
 The formatterOptions in the options passed to the above write function will be passed to the @fast-csv/format module to write csv data.
- Please refer to the fast-csv README.md for details.
+Please refer to the fast-csv README.md for details.
 
 Dates are parsed using the npm module [dayjs](https://www.npmjs.com/package/dayjs).
- If a dateFormats array is not supplied, the following dateFormats are used:
+If a dateFormats array is not supplied, the following dateFormats are used:
 
-* 'YYYY-MM-DD\[T\]HH:mm:ss'
-* 'MM-DD-YYYY'
-* 'YYYY-MM-DD'
+- 'YYYY-MM-DD\[T\]HH:mm:ss'
+- 'MM-DD-YYYY'
+- 'YYYY-MM-DD'
 
 Please refer to the [dayjs CustomParseFormat plugin](https://github.com/iamkun/dayjs/blob/HEAD/docs/en/Plugin.md#customparseformat) for details on how to structure a dateFormat.
 
@@ -2271,19 +2278,18 @@ Please refer to the [dayjs CustomParseFormat plugin](https://github.com/iamkun/d
 
 Options supported when writing to a CSV file.
 
-| Field            |  Required   |    Type     | Description |
-| ---------------- | ----------- | ----------- | ----------- |
-| dateFormat       |     N       |  String     | Specify the date encoding format of dayjs. |
-| dateUTC          |     N       |  Boolean    | Specify whether ExcelJS uses `dayjs.utc ()` to convert time zone for parsing dates. |
-| encoding         |     N       |  String     | Specify file encoding format. (Only applies to `.writeFile`.) |
-| includeEmptyRows |     N       |  Boolean    | Specifies whether empty rows can be written. |
-| map              |     N       |  Function   | Custom Array.prototype.map() callback function for processing row values. |
-| sheetName        |     N       |  String     | Specify worksheet name. |
-| sheetId          |     N       |  Number     | Specify worksheet ID. |
-| formatterOptions |     N       |  Object     | [formatterOptions options](https://c2fo.github.io/fast-csv/docs/formatting/options/) @fast-csv/format module to write csv data. |
+| Field            | Required | Type     | Description                                                                                                                     |
+| ---------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| dateFormat       | N        | String   | Specify the date encoding format of dayjs.                                                                                      |
+| dateUTC          | N        | Boolean  | Specify whether ExcelJS uses `dayjs.utc ()` to convert time zone for parsing dates.                                             |
+| encoding         | N        | String   | Specify file encoding format. (Only applies to `.writeFile`.)                                                                   |
+| includeEmptyRows | N        | Boolean  | Specifies whether empty rows can be written.                                                                                    |
+| map              | N        | Function | Custom Array.prototype.map() callback function for processing row values.                                                       |
+| sheetName        | N        | String   | Specify worksheet name.                                                                                                         |
+| sheetId          | N        | Number   | Specify worksheet ID.                                                                                                           |
+| formatterOptions | N        | Object   | [formatterOptions options](https://c2fo.github.io/fast-csv/docs/formatting/options/) @fast-csv/format module to write csv data. |
 
 ```javascript
-
 // write to a file
 const workbook = createAndFillWorkbook();
 await workbook.csv.writeFile(filename);
@@ -2291,7 +2297,7 @@ await workbook.csv.writeFile(filename);
 // write to a stream
 // Be careful that you need to provide sheetName or
 // sheetId for correct import to csv.
-await workbook.csv.write(stream, { sheetName: 'Page name' });
+await workbook.csv.write(stream, {sheetName: 'Page name'});
 
 // write to a file with European Date-Times
 const workbook = new Excel.Workbook();
@@ -2301,12 +2307,11 @@ const options = {
 };
 await workbook.csv.writeFile(filename, options);
 
-
 // write to a file with custom value formatting
 const workbook = new Excel.Workbook();
 const options = {
   map(value, index) {
-    switch(index) {
+    switch (index) {
       case 0:
         // column 1 is string
         return value;
@@ -2334,33 +2339,33 @@ const buffer = await workbook.csv.writeBuffer();
 ```
 
 The CSV parser uses [fast-csv](https://www.npmjs.com/package/fast-csv) to write the CSV file.
- The formatterOptions in the options passed to the above write function will be passed to the @fast-csv/format module to write csv data.
- Please refer to the fast-csv README.md for details.
+The formatterOptions in the options passed to the above write function will be passed to the @fast-csv/format module to write csv data.
+Please refer to the fast-csv README.md for details.
 
 Dates are formatted using the npm module [dayjs](https://www.npmjs.com/package/dayjs).
- If no dateFormat is supplied, dayjs.ISO_8601 is used.
- When writing a CSV you can supply the boolean dateUTC as true to have ExcelJS parse the date without automatically
- converting the timezone using `dayjs.utc()`.
+If no dateFormat is supplied, dayjs.ISO_8601 is used.
+When writing a CSV you can supply the boolean dateUTC as true to have ExcelJS parse the date without automatically
+converting the timezone using `dayjs.utc()`.
 
 ### Streaming I/O[⬆](#contents)<!-- Link generated with jump2header -->
 
 The File I/O documented above requires that an entire workbook is built up in memory before the file can be written.
- While convenient, it can limit the size of the document due to the amount of memory required.
+While convenient, it can limit the size of the document due to the amount of memory required.
 
 A streaming writer (or reader) processes the workbook or worksheet data as it is generated,
- converting it into file form as it goes. Typically this is much more efficient on memory as the final
- memory footprint and even intermediate memory footprints are much more compact than with the document version,
- especially when you consider that the row and cell objects are disposed once they are committed.
+converting it into file form as it goes. Typically this is much more efficient on memory as the final
+memory footprint and even intermediate memory footprints are much more compact than with the document version,
+especially when you consider that the row and cell objects are disposed once they are committed.
 
 The interface to the streaming workbook and worksheet is almost the same as the document versions with a few minor practical differences:
 
-* Once a worksheet is added to a workbook, it cannot be removed.
-* Once a row is committed, it is no longer accessible since it will have been dropped from the worksheet.
-* unMergeCells() is not supported.
+- Once a worksheet is added to a workbook, it cannot be removed.
+- Once a row is committed, it is no longer accessible since it will have been dropped from the worksheet.
+- unMergeCells() is not supported.
 
 Note that it is possible to build the entire workbook without committing any rows.
- When the workbook is committed, all added worksheets (including all uncommitted rows) will be automatically committed.
- However in this case, little will have been gained over the Document version.
+When the workbook is committed, all added worksheets (including all uncommitted rows) will be automatically committed.
+However in this case, little will have been gained over the Document version.
 
 #### Streaming XLSX[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2370,31 +2375,31 @@ The streaming XLSX workbook writer is available in the ExcelJS.stream.xlsx names
 
 The constructor takes an optional options object with the following fields:
 
-| Field            | Description |
-| ---------------- | ----------- |
-| stream           | Specifies a writable stream to write the XLSX workbook to. |
-| filename         | If stream not specified, this field specifies the path to a file to write the XLSX workbook to. |
-| useSharedStrings | Specifies whether to use shared strings in the workbook. Default is `false`. |
-| useStyles        | Specifies whether to add style information to the workbook. Styles can add some performance overhead. Default is `false`. |
+| Field            | Description                                                                                                                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stream           | Specifies a writable stream to write the XLSX workbook to.                                                                                                                          |
+| filename         | If stream not specified, this field specifies the path to a file to write the XLSX workbook to.                                                                                     |
+| useSharedStrings | Specifies whether to use shared strings in the workbook. Default is `false`.                                                                                                        |
+| useStyles        | Specifies whether to add style information to the workbook. Styles can add some performance overhead. Default is `false`.                                                           |
 | zip              | [Zip options](https://www.archiverjs.com/global.html#ZipOptions) that ExcelJS internally passes to [Archiver](https://github.com/archiverjs/node-archiver). Default is `undefined`. |
 
 If neither stream nor filename is specified in the options, the workbook writer will create a StreamBuf object
- that will store the contents of the XLSX workbook in memory.
- This StreamBuf object, which can be accessed via the property workbook.stream, can be used to either
- access the bytes directly by stream.read() or to pipe the contents to another stream.
+that will store the contents of the XLSX workbook in memory.
+This StreamBuf object, which can be accessed via the property workbook.stream, can be used to either
+access the bytes directly by stream.read() or to pipe the contents to another stream.
 
 ```javascript
 // construct a streaming XLSX workbook writer with styles and shared strings
 const options = {
   filename: './streamed-workbook.xlsx',
   useStyles: true,
-  useSharedStrings: true
+  useSharedStrings: true,
 };
 const workbook = new Excel.stream.xlsx.WorkbookWriter(options);
 ```
 
 In general, the interface to the streaming XLSX writer is the same as the Document workbook (and worksheets)
- described above, in fact the row, cell and style objects are the same.
+described above, in fact the row, cell and style objects are the same.
 
 However there are some differences...
 
@@ -2405,14 +2410,16 @@ As seen above, the WorkbookWriter will typically require the output stream or fi
 **Committing Data**
 
 When a worksheet row is ready, it should be committed so that the row object and contents can be freed.
- Typically this would be done as each row is added...
+Typically this would be done as each row is added...
 
 ```javascript
-worksheet.addRow({
-   id: i,
-   name: theName,
-   etc: someOtherDetail
-}).commit();
+worksheet
+  .addRow({
+    id: i,
+    name: theName,
+    etc: someOtherDetail,
+  })
+  .commit();
 ```
 
 The reason the WorksheetWriter does not commit rows as they are added is to allow cells to be merged across rows:
@@ -2433,7 +2440,7 @@ worksheet.commit();
 ```
 
 To complete the XLSX document, the workbook must be committed. If any worksheet in a workbook are uncommitted,
- they will be committed automatically as part of the workbook commit.
+they will be committed automatically as part of the workbook commit.
 
 ```javascript
 // Finished the workbook.
@@ -2447,15 +2454,15 @@ The streaming XLSX workbook reader is available in the ExcelJS.stream.xlsx names
 
 The constructor takes a required input argument and an optional options argument:
 
-| Argument              | Description |
-| --------------------- | ----------- |
-| input (required)      | Specifies the name of the file or the readable stream from which to read the XLSX workbook. |
-| options (optional)    | Specifies how to handle the event types occuring during the read parsing. |
-| options.entries       | Specifies whether to emit entries (`'emit'`) or not (`'ignore'`). Default is `'emit'`. |
+| Argument              | Description                                                                                                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| input (required)      | Specifies the name of the file or the readable stream from which to read the XLSX workbook.                                                                                                                                                                                             |
+| options (optional)    | Specifies how to handle the event types occuring during the read parsing.                                                                                                                                                                                                               |
+| options.entries       | Specifies whether to emit entries (`'emit'`) or not (`'ignore'`). Default is `'emit'`.                                                                                                                                                                                                  |
 | options.sharedStrings | Specifies whether to cache shared strings (`'cache'`), which inserts them into the respective cell values, or whether to emit them (`'emit'`) or ignore them (`'ignore'`), in both of which case the cell value will be a reference to the shared string's index. Default is `'cache'`. |
-| options.hyperlinks    | Specifies whether to cache hyperlinks (`'cache'`), which inserts them into their respective cells, whether to emit them (`'emit'`) or whether to ignore them (`'ignore'`). Default is `'cache'`. |
-| options.styles        | Specifies whether to cache styles (`'cache'`), which inserts them into their respective rows and cells, or whether to ignore them (`'ignore'`). Default is `'cache'`. |
-| options.worksheets    | Specifies whether to emit worksheets (`'emit'`) or not (`'ignore'`). Default is `'emit'`. |
+| options.hyperlinks    | Specifies whether to cache hyperlinks (`'cache'`), which inserts them into their respective cells, whether to emit them (`'emit'`) or whether to ignore them (`'ignore'`). Default is `'cache'`.                                                                                        |
+| options.styles        | Specifies whether to cache styles (`'cache'`), which inserts them into their respective rows and cells, or whether to ignore them (`'ignore'`). Default is `'cache'`.                                                                                                                   |
+| options.worksheets    | Specifies whether to emit worksheets (`'emit'`) or not (`'ignore'`). Default is `'emit'`.                                                                                                                                                                                               |
 
 ```js
 const workbookReader = new ExcelJS.stream.xlsx.WorkbookReader('./file.xlsx');
@@ -2482,11 +2489,11 @@ const workbook = new ExcelJS.stream.xlsx.WorkbookReader('./file.xlsx', options);
 for await (const {eventType, value} of workbook.parse()) {
   switch (eventType) {
     case 'shared-strings':
-      // value is the shared string
+    // value is the shared string
     case 'worksheet':
-      // value is the worksheetReader
+    // value is the worksheetReader
     case 'hyperlinks':
-      // value is the hyperlinksReader
+    // value is the hyperlinksReader
   }
 }
 ```
@@ -2505,8 +2512,7 @@ const workbookReader = new ExcelJS.stream.xlsx.WorkbookReader('./file.xlsx', opt
 workbookReader.read();
 
 workbookReader.on('worksheet', worksheet => {
-  worksheet.on('row', row => {
-  });
+  worksheet.on('row', row => {});
 });
 
 workbookReader.on('shared-strings', sharedString => {
@@ -2520,7 +2526,7 @@ workbookReader.on('hyperlinks', hyperlinksReader => {
 workbookReader.on('end', () => {
   // ...
 });
-workbookReader.on('error', (err) => {
+workbookReader.on('error', err => {
   // ...
 });
 ```
@@ -2538,8 +2544,8 @@ For example code using ExcelJS in the browser take a look at the <a href="https:
 
 The following files are pre-bundled and included inside the dist folder.
 
-* exceljs.js
-* exceljs.min.js
+- exceljs.js
+- exceljs.min.js
 
 # Value Types[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2550,7 +2556,7 @@ The following value types are supported.
 Enum: Excel.ValueType.Null
 
 A null value indicates an absence of value and will typically not be stored when written to file (except for merged cells).
-  It can be used to remove the value from a cell.
+It can be used to remove the value from a cell.
 
 E.g.
 
@@ -2563,7 +2569,7 @@ worksheet.getCell('A1').value = null;
 Enum: Excel.ValueType.Merge
 
 A merge cell is one that has its value bound to another 'master' cell.
-  Assigning to a merge cell will cause the master's cell to be modified.
+Assigning to a merge cell will cause the master's cell to be modified.
 
 ## Number Value[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2609,16 +2615,17 @@ Enum: Excel.ValueType.Hyperlink
 A URL with both text and link value.
 
 E.g.
+
 ```javascript
 // link to web
 worksheet.getCell('A1').value = {
   text: 'www.mylink.com',
   hyperlink: 'http://www.mylink.com',
-  tooltip: 'www.mylink.com'
+  tooltip: 'www.mylink.com',
 };
 
 // internal link
-worksheet.getCell('A1').value = { text: 'Sheet2', hyperlink: '#\'Sheet2\'!A1' };
+worksheet.getCell('A1').value = {text: 'Sheet2', hyperlink: "#'Sheet2'!A1"};
 ```
 
 ## Formula Value[⬆](#contents)<!-- Link generated with jump2header -->
@@ -2626,8 +2633,8 @@ worksheet.getCell('A1').value = { text: 'Sheet2', hyperlink: '#\'Sheet2\'!A1' };
 Enum: Excel.ValueType.Formula
 
 An Excel formula for calculating values on the fly.
-  Note that while the cell type will be Formula, the cell may have an effectiveType value that will
-  be derived from the result value.
+Note that while the cell type will be Formula, the cell may have an effectiveType value that will
+be derived from the result value.
 
 Note that ExcelJS cannot process the formula to generate a result, it must be supplied.
 
@@ -2636,7 +2643,7 @@ Note that function semantic names must be in English and the separator must be a
 E.g.
 
 ```javascript
-worksheet.getCell('A3').value = { formula: 'A1+A2', result: 7 };
+worksheet.getCell('A3').value = {formula: 'A1+A2', result: 7};
 worksheet.getCell('A3').value = { formula: 'SUM(A1,A2)', result: 7 };
 ```
 
@@ -2668,14 +2675,14 @@ worksheet.getCell('A2').value = {
   formula: 'A1',
   result: 10,
   shareType: 'shared',
-  ref: 'A2:B3'
+  ref: 'A2:B3',
 };
 ```
 
 A shared formula can be assigned to a cell using a new value form:
 
 ```javascript
-worksheet.getCell('B2').value = { sharedFormula: 'A2', result: 10 };
+worksheet.getCell('B2').value = {sharedFormula: 'A2', result: 10};
 ```
 
 This specifies that the cell B2 is a formula that will be derived from the formula in
@@ -2694,7 +2701,7 @@ Shared formulae can be assigned into a sheet using the 'fillFormula' function:
 worksheet.getCell('A1').value = 1;
 
 // fill A2 to A10 with ascending count starting from A1
-worksheet.fillFormula('A2:A10', 'A1+1', [2,3,4,5,6,7,8,9,10]);
+worksheet.fillFormula('A2:A10', 'A1+1', [2, 3, 4, 5, 6, 7, 8, 9, 10]);
 ```
 
 fillFormula can also use a callback function to calculate the value at each cell
@@ -2715,11 +2722,11 @@ worksheet.getCell('B3').formulaType === Enums.FormulaType.Shared;
 
 Formula type has the following values:
 
-| Name                       |  Value  |
-| -------------------------- | ------- |
-| Enums.FormulaType.None     |   0     |
-| Enums.FormulaType.Master   |   1     |
-| Enums.FormulaType.Shared   |   2     |
+| Name                     | Value |
+| ------------------------ | ----- |
+| Enums.FormulaType.None   | 0     |
+| Enums.FormulaType.Master | 1     |
+| Enums.FormulaType.Shared | 2     |
 
 ### Array Formula[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2732,13 +2739,14 @@ Note: array formulae are not translated in the way shared formulae are.
 So if master cell A2 refers to A1, then slave cell B2 will also refer to A1.
 
 E.g.
+
 ```javascript
 // assign array formula to A2:B3
 worksheet.getCell('A2').value = {
   formula: 'A1',
   result: 10,
   shareType: 'array',
-  ref: 'A2:B3'
+  ref: 'A2:B3',
 };
 
 // it may not be necessary to fill the rest of the values in the sheet
@@ -2748,9 +2756,8 @@ The fillFormula function can also be used to fill an array formula
 
 ```javascript
 // fill A2:B3 with array formula "A1"
-worksheet.fillFormula('A2:B3', 'A1', [1,1,1,1], 'array');
+worksheet.fillFormula('A2:B3', 'A1', [1, 1, 1, 1], 'array');
 ```
-
 
 ## Rich Text Value[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2759,12 +2766,10 @@ Enum: Excel.ValueType.RichText
 Rich, styled text.
 
 E.g.
+
 ```javascript
 worksheet.getCell('A1').value = {
-  richText: [
-    { text: 'This is '},
-    {font: {italic: true}, text: 'italic'},
-  ]
+  richText: [{text: 'This is '}, {font: {italic: true}, text: 'italic'}],
 };
 ```
 
@@ -2786,21 +2791,21 @@ Enum: Excel.ValueType.Error
 E.g.
 
 ```javascript
-worksheet.getCell('A1').value = { error: '#N/A' };
-worksheet.getCell('A2').value = { error: '#VALUE!' };
+worksheet.getCell('A1').value = {error: '#N/A'};
+worksheet.getCell('A2').value = {error: '#VALUE!'};
 ```
 
 The current valid Error text values are:
 
-| Name                           | Value       |
-| ------------------------------ | ----------- |
-| Excel.ErrorValue.NotApplicable | #N/A        |
-| Excel.ErrorValue.Ref           | #REF!       |
-| Excel.ErrorValue.Name          | #NAME?      |
-| Excel.ErrorValue.DivZero       | #DIV/0!     |
-| Excel.ErrorValue.Null          | #NULL!      |
-| Excel.ErrorValue.Value         | #VALUE!     |
-| Excel.ErrorValue.Num           | #NUM!       |
+| Name                           | Value   |
+| ------------------------------ | ------- |
+| Excel.ErrorValue.NotApplicable | #N/A    |
+| Excel.ErrorValue.Ref           | #REF!   |
+| Excel.ErrorValue.Name          | #NAME?  |
+| Excel.ErrorValue.DivZero       | #DIV/0! |
+| Excel.ErrorValue.Null          | #NULL!  |
+| Excel.ErrorValue.Value         | #VALUE! |
+| Excel.ErrorValue.Num           | #NUM!   |
 
 # Interface Changes[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2810,7 +2815,7 @@ Every effort is made to make a good consistent interface that doesn't break thro
 
 ### Worksheet.eachRow[⬆](#contents)<!-- Link generated with jump2header -->
 
-The arguments in the callback function to Worksheet.eachRow have been swapped and changed; it was function(rowNumber,rowValues), now it is function(row, rowNumber) which gives it a look and feel more like the underscore (_.each) function and priorities the row object over the row number.
+The arguments in the callback function to Worksheet.eachRow have been swapped and changed; it was function(rowNumber,rowValues), now it is function(row, rowNumber) which gives it a look and feel more like the underscore (\_.each) function and priorities the row object over the row number.
 
 ### Worksheet.getRow[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2827,24 +2832,24 @@ cell.styles renamed to cell.style
 ## 0.2.44[⬆](#contents)<!-- Link generated with jump2header -->
 
 Promises returned from functions switched from Bluebird to native node Promise which can break calling code
- if they rely on Bluebird's extra features.
+if they rely on Bluebird's extra features.
 
 To mitigate this the following two changes were added to 0.3.0:
 
-* A more fully featured and still browser compatible promise lib is used by default. This lib supports many of the features of Bluebird but with a much lower footprint.
-* An option to inject a different Promise implementation. See <a href="#config">Config</a> section for more details.
+- A more fully featured and still browser compatible promise lib is used by default. This lib supports many of the features of Bluebird but with a much lower footprint.
+- An option to inject a different Promise implementation. See <a href="#config">Config</a> section for more details.
 
 # Config[⬆](#contents)<!-- Link generated with jump2header -->
 
 ExcelJS now supports dependency injection for the promise library.
- You can restore Bluebird promises by including the following code in your module...
+You can restore Bluebird promises by including the following code in your module...
 
 ```javascript
 ExcelJS.config.setValue('promise', require('bluebird'));
 ```
 
 Please note: I have tested ExcelJS with bluebird specifically (since up until recently this was the library it used).
- From the tests I have done it will not work with Q.
+From the tests I have done it will not work with Q.
 
 # Caveats[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2855,7 +2860,6 @@ before being placed in a dist/ folder.
 This README identifies two files - a browserified bundle and minified version.
 No other contents of the dist/ folder are guaranteed in any way other than the file
 specified as "main" in the package.json
-
 
 # Known Issues[⬆](#contents)<!-- Link generated with jump2header -->
 
@@ -2925,7 +2929,7 @@ If any splice operation affects a merged cell, the merge group will not be moved
 | 0.2.34  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/212">Fix "Unexpected xml node in parseOpen" bug in LibreOffice documents for attributes dc:language and cp:revision #212</a>. Thanks to <a href="https://github.com/jessica-jordan">jessica-jordan</a> for the contribution.</li></ul> |
 | 0.2.35  | <ul><li>Fixed <a href="https://github.com/exceljs/exceljs/issues/74">Getting a column/row count #74</a>. <a href="#worksheet-metrics">Worksheet</a> now has rowCount and columnCount properties (and actual variants), <a href="row">Row</a> has cellCount.</li></ul> |
 | 0.2.36  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/217">Stream reader fixes #217</a>. Thanks to <a href="https://github.com/kturney">kturney</a> for the contribution.</li></ul> |
-| 0.2.37  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/225">Fix output order of Sheet Properties #225</a>. Thanks to <a href="https://github.com/keeneym">keeneym</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/231">remove empty worksheet[0] from _worksheets #231</a>. Thanks to <a href="https://github.com/pookong">pookong</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/232">do not skip empty string in shared strings so that indexes match #232</a>. Thanks again to <a href="https://github.com/pookong">pookong</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/233">use shared strings for streamed writes #233</a>. Thanks again to <a href="https://github.com/pookong">pookong</a> for the contribution.</li></ul> |
+| 0.2.37  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/225">Fix output order of Sheet Properties #225</a>. Thanks to <a href="https://github.com/keeneym">keeneym</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/231">remove empty worksheet[0] from \_worksheets #231</a>. Thanks to <a href="https://github.com/pookong">pookong</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/232">do not skip empty string in shared strings so that indexes match #232</a>. Thanks again to <a href="https://github.com/pookong">pookong</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/233">use shared strings for streamed writes #233</a>. Thanks again to <a href="https://github.com/pookong">pookong</a> for the contribution.</li></ul> |
 | 0.2.38  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/236">Add a comment for issue #216 #236</a>. Thanks to <a href="https://github.com/jsalwen">jsalwen</a> for the contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/237">Start on support for 1904 based dates #237</a>. Fixed date handling in documents with the 1904 flag set. Thanks to <a href="https://github.com/holm">holm</a> for the contribution.</li></ul> |
 | 0.2.39  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/245">Stops Bluebird warning about unreturned promise #245</a>. Thanks to <a href="https://github.com/robinbullocks4rb">robinbullocks4rb</a> for the contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/247">Added missing dependency: col-cache.js #247</a>. Thanks to <a href="https://github.com/Manish2005">Manish2005</a> for the contribution. </li> </ul> |
 | 0.2.42  | <ul><li>Browser Compatible!<ul><li>Well mostly. I have added a browser sub-folder that contains a browserified bundle and an index.js that can be used to generate another. See <a href="#browser">Browser</a> section for details.</li></ul></li><li>Fixed corrupted theme.xml. Apologies for letting that through.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/253">[BUGFIX] data validation formulae undefined #253</a>. Thanks to <a href="https://github.com/jayflo">jayflo</a> for the contribution.</li></ul> |
@@ -2948,12 +2952,12 @@ If any splice operation affects a merged cell, the merge group will not be moved
 | 0.4.13  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/343">Issue 296 #343</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/296">Issue with writing newlines #296</a>. Thanks goes to <a href="https://github.com/holly-weisser">holly-weisser</a> for the contribution.</li></ul> |
 | 0.4.14  | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/350">Syntax highlighting added ✨ #350</a>. Thanks goes to <a href="https://github.com/rmariuzzo">rmariuzzo</a> for the contribution.</li></ul> |
 | 0.5.0   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/356">Fix right to left issues #356</a>. Fixes <a href="https://github.com/exceljs/exceljs/issues/72">Add option to RTL file #72</a> and <a href="https://github.com/exceljs/exceljs/issues/126">Adding an option to set RTL worksheet #126</a>. Big thank you to <a href="https://github.com/alitaheri">alitaheri</a> for this contribution.</li></ul> |
-| 0.5.1   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/364">Fix #345 TypeError: Cannot read property 'date1904' of undefined #364</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/345">TypeError: Cannot read property 'date1904' of undefined #345</a>. Thanks to <a href="https://github.com/Diluka">Diluka</a> for this contribution.</li></ul>
+| 0.5.1   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/364">Fix #345 TypeError: Cannot read property 'date1904' of undefined #364</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/345">TypeError: Cannot read property 'date1904' of undefined #345</a>. Thanks to <a href="https://github.com/Diluka">Diluka</a> for this contribution.</li></ul> |
 | 0.6.0   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/389">Add rowBreaks feature. #389</a>. Thanks to <a href="https://github.com/brucejo75">brucejo75</a> for this contribution.</li></ul> |
 | 0.6.1   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/403">Guard null model fields - fix and tests #403</a>. Thanks to <a href="https://github.com/shdd-cjharries">thecjharries</a> for this contribution. Also thanks to <a href="https://github.com/Rycochet">Ryc O'Chet</a> for help with reviewing.</li></ul> |
 | 0.6.2   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/396">Add some comments in readme according csv importing #396</a>. Thanks to <a href="https://github.com/Imperat">Michael Lelyakin</a> for this contribution. Also thanks to <a href="https://github.com/planemar">planemar</a> for help with reviewing. This also closes <a href="https://github.com/exceljs/exceljs/issues/395">csv to stream doesn't work #395</a>.</li></ul> |
 | 0.7.0   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/407">Impl &lt;xdr:twoCellAnchor editAs=oneCell&gt; #407</a>. Thanks to <a href="https://github.com/Ockejanssen">Ocke Janssen</a> and <a href="https://github.com/kay-ramme">Kay Ramme</a> for this contribution. This change allows control on how images are anchored to cells.</li></ul> |
-| 0.7.1   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/423">Don't break when attempting to import a zip file that's not an Excel file (eg. .numbers) #423</a>. Thanks to <a href="https://github.com/papandreou">Andreas Lind</a> for this contribution. This change makes exceljs more reslilient when opening non-excel files.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/434">Fixes #419 : Updates readme. #434</a>. Thanks to <a href="https://github.com/getsomecoke">Vishnu Kyatannawar</a> for this contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/436">Don't break when docProps/core.xml contains a &lt;cp:version&gt; tag #436</a>. Thanks to <a href="https://github.com/papandreou">Andreas Lind</a> for this contribution. This change handles core.xml files with empty version tags.</li></ul>
+| 0.7.1   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/423">Don't break when attempting to import a zip file that's not an Excel file (eg. .numbers) #423</a>. Thanks to <a href="https://github.com/papandreou">Andreas Lind</a> for this contribution. This change makes exceljs more reslilient when opening non-excel files.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/434">Fixes #419 : Updates readme. #434</a>. Thanks to <a href="https://github.com/getsomecoke">Vishnu Kyatannawar</a> for this contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/436">Don't break when docProps/core.xml contains a &lt;cp:version&gt; tag #436</a>. Thanks to <a href="https://github.com/papandreou">Andreas Lind</a> for this contribution. This change handles core.xml files with empty version tags.</li></ul> |
 | 0.8.0   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/442">Add Base64 Image support for the .addImage() method #442</a>. Thanks to <a href="https://github.com/jwmann">James W Mann</a> for this contribution.</li><li>Merged <a href="https://github.com/exceljs/exceljs/pull/453">update moment to 2.19.3 #453</a>. Thanks to <a href="https://github.com/cooltoast">Markan Patel</a> for this contribution.</li></ul> |
 | 0.8.1   | <ul><li> Merged <a href="https://github.com/exceljs/exceljs/pull/457">Additional information about font family property #457</a>. Thanks to <a href="https://github.com/kayakyakr">kayakyakr</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/459">Fixes #458 #459</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/458">Add style to column causes it to be hidden #458</a>. Thanks to <a href="https://github.com/AJamesPhillips">Alexander James Phillips</a> for this contribution. </li> </ul> |
 | 0.8.2   | <ul><li>Merged <a href="https://github.com/exceljs/exceljs/pull/466">Don't break when loading an Excel file containing a chartsheet #466</a>. Thanks to <a href="https://github.com/papandreou">Andreas Lind</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/471">Hotfix/sheet order#257 #471</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/257">Sheet Order #257</a>. Thanks to <a href="https://github.com/robbi">Robbi</a> for this contribution. </li> </ul> |
@@ -3015,7 +3019,7 @@ If any splice operation affects a merged cell, the merge group will not be moved
 | 3.8.1   | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1112">Update issue templates #1112</a>. Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1124">Typo: Replace 'allways' with 'always' #1124</a>. Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1125">Replace uglify with terser #1125</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1126">Apply codestyles on each commit and run lint:fix #1126</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1127">[WIP] Replace sax with saxes #1127</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1128">Add PR, Feature Request and Question github templates #1128</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1137">fix issue #749 Fix internal link example errors in readme #1137</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> </ul> |
 | 3.8.2   | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1133">Update @types/node version to latest lts #1133</a>. Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1134">fix issue #1118 Adding Data Validation and Conditional Formatting to the same sheet causes corrupt workbook #1134</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1139">Add benchmarking #1139</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1148">fix issue #731 image extensions not be case sensitive #1148</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1169">fix issue #1165 and update index.d.ts #1169</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> </ul> |
 | 3.9.0   | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1140">Optimize SAXStream #1140</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1143">fix issue #1057 Fix addConditionalFormatting is not a function error when using Streaming XLSX Writer #1143</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1160">fix issue #204 sets default column width #1160</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1164">Include cell address for Shared Formula master must exist.. error #1164</a>. Many thanks to <a href="https://github.com/noisyscanner">Brad Reed</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1166">Typo in DataValidation examples #1166</a>. Many thanks to <a href="https://github.com/mravey">Matthieu Ravey</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1176">fixes #1175 #1176</a>. Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1179">fix issue #1178 and update index.d.ts #1179</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1182">Simple test if typescript is able to compile #1182</a>. Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1190">More improvements #1190</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1193">Ensure all node_modules are compatible with IE11 #1193</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1199">fix issue #1194 and update index.d.ts #1199</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1194">[BUG] TypeScript version doesn't have definition for Worksheet.addConditionalFormatting #1194</a>. </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1204">fix issue #1157 marked Cannot set property #1204</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1157">[BUG] Cannot set property 'marked' of undefined #1157</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1209">Deprecate createInputStream #1209</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1204">fix issue #1206 #1205 Abnormality of and attributes #1210</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1205">[BUG] Unlocked cells do not maintain their unlocked status after reading and writing a workbook. #1205</a> and <a href="https://github.com/exceljs/exceljs/issues/1206">[BUG] Unlocked cells lose their vertical and horizontal alignment after a read and write. #1206</a>. </li> </ul> |
-| 3.10.0  | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1233">[Chore] Upgrade dependencies #1233</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1220">Fix issue #1198 Absolute path and relative path need to be compatible #1220</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1198">[BUG] Loading OpenPyXL workbooks #1198</a>. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1234">Upgrade tmp #1234</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/882">Process doesn't exit < 8.12.0 #882</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1270">New version of dayjs requires explicit `Z` in the date formats #1270</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1280">Fixed #1276 #1280</a>. Many thanks to <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1276">[BUG] Invalid regular expression: /^[ -íŸ¿î€€-ï¿½ð€€-ô¿¿]$/: Range out of order in character class #1276</a>. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1278">[bugfix] Fix special cell values causing invalid files produced #1278</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/703">Special cell value results invalid file #703</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1208">Re-translation of simplified Chinese documents (zh-cn) #1208</a>. Many thanks to <a href="https://github.com/wang1212">不如怀念</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1208">data-validations-xform: keep formulae if type not exists #1229</a>. Many thanks to <a href="https://github.com/myfreeer">myfreeer</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1257">WorkbookWriter support rowBreaks #1257</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1248">[BUG] WorkbookWriter doesn't support headerFooter and rowBreaks. #1248</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1289">Fixed ascii only #1289</a>. Many thanks to <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1159">Supports setting cell comment properties #1159</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1215">docs: add links to top with jump2header #1215</a>. Many thanks to <a href="https://github.com/strdr4605">Dragoș Străinu</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1310">Fix cell.text return an empty object when cell is empty #1310</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1303">Use rest args instead of slicing arguments #1303</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </ul> |
+| 3.10.0  | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1233">[Chore] Upgrade dependencies #1233</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1220">Fix issue #1198 Absolute path and relative path need to be compatible #1220</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1198">[BUG] Loading OpenPyXL workbooks #1198</a>. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1234">Upgrade tmp #1234</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/882">Process doesn't exit < 8.12.0 #882</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1270">New version of dayjs requires explicit `Z` in the date formats #1270</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1280">Fixed #1276 #1280</a>. Many thanks to <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1276">[BUG] Invalid regular expression: /^[ -íŸ¿î€€-ï¿½ð€€-ô¿¿]\$/: Range out of order in character class #1276</a>. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1278">[bugfix] Fix special cell values causing invalid files produced #1278</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/703">Special cell value results invalid file #703</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1208">Re-translation of simplified Chinese documents (zh-cn) #1208</a>. Many thanks to <a href="https://github.com/wang1212">不如怀念</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1208">data-validations-xform: keep formulae if type not exists #1229</a>. Many thanks to <a href="https://github.com/myfreeer">myfreeer</a> for this contribution. </li> </li> Merged <a href="https://github.com/exceljs/exceljs/pull/1257">WorkbookWriter support rowBreaks #1257</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. This fixes <a href="https://github.com/exceljs/exceljs/issues/1248">[BUG] WorkbookWriter doesn't support headerFooter and rowBreaks. #1248</a>. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1289">Fixed ascii only #1289</a>. Many thanks to <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1159">Supports setting cell comment properties #1159</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1215">docs: add links to top with jump2header #1215</a>. Many thanks to <a href="https://github.com/strdr4605">Dragoș Străinu</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1310">Fix cell.text return an empty object when cell is empty #1310</a>. Many thanks to <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1303">Use rest args instead of slicing arguments #1303</a>. Many thanks to <a href="https://github.com/alubbe">Andreas Lubbe</a> for this contribution. </li> </ul> |
 | 4.0.1   | <ul> <li> A Major Version Change - The main ExcelJS interface has been migrated from streams based API to Async Iterators making for much cleaner code. While technically a breaking change, most of the API is unchanged For details see <a href="https://github.com/exceljs/exceljs/blob/master/UPGRADE-4.0.md">UPGRADE-4.0.md</a>. </li> <li> This upgrade has come from the following merges: <ul> <li><a href="https://github.com/exceljs/exceljs/pull/1135">[MAJOR VERSION] Async iterators #1135</a></li> <li><a href="https://github.com/exceljs/exceljs/pull/1142">[MAJOR VERSION] Move node v8 support to ES5 imports #1142</a></li> </ul> A lot of work from the team went into this - in particular <a href="https://github.com/alubbe">Andreas Lubbe</a> and <a href="https://github.com/Siemienik">Siemienik Paweł</a>. </li> </ul> |
 | 4.1.0   | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1317">Remove const enum and add ErrorValue in index.d.ts #1317</a> Many thanks to  <a href="https://github.com/aplum">Alex Plumley</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1319">update README.md and READEME_zh.md #1319</a> Many thanks to  <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1324">Added insert rows functionality with new style inherit options #1324</a> Many thanks to  <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1327">Updated readme for insert rows #1327</a> Many thanks to  <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1338">Fix: Async iterators definition #1338</a> Many thanks to  <a href="https://github.com/JuhBoy">Julien - JuH</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1344">[bugfix] Fix special cell values causing invalid files produced(#1339) #1344</a>. This fixes <a href="https://github.com/exceljs/exceljs/pull/1339">[BUG] hasOwnProperty, constructor special words not serialized correctly with stream.xlsx.WorkbookWriter #1339</a>. Many thanks to  <a href="https://github.com/Alanscut">Alan Wang</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1334">Fix the error that comment does not delete at spliceColumn #1334</a>. Many thanks to  <a href="https://github.com/sdg9670">sdg9670</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1328">bug fix can not read property date1904 of undefined #1328</a>. Many thanks to  <a href="https://github.com/1328">1328</a> for this contribution. </li> </ul> |
 | 4.1.1   | <ul> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1356">update index.d.ts #1356</a> Many thanks to <a href="https://github.com/Siemienik">Siemienik Paweł</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1358">Fix styleOption error in index.ts #1358</a>. This fixes <a href="https://github.com/exceljs/exceljs/issues/1357">[BUG] 4.1.0 causes TypeScript compilation errors - addRows styleOption should be optional? #1357</a>. Many thanks to  <a href="https://github.com/sdg9670">sdg9670</a> for this contribution. </li> <li> Merged <a href="https://github.com/exceljs/exceljs/pull/1354">Improved documentation #1354</a> Many thanks to <a href="https://github.com/Subhajitdas298">Subhajit Das</a> for this contribution. </li> </ul> |
