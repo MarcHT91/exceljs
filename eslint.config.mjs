@@ -27,6 +27,7 @@ const rules = {
   'func-names': ['off', 'never'],
   'global-require': 'off',
   'max-len': ['error', {code: 120, ignoreComments: true, ignoreStrings: true}],
+  'no-await-in-loop': 'off',
   'no-console': ['error', {allow: ['warn']}],
   'no-unassigned-vars': 'off',
   'no-useless-assignment': 'off',
