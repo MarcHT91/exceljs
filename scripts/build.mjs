@@ -131,7 +131,9 @@ await copyFile(
   path.join(buildDir, 'lib/exceljs.nodejs.js'),
   path.join(distDir, 'es5/index.js')
 );
-await copyFile(resolve('index.d.ts'), path.join(distDir, 'es5/index.d.ts'));
+await copyFile(resolve('exceljs.d.ts'), path.join(distDir, 'es5/exceljs.d.ts'));
+// generated compatibility copy: existing dist/es5/index.js consumers keep their types
+await copyFile(resolve('exceljs.d.ts'), path.join(distDir, 'es5/index.d.ts'));
 await copyFile(resolve('LICENSE'), path.join(distDir, 'LICENSE'));
 await copyFile(
   path.join(buildDir, 'spec/browser/exceljs.spec.js'),

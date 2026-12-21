@@ -1420,20 +1420,29 @@ export interface Worksheet {
 	fillCells(v: Range, fillStyle: Fill): void;
 	/**
 	 * Using the image id from `Workbook.addImage`, set the background to the worksheet
+	 * Returns the sheetImageId of the background image
 	 */
-	addBackgroundImage(imageId: number): void;
+	addBackgroundImage(imageId: number): string;
 
 	getBackgroundImageId(): string;
 
 	/**
 	 * Using the image id from `Workbook.addImage`,
 	 * embed an image within the worksheet to cover a range
+	 * Returns the sheetImageId of the embedded image
 	 */
-	addImage(imageId: number, range: string | { editAs?: string; } & DrawingRange & { hyperlinks?: DrawingHyperlinkValue } | { editAs?: string; } & DrawingPosition & { hyperlinks?: DrawingHyperlinkValue }): void;
+	addImage(imageId: number, range: string | { editAs?: string; } & DrawingRange & { hyperlinks?: DrawingHyperlinkValue } | { editAs?: string; } & DrawingPosition & { hyperlinks?: DrawingHyperlinkValue }): string;
+
+	/**
+	 * Using the sheetImageId from `Worksheet.addImage` or `Worksheet.addBackgroundImage`,
+	 * Remove an embedded image or background image from the worksheet
+	 */
+	removeImage(sheetImageId: string): void;
 
 	getImages(): Array<{
 		type: 'image',
 		imageId: string,
+		sheetImageId: string,
 		range: DrawingRange,
 	}>;
 
@@ -1586,7 +1595,7 @@ export interface Xlsx {
 	 * read from a stream
 	 * @param stream
 	 */
-	read(stream: import('stream').Stream, options?: Partial<XlsxReadOptions>): Promise<Workbook>;
+	read(stream: import('stream').Stream | ReadableStream<Uint8Array>, options?: Partial<XlsxReadOptions>): Promise<Workbook>;
 
 	/**
 	 * load from an array buffer
@@ -1607,7 +1616,7 @@ export interface Xlsx {
 	/**
 	 * write to a stream
 	 */
-	write(stream: import('stream').Stream, options?: Partial<XlsxWriteOptions>): Promise<void>;
+	write(stream: import('stream').Stream | WritableStream<Uint8Array>, options?: Partial<XlsxWriteOptions>): Promise<void>;
 }
 
 // https://c2fo.github.io/fast-csv/docs/parsing/options
@@ -2051,6 +2060,18 @@ export namespace stream {
 			 * Styles can add some performance overhead. Default is false
 			 */
 			useStyles: boolean;
+
+			/**
+			 * Specifies the cacheing mode for styles for performance fine tunning. Default is WEAK_MAP for backwards compatibility.
+			 * WEAK_MAP: has poor performance if the style objects are not re-used. When you mix Col, row and cell styles a different style object 
+			 * is created per cell and performance deteriorates to being worse then with No Cache.
+			 * JSON_MAP: uses JSON.stringify as the key for a style map. The perfromance can be similar to WeakMap or up to 2.5x faster. 
+			 * FAST_MAP: uses a custom function to encode a style to use it as a key on cache. Should be preferred over JSON_MAP
+			 * The encoded style is much smaller and faster to generate then a JSON. 
+			 * The encoding function is designed so two distinct styles can never be encoded to the same key, but if this happens use JSON_MAP instead.
+			 * NO_CACHE: In some cases NO_CACHE can be faster than WEAK_MAP. In rare cases it maybe faster than JSON_MAP.
+			 */
+			stylesCacheMode: 'WEAK_MAP' | 'JSON_MAP' | 'FAST_MAP' | 'NO_CACHE';
 		}
 
 		interface ArchiverZipOptions {
