@@ -40,3 +40,10 @@ await wb.commit();
 // create a sheet with a red tab colour using the hexadecimal alpha-red-green-blue format
 const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFCC0000'}}});
 ```
+
+# Formulas
+
+Notes:
+* ExcelJS cannot process the formula to generate a result, it must be supplied.
+* Function semantic names must be in English and the separator must be a comma.
+* Do not enter a leading `=` before the formula.
