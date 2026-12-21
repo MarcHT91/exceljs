@@ -40,3 +40,42 @@ await wb.commit();
 // create a sheet with a red tab colour using the hexadecimal alpha-red-green-blue format
 const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFCC0000'}}});
 ```
+
+# Images
+
+Using the image id from Workbook.addImage, an image can be embedded within the worksheet to cover a range.
+
+```javascript
+// insert an image over B2:D6
+worksheet.addImage(imageId2, 'B2:D6');
+```
+
+Using a structure instead of a range string, it is possible to partially cover cells.
+
+Note that the coordinate system used for this is zero based, so the top-left of A1 will be { col: 0, row: 0 }.
+Fractions of cells can be specified by using floating point numbers, e.g. the midpoint of A1 is { col: 0.5, row: 0.5 }.
+
+```javascript
+// insert an image over part of B2:D6
+worksheet.addImage(imageId2, {
+  tl: new Anchor(worksheet, { col: 1.5, row: 1.5 }),
+  br: new Anchor(worksheet, { col: 3.5, row: 5.5 }),
+});
+```
+
+The cell range can also have the property 'editAs' which will control how the image is anchored to the cell(s)
+It can have one of the following values:
+
+| Value    | Description |
+| -------- | ----------- |
+| twoCell  | It specifies the image will be moved and sized with cells |
+| oneCell  | This is the default. Image will be moved with cells but not sized |
+| absolute | Image will not be moved or sized with cells |
+
+```javascript
+ws.addImage(imageId, {
+  tl: new Anchor(worksheet, { col: 0.1125, row: 0.4 }),
+  br: new Anchor(worksheet, { col: 2.101046875, row: 3.4 }),
+  editAs: 'oneCell'
+});
+```
