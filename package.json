@@ -1,16 +1,13 @@
 {
-  "name": "exceljs",
+  "name": "@samsonsun/exceljs",
   "version": "4.4.1",
-  "description": "Excel Workbook Manager - Read and Write xlsx and csv Files.",
+  "description": "media function improved.",
   "private": false,
   "license": "MIT",
-  "author": {
-    "name": "Guyon Roche",
-    "email": "guyon@live.com"
-  },
+  "author": "Samson Sun <gsamsonsun@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exceljs/exceljs.git"
+    "url": "git+https://github.com/GitSamson/exceljs.git"
   },
   "engines": {
     "node": "^22.22.1 || ^24.11.0 || ^26.0.0"
@@ -136,5 +133,13 @@
     "puppeteer@26.3.0": true,
     "core-js@3.52.0": true,
     "fsevents@2.3.3": true
+  },
+  "bugs": {
+    "url": "https://github.com/GitSamson/exceljs/issues"
+  },
+  "homepage": "https://github.com/GitSamson/exceljs#readme",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
   }
 }
