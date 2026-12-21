@@ -40,3 +40,15 @@ await wb.commit();
 // create a sheet with a red tab colour using the hexadecimal alpha-red-green-blue format
 const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFCC0000'}}});
 ```
+
+# Worksheet image editAs
+
+The cell range can also have the property 'editAs' which will control how the image is anchored to the cell(s)
+It can have one of the following values:
+
+| Value     | Description |
+| --------- | ----------- |
+| undefined | It specifies the image will be moved and sized with cells |
+| oneCell   | This is the default. Image will be moved with cells but not sized |
+| twoCell   | Image will be moved and sized with cells |
+| absolute  | Image will not be moved or sized with cells |
