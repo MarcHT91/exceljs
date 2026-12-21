@@ -79,3 +79,12 @@ ws.addImage(imageId, {
   editAs: 'oneCell'
 });
 ```
+
+# Quote Prefix
+
+Individual cells now support the quote prefix style to escape cell content (es. formula that starts with '=' will treat as simple string)
+
+```javascript
+// fill A1 with red darkVertical stripes
+ws.getCell('A1').quotePrefix = true;
+```
