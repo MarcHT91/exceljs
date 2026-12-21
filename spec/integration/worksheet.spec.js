@@ -740,10 +740,7 @@ describe('Worksheet', () => {
         const zip = await JSZip.loadAsync(await wb.xlsx.writeBuffer());
         const name = 'ThisIsAWorksheetNameThatIsLongerThan31';
         const xml = await zip.file('xl/workbook.xml').async('string');
-        zip.file(
-          'xl/workbook.xml',
-          xml.replace('name="Short"', `name="${name}"`)
-        );
+        zip.file('xl/workbook.xml', xml.replace('name="Short"', `name="${name}"`));
         const loaded = new ExcelJS.Workbook();
 
         await loaded.xlsx.load(await zip.generateAsync({type: 'nodebuffer'}));
