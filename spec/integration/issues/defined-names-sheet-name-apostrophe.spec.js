@@ -18,9 +18,7 @@ describe('github issues', () => {
     const buffer = await wb.xlsx.writeBuffer();
     const zip = await JSZip.loadAsync(buffer);
     const workbookXml = await zip.file('xl/workbook.xml').async('string');
-    const definedNames = workbookXml.match(
-      /<definedName[^>]*>[^<]*<\/definedName>/g
-    );
+    const definedNames = workbookXml.match(/<definedName[^>]*>[^<]*<\/definedName>/g);
     expect(definedNames).to.have.length(2);
     definedNames.forEach(definedName => {
       expect(definedName).to.contain('&apos;D&apos;&apos;Alsace&apos;!');
