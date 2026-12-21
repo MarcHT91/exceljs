@@ -33,3 +33,10 @@ for (let i = 0; i < 100000; i++) {
 await worksheet.commit(); // This is not necessary because await wb.commit() is used, but you can also write to disk not raw by raw, but worksheet by worksheet.
 await wb.commit();
 ```
+
+# Worksheet tab color
+
+```javascript
+// create a sheet with a red tab colour using the hexadecimal alpha-red-green-blue format
+const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFCC0000'}}});
+```
