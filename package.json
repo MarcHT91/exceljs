@@ -57,7 +57,8 @@
     "install-build": "npm install && npm run build",
     "prepare": "husky",
     "preversion": "npm run clean && npm run build && npm run test:version",
-    "postversion": "git push --no-verify && git push --tags --no-verify"
+    "postversion": "git push --no-verify && git push --tags --no-verify",
+    "postinstall": "patch-package"
   },
   "keywords": [
     "xlsx",
@@ -118,6 +119,7 @@
     "jasmine-core": "^7.1.0",
     "lint-staged": "^17.7.1",
     "mocha": "^12.0.3",
+    "patch-package": "^8.0.0",
     "prettier": "^3.10.3",
     "puppeteer": "^26.3.0",
     "regenerator-runtime": "^0.14.1",
