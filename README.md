@@ -40,3 +40,25 @@ await wb.commit();
 // create a sheet with a red tab colour using the hexadecimal alpha-red-green-blue format
 const sheet = workbook.addWorksheet('My Sheet', {properties:{tabColor:{argb:'FFCC0000'}}});
 ```
+
+# Conditional formatting
+
+Conditional formatting rules accept an optional `stopIfTrue` boolean field.
+When true, no further rules are evaluated once this rule's conditions are met.
+
+| Field      | Optional | Default | Description |
+| ---------- | -------- | ------- | ----------- |
+| stopIfTrue | Y        |         | stop further rule evaluations if the conditions for this rule are met |
+
+Cell Is operators:
+
+| Operator           | Description |
+| ------------------ | ----------- |
+| equal              | Apply format if cell value equals formula value |
+| notEqual           | Apply format if cell value does not equal formula value |
+| greaterThan        | Apply format if cell value is greater than formula value |
+| greaterThanOrEqual | Apply format if cell value is greater than or equal to formula value |
+| lessThan           | Apply format if cell value is less than formula value |
+| lessThanOrEqual    | Apply format if cell value is less than or equal to formula value |
+| between            | Apply format if cell value is between two formula values (inclusive) |
+| notBetween         | Apply format if cell value is not between two formula values (inclusive) |
