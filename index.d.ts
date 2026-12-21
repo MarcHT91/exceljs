@@ -1039,6 +1039,23 @@ export interface RowBreak {
 	man: number;
 }
 
+/**
+ * @see {@link Media}
+ */
+export interface WorksheetMedia {
+	type: 'image' | 'background'; // image, background
+	hyperlinks?: string;
+	imageId: number;
+	range:
+		| string
+		| ({ editAs?: string } & DrawingRange & {
+				hyperlinks?: DrawingHyperlinkValue;
+			})
+		| ({ editAs?: string } & DrawingPosition & {
+				hyperlinks?: DrawingHyperlinkValue;
+			});
+}
+
 export interface WorksheetModel {
 	id: number;
 	name: string;
@@ -1049,7 +1066,7 @@ export interface WorksheetModel {
 	rowBreaks: RowBreak[];
 	views: WorksheetView[];
 	autoFilter: AutoFilter;
-	media: Media[];
+	media: WorksheetMedia[];
 	merges: Range['range'][];
 }
 export type WorksheetState = 'visible' | 'hidden' | 'veryHidden';
@@ -1688,7 +1705,7 @@ export interface Csv {
 }
 
 export interface Media {
-	type: string;	// image,background
+	type: 'image' | 'background';	// image,background
 	name: string;
 	extension: string;
 	buffer: Buffer;
@@ -1754,6 +1771,17 @@ export interface DefinedNames {
 	model: DefinedNamesModel;
 }
 
+/**
+ * @see {@link Media}
+ */
+export interface WorkbookMedia extends Media {
+	type: 'image' | 'background'; // image, background
+	name: string;
+	extension: string;
+	buffer: Uint8Array;
+	index: number;
+}
+
 export interface WorkbookModel {
 	creator: string;
 	lastModifiedBy: string;
@@ -1776,7 +1804,7 @@ export interface WorkbookModel {
 	revision: Date;
 	contentStatus: string;
 	themes: string[];
-	media: Media[];
+	media: WorkbookModel[];
 }
 
 export class Workbook {
