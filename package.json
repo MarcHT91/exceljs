@@ -53,6 +53,7 @@
     "clean": "node scripts/clean.mjs",
     "benchmark": "node --expose-gc benchmark",
     "benchmark:debug": "node --expose-gc --inspect-brk --trace-deopt benchmark",
+    "benchmark:styles": "node --expose-gc benchmark-styles",
     "build": "node scripts/build.mjs",
     "install-build": "npm install && npm run build",
     "prepare": "husky",
