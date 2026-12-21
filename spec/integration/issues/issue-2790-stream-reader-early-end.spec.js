@@ -14,9 +14,7 @@ function slowFileWrites() {
     const on = stream.on.bind(stream);
     stream.on = (event, listener) =>
       event === 'finish'
-        ? on(event, (...finishArgs) =>
-            setTimeout(() => listener(...finishArgs), 200)
-          )
+        ? on(event, (...finishArgs) => setTimeout(() => listener(...finishArgs), 200))
         : on(event, listener);
     return stream;
   };
@@ -60,9 +58,11 @@ describe('github issues', () => {
       it(`reads every worksheet when writing the temporary files is slow (sharedStrings: ${sharedStrings})`, async () => {
         const restore = slowFileWrites();
         try {
-          expect(await readWorksheetNames(buffer, sharedStrings)).to.deep.equal(
-            ['first', 'second', 'third']
-          );
+          expect(await readWorksheetNames(buffer, sharedStrings)).to.deep.equal([
+            'first',
+            'second',
+            'third',
+          ]);
         } finally {
           restore();
         }
