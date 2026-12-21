@@ -26,6 +26,9 @@ const rules = {
   'default-case': 'off',
   'func-names': ['off', 'never'],
   'global-require': 'off',
+  // migrated from the retired .eslintrc (exceljs/exceljs#2867); eslint-plugin-import
+  // is not loaded in this flat config, so the rule is inert unless the plugin is added
+  'import/extensions': 'off',
   'max-len': ['error', {code: 120, ignoreComments: true, ignoreStrings: true}],
   'no-await-in-loop': 'off',
   'no-console': ['error', {allow: ['warn']}],
