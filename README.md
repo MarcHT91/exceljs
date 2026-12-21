@@ -7,7 +7,7 @@ It solves the problem of writing large exel files
 # Installation
 
 ```shell
-npm install @zlooun/exceljs
+npm install @mito3p/exceljs
 ```
 
 # Whats new!

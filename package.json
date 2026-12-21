@@ -1,5 +1,5 @@
 {
-  "name": "@zlooun/exceljs",
+  "name": "@mito3p/exceljs",
   "version": "4.4.1",
   "description": "Fixes the problem with writing a file using streams and not using RAM based on 'exeljs'",
   "private": false,
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zlooun/exceljs.git"
+    "url": "https://github.com/ldefelici-mitobit/exceljs/tree/feature/quote-prefix"
   },
   "engines": {
     "node": "^22.22.1 || ^24.11.0 || ^26.0.0"
@@ -36,6 +36,7 @@
     "test:all": "npm run test:native && npm run test:es5",
     "test:native": "npm run test:full",
     "test:unit": "mocha --require spec/config/setup.js --require spec/config/setup-unit.js spec/unit --recursive",
+    "test:escape": "mocha --require spec/config/setup.js spec/escape --recursive",
     "test:integration": "mocha --require spec/config/setup.js spec/integration --recursive",
     "test:end-to-end": "mocha --require spec/config/setup.js spec/end-to-end --recursive",
     "test:browser": "if [ ! -f .disable-test-browser ]; then npm run build && npm run test:jasmine; fi",
