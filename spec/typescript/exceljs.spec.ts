@@ -2,8 +2,14 @@ import "regenerator-runtime/runtime";
 
 import { expect } from "chai";
 import { PassThrough } from 'stream';
-import * as ExcelJS from "../../index";
+import type * as ExcelJSModule from "../../exceljs";
 import { createReadStream, createWriteStream } from "node:fs";
+
+// The declaration moved from index.d.ts to exceljs.d.ts (exceljs/exceljs#2849),
+// so the runtime entry index.js no longer has an adjacent declaration file.
+// require() keeps the runtime import out of TS module resolution and the cast
+// restores the real module type from the type-only exceljs module import.
+const ExcelJS = require("../../index") as typeof ExcelJSModule;
 
 describe("typescript", () => {
   it("can create and buffer xlsx", async () => {

@@ -17,7 +17,7 @@
   },
   "main": "./excel.js",
   "browser": "./dist/exceljs.min.js",
-  "types": "./index.d.ts",
+  "types": "./exceljs.d.ts",
   "files": [
     "dist",
     "lib",
@@ -25,8 +25,8 @@
     "LICENSE",
     "README.md",
     "README_zh.md",
-    "index.ts",
-    "index.d.ts"
+    "index.js",
+    "exceljs.d.ts"
   ],
   "scripts": {
     "test": "npm run test:full",
