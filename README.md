@@ -65,3 +65,39 @@ const firstWorksheet = workbook.getFirstWorksheet();
 // This method finds and returns the first worksheet with state === 'visible'
 const firstVisibleWorksheet = workbook.getFirstVisibleWorksheet();
 ```
+
+
+# Pivot table custom column widths
+
+By default, Excel's pivot table styles control column widths, which can override any custom widths you set on the worksheet. To preserve your custom column widths:
+
+```javascript
+const dataSheet = workbook.addWorksheet('Data');
+// ... add your data ...
+
+const pivotSheet = workbook.addWorksheet('Report');
+
+// Set custom column widths
+pivotSheet.getColumn(1).width = 30;  // Wide column for labels
+pivotSheet.getColumn(2).width = 15;  // Narrower for data
+
+// Create pivot table that preserves these widths
+pivotSheet.addPivotTable({
+  sourceSheet: dataSheet,
+  rows: ['Region', 'Product'],
+  columns: ['Quarter'],
+  values: ['Amount'],
+  metric: 'sum',
+  applyWidthHeightFormats: '0',  // Preserve worksheet column widths
+});
+```
+
+**When to use `applyWidthHeightFormats: '0'`:**
+- You need specific column widths for labels or data
+- You're generating reports with consistent formatting requirements
+- You want text wrapping to work with your custom widths
+
+**Default behavior (`applyWidthHeightFormats: '1'`):**
+- Excel applies the pivot table style's auto-sizing
+- Column widths adjust based on content
+- Standard Excel pivot table behavior
