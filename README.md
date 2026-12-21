@@ -73,3 +73,14 @@ const allSheetImage = worksheet.getImages();
 const firstSheetImageId = allSheetImage[0].sheetImageId;
 worksheet.removeImage(firstSheetImageId);
 ```
+
+# Streaming read (variable naming corrected per exceljs/exceljs#2912)
+
+```js
+const workbookReader = new ExcelJS.stream.xlsx.WorkbookReader('./file.xlsx');
+for await (const worksheetReader of workbookReader) {
+  for await (const row of worksheetReader) {
+    // ...
+  }
+}
+```
