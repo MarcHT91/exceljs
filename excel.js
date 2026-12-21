@@ -4,9 +4,15 @@
  * or https://github.com/exceljs/exceljs/blob/master/LICENSE
  */
 
-if (parseInt(process.versions.node.split('.')[0], 10) < 10) {
+const [major, minor, patch] = process.versions.node.split('.').map(Number);
+const supportedNode =
+  (major === 22 && (minor > 22 || (minor === 22 && patch >= 1))) ||
+  (major === 24 && minor >= 11) ||
+  major === 26;
+
+if (!supportedNode) {
   throw new Error(
-    'For node versions older than 10, please use the ES5 Import: https://github.com/exceljs/exceljs#es5-imports'
+    `ExcelJS requires Node.js ^22.22.1 || ^24.11.0 || ^26.0.0; received ${process.versions.node}`
   );
 }
 

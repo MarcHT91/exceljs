@@ -183,7 +183,7 @@ const ExcelJS = require('exceljs');
 
 ## ES5 Imports[⬆](#contents)<!-- Link generated with jump2header -->
 
-To use the ES5 transpiled code, for example for node.js versions older than 10, use the dist/es5 path.
+Node.js `^22.22.1`, `^24.11.0`, or `^26.0.0` is required. To use the ES5 transpiled code for legacy browser environments, use the `dist/es5` path.
 
 ```javascript
 const ExcelJS = require('exceljs/dist/es5');

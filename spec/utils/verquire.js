@@ -1,12 +1,10 @@
 // this module allows the specs to switch between source code and
 // transpiled code depending on the environment variable EXCEL_BUILD
 
-/* eslint-disable import/no-dynamic-require */
 
 const libs = {};
 const basePath = (function() {
-  const nodeMajorVersion = parseInt(process.versions.node.split('.')[0], 10);
-  if (process.env.EXCEL_BUILD === 'es5' || nodeMajorVersion < 10) {
+  if (process.env.EXCEL_BUILD === 'es5') {
     require('core-js/modules/es.promise');
     require('core-js/modules/es.object.assign');
     require('core-js/modules/es.object.keys');

@@ -178,7 +178,8 @@ const ExcelJS = require('exceljs');
 
 ## ES5 导入[⬆](#目录)<!-- Link generated with jump2header -->
 
-要使用 ES5 编译代码，请使用 *dist/es5* 路径。
+需要 Node.js `^22.22.1`、`^24.11.0` 或 `^26.0.0`。
+要使用适用于旧版浏览器环境的 ES5 编译代码，请使用 `dist/es5` 路径。
 
 ```javascript
 const ExcelJS = require('exceljs/dist/es5');
