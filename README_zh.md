@@ -16,3 +16,14 @@ const allSheetImage = worksheet.getImages();
 const firstSheetImageId = allSheetImage[0].sheetImageId;
 worksheet.removeImage(firstSheetImageId);
 ```
+
+##### 流式 XLSX 阅读器[⬆](#目录)<!-- Link generated with jump2header -->
+
+```js
+const workbookReader = new ExcelJS.stream.xlsx.WorkbookReader('./file.xlsx');
+for await (const worksheetReader of workbookReader) {
+  for await (const row of worksheetReader) {
+    // ...
+  }
+}
+```
