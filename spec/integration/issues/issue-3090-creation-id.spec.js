@@ -10,14 +10,8 @@ describe('github issues', () => {
     const images = workbook.addWorksheet('Images');
     const red = workbook.addImage({base64: PNG, extension: 'png'});
     const blue = workbook.addImage({base64: PNG, extension: 'png'});
-    images.addImage(red, {
-      tl: {col: 0, row: 0},
-      ext: {width: 100, height: 100},
-    });
-    images.addImage(blue, {
-      tl: {col: 0, row: 10},
-      ext: {width: 100, height: 100},
-    });
+    images.addImage(red, {tl: {col: 0, row: 0}, ext: {width: 100, height: 100}});
+    images.addImage(blue, {tl: {col: 0, row: 10}, ext: {width: 100, height: 100}});
 
     // A worksheet with no pictures is what makes Excel for the web drop
     // every picture that shares one creationId.
@@ -31,18 +25,12 @@ describe('github issues', () => {
     const drawingNames = Object.keys(zip.files)
       .filter(name => /^xl\/drawings\/drawing\d+\.xml$/.test(name))
       .sort();
-    expect(drawingNames).to.deep.equal([
-      'xl/drawings/drawing1.xml',
-      'xl/drawings/drawing2.xml',
-    ]);
+    expect(drawingNames).to.deep.equal(['xl/drawings/drawing1.xml', 'xl/drawings/drawing2.xml']);
 
-    const xmls = await Promise.all(
-      drawingNames.map(name => zip.file(name).async('string'))
-    );
+    const xmls = await Promise.all(drawingNames.map(name => zip.file(name).async('string')));
     const ids = [];
     xmls.forEach(xml => {
-      const found =
-        xml.match(/<a16:creationId\b[^>]*\bid="(\{[^"]+\})"/g) || [];
+      const found = xml.match(/<a16:creationId\b[^>]*\bid="(\{[^"]+\})"/g) || [];
       found.forEach(tag => {
         ids.push(tag.replace(/.*\bid="(\{[^"]+\})".*/, '$1'));
       });
