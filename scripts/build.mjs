@@ -1,4 +1,4 @@
-import {copyFile, cp, mkdir, readdir, writeFile} from 'node:fs/promises';
+import {copyFile, cp, mkdir, readdir, readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -81,6 +81,33 @@ async function bundle(entry, output, minify = false) {
   });
 }
 
+async function stripUseStrict(output) {
+  const file = resolve(output);
+  const source = await readFile(file, 'utf8');
+  const stripped = source.replace(
+    /^([ \t]*)(?:"use strict"|'use strict')(;?[ \t]*\r?)$/gm,
+    (_, indent, ending) => `${indent}''${ending}`
+  );
+  await writeFile(file, stripped);
+}
+
+async function minifyBundle(input, output) {
+  const date = new Date()
+    .toLocaleDateString('en-GB', {day: '2-digit', month: '2-digit', year: 'numeric'})
+    .replaceAll('/', '-');
+
+  await esbuild({
+    banner: {js: `/*! ExcelJS ${date} */`},
+    entryPoints: [resolve(input)],
+    logLevel: 'warning',
+    minify: true,
+    outfile: resolve(output),
+    platform: 'browser',
+    sourcemap: 'linked',
+    target: ['es2020'],
+  });
+}
+
 await Promise.all([
   mkdir(buildDir, {recursive: true}),
   mkdir(distDir, {recursive: true}),
@@ -94,7 +121,8 @@ await transpileFile(
 );
 
 await bundle('lib/exceljs.browser.js', 'dist/exceljs.js');
-await bundle('lib/exceljs.browser.js', 'dist/exceljs.min.js', true);
+await stripUseStrict('dist/exceljs.js');
+await minifyBundle('dist/exceljs.js', 'dist/exceljs.min.js');
 await bundle('lib/exceljs.bare.js', 'dist/exceljs.bare.js');
 await bundle('lib/exceljs.bare.js', 'dist/exceljs.bare.min.js', true);
 
