@@ -5,9 +5,7 @@ const ExcelJS = verquire('exceljs');
 const IMAGE_FILENAME = `${__dirname}/../data/image.png`;
 
 function place(ws, ids) {
-  ids.forEach((id, col) =>
-    ws.addImage(id, {tl: {col, row: 0}, ext: {width: 10, height: 10}})
-  );
+  ids.forEach((id, col) => ws.addImage(id, {tl: {col, row: 0}, ext: {width: 10, height: 10}}));
 }
 
 function placedIds(ws) {
@@ -44,14 +42,8 @@ describe('github issues', () => {
 
       const loaded = new ExcelJS.Workbook();
       await loaded.xlsx.load(await wb.xlsx.writeBuffer());
-      expect(placedIds(loaded.getWorksheet('Sheet1'))).to.deep.equal([
-        img1,
-        img2,
-      ]);
-      expect(placedIds(loaded.getWorksheet('Sheet2'))).to.deep.equal([
-        img2,
-        img1,
-      ]);
+      expect(placedIds(loaded.getWorksheet('Sheet1'))).to.deep.equal([img1, img2]);
+      expect(placedIds(loaded.getWorksheet('Sheet2'))).to.deep.equal([img2, img1]);
     });
   });
 });
