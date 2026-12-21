@@ -136,8 +136,13 @@ describe('WorkbookReader', () => {
       it('should read large file correctly', function(done) {
         this.timeout(20000);
         const workbook = new ExcelJS.Workbook();
+        // The fixture's worksheet entry is ~153 MB uncompressed, above the
+        // default maxEntrySize zip limit (exceljs/exceljs#3102), so opt in to
+        // a larger entry size explicitly.
         workbook.xlsx
-            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx') )
+            .read(fs.createReadStream('./spec/integration/data/extra-large.xlsx'), {
+              maxEntrySize: 200 * 1024 * 1024,
+            })
             .then(
                 result => {
                   expect(result._worksheets[1]._rows.length).to.equal(512781);

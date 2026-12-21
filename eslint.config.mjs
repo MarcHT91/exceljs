@@ -11,6 +11,7 @@ const sharedGlobals = {
 };
 
 const rules = {
+  'arrow-body-style': 'off',
   'arrow-parens': ['error', 'as-needed'],
   'class-methods-use-this': 'off',
   'comma-dangle': [
@@ -26,6 +27,7 @@ const rules = {
   'default-case': 'off',
   'func-names': ['off', 'never'],
   'global-require': 'off',
+  'grouped-accessor-pairs': 'off',
   'max-len': ['error', {code: 120, ignoreComments: true, ignoreStrings: true}],
   'no-await-in-loop': 'off',
   'no-console': ['error', {allow: ['warn']}],
@@ -37,6 +39,7 @@ const rules = {
   'no-param-reassign': 'off',
   'no-path-concat': 'off',
   'no-plusplus': 'off',
+  'no-promise-executor-return': 'off',
   'no-prototype-builtins': 'off',
   'no-restricted-syntax': ['error', 'ForInStatement', 'LabeledStatement', 'WithStatement'],
   'no-return-assign': 'off',
@@ -49,10 +52,12 @@ const rules = {
   'no-use-before-define': ['error', {variables: false, classes: false, functions: false}],
   'object-curly-spacing': ['error', 'never'],
   'object-property-newline': ['off', {allowMultiplePropertiesPerLine: true}],
+  'prefer-arrow-callback': 'off',
   'prefer-destructuring': ['warn', {array: false, object: true}],
   'prefer-object-spread': 'off',
   'prefer-rest-params': 'off',
   quotes: ['error', 'single'],
+  radix: 'off',
   semi: ['error', 'always'],
   'space-before-function-paren': [
     'error',
