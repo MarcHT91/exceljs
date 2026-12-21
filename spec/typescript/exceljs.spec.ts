@@ -54,4 +54,28 @@ describe("typescript", () => {
     const ws2 = wb2.getWorksheet('blort')!;
     expect(ws2.getCell('A1').value).to.equal(7);
   });
+
+  it('can stream xlsx through a web-native TransformStream', async () => {
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('blort');
+    ws.getCell('A1').value = 7;
+
+    const wb2 = new ExcelJS.Workbook();
+    const transform = new TransformStream<Uint8Array, Uint8Array>();
+
+    // type checking - code should compile due to `@ts-expect-error`
+    // but will not run as function is never invoked
+    void (() => {
+      // @ts-expect-error
+      wb.xlsx.write({});
+    });
+
+    await Promise.all([
+      wb.xlsx.write(transform.writable),
+      wb2.xlsx.read(transform.readable),
+    ]);
+
+    const ws2 = wb2.getWorksheet('blort')!;
+    expect(ws2.getCell('A1').value).to.equal(7);
+  });
 });
