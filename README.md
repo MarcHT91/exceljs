@@ -52,3 +52,16 @@ It can have one of the following values:
 | oneCell   | This is the default. Image will be moved with cells but not sized |
 | twoCell   | Image will be moved and sized with cells |
 | absolute  | Image will not be moved or sized with cells |
+
+
+# Workbook first worksheet accessors
+
+```javascript
+// get the first worksheet (alternative to getWorksheet(1) when sheets may be deleted)
+// This method finds and returns the first worksheet that exists, regardless of its id
+const firstWorksheet = workbook.getFirstWorksheet();
+
+// get the first visible worksheet (skips hidden and veryHidden sheets)
+// This method finds and returns the first worksheet with state === 'visible'
+const firstVisibleWorksheet = workbook.getFirstVisibleWorksheet();
+```
