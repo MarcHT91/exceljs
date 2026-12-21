@@ -1,5 +1,3 @@
-declare interface Buffer extends ArrayBuffer { }
-
 export declare enum RelationshipType {
 	None = 0,
 	OfficeDocument = 1,
@@ -403,6 +401,8 @@ export type CellValue =
 	}
 
 	export type CommentEditAs = 'twoCells' | 'oneCells' | 'absolute';
+
+	export type ImageEditAs = 'twoCell' | 'oneCell' | 'absolute';
 
 	export interface Comment {
 		texts?: RichText[];
@@ -1431,7 +1431,7 @@ export interface Worksheet {
 	 * embed an image within the worksheet to cover a range
 	 * Returns the sheetImageId of the embedded image
 	 */
-	addImage(imageId: number, range: string | { editAs?: string; } & DrawingRange & { hyperlinks?: DrawingHyperlinkValue } | { editAs?: string; } & DrawingPosition & { hyperlinks?: DrawingHyperlinkValue }): string;
+	addImage(imageId: number, range: string | { editAs?: ImageEditAs; } & DrawingRange & { hyperlinks?: DrawingHyperlinkValue } | { editAs?: ImageEditAs; } & DrawingPosition & { hyperlinks?: DrawingHyperlinkValue }): string;
 
 	/**
 	 * Using the sheetImageId from `Worksheet.addImage` or `Worksheet.addBackgroundImage`,
@@ -1889,6 +1889,23 @@ export class Workbook {
 	getWorksheet(indexOrName?: number | string): Worksheet | undefined;
 
 	/**
+	 * Get the first worksheet in the workbook.
+	 * This method finds the first worksheet that exists (not deleted), regardless of its id.
+	 *
+	 * @returns The first worksheet, or undefined if no worksheets exist.
+	 */
+	getFirstWorksheet(): Worksheet | undefined;
+
+    /**
+     * Get the first visible worksheet (skips hidden and veryHidden sheets)
+     * This method finds and returns the first worksheet with state === 'visible'
+     *
+     * @returns The first worksheet, or undefined if no worksheets exist.
+     */
+    getFirstVisibleWorksheet(): Worksheet | undefined;
+
+
+    /**
 	 * Iterate over all sheets.
 	 *
 	 * Note: `workbook.worksheets.forEach` will still work but this is better.

@@ -84,14 +84,17 @@ worksheet.addImage(imageId2, {
 });
 ```
 
+# Worksheet image editAs
+
 The cell range can also have the property 'editAs' which will control how the image is anchored to the cell(s)
 It can have one of the following values:
 
-| Value    | Description |
-| -------- | ----------- |
-| twoCell  | It specifies the image will be moved and sized with cells |
-| oneCell  | This is the default. Image will be moved with cells but not sized |
-| absolute | Image will not be moved or sized with cells |
+| Value     | Description |
+| --------- | ----------- |
+| undefined | It specifies the image will be moved and sized with cells |
+| oneCell   | This is the default. Image will be moved with cells but not sized |
+| twoCell   | Image will be moved and sized with cells |
+| absolute  | Image will not be moved or sized with cells |
 
 ```javascript
 ws.addImage(imageId, {
@@ -142,3 +145,51 @@ const allSheetImage = worksheet.getImages();
 const firstSheetImageId = allSheetImage[0].sheetImageId;
 worksheet.removeImage(firstSheetImageId);
 ```
+
+# Workbook first worksheet accessors
+
+```javascript
+// get the first worksheet (alternative to getWorksheet(1) when sheets may be deleted)
+// This method finds and returns the first worksheet that exists, regardless of its id
+const firstWorksheet = workbook.getFirstWorksheet();
+
+// get the first visible worksheet (skips hidden and veryHidden sheets)
+// This method finds and returns the first worksheet with state === 'visible'
+const firstVisibleWorksheet = workbook.getFirstVisibleWorksheet();
+```
+
+
+# Pivot table custom column widths
+
+By default, Excel's pivot table styles control column widths, which can override any custom widths you set on the worksheet. To preserve your custom column widths:
+
+```javascript
+const dataSheet = workbook.addWorksheet('Data');
+// ... add your data ...
+
+const pivotSheet = workbook.addWorksheet('Report');
+
+// Set custom column widths
+pivotSheet.getColumn(1).width = 30;  // Wide column for labels
+pivotSheet.getColumn(2).width = 15;  // Narrower for data
+
+// Create pivot table that preserves these widths
+pivotSheet.addPivotTable({
+  sourceSheet: dataSheet,
+  rows: ['Region', 'Product'],
+  columns: ['Quarter'],
+  values: ['Amount'],
+  metric: 'sum',
+  applyWidthHeightFormats: '0',  // Preserve worksheet column widths
+});
+```
+
+**When to use `applyWidthHeightFormats: '0'`:**
+- You need specific column widths for labels or data
+- You're generating reports with consistent formatting requirements
+- You want text wrapping to work with your custom widths
+
+**Default behavior (`applyWidthHeightFormats: '1'`):**
+- Excel applies the pivot table style's auto-sizing
+- Column widths adjust based on content
+- Standard Excel pivot table behavior
