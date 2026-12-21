@@ -1244,11 +1244,11 @@ export interface Worksheet {
 	/**
 	 * Duplicate rows and insert new rows
 	 */
-	duplicateRows({
-		initialRow: number,
-		length = 1,
-		firstRowToPaste = 1,
-		copiesAmount = 1,
+	duplicateRows(options: {
+		initialRow: number;
+		length?: number;
+		firstRowToPaste?: number;
+		copiesAmount?: number;
 	}): void;
 
 	/**
@@ -1331,7 +1331,7 @@ export interface Worksheet {
 	unMergeCells(v: [number, number, number, number, string]): void;
 
 	fillFormula(range: Range | string | Location, formula: string, results?: ((r: number, c: number) => string | number) | number[] | number[][]): void;
-	fillCells(v: Range, fillStyle): void;
+	fillCells(v: Range, fillStyle: Fill): void;
 	/**
 	 * Using the image id from `Workbook.addImage`, set the background to the worksheet
 	 */
