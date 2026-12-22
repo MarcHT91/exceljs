@@ -1,7 +1,9 @@
 {
   "defaultRowHeight": 16,
+  "customHeight": "1",
   "dyDescent": 56,
   "outlineLevelCol": 1,
   "outlineLevelRow": 1,
+  "outlineProperties": {"summaryBelow": true, "summaryRight": true},
   "tabColor": {"argb": "FF00FF00"}
 }
