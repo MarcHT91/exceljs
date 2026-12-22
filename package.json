@@ -1,20 +1,23 @@
 {
-  "name": "exceljs-hardened",
-  "version": "4.4.1",
-  "description": "Unofficial security-hardened fork of exceljs, patching known unpatched vulnerabilities in the upstream (unmaintained) project. Not affiliated with the original exceljs maintainers.",
-  "private": false,
+  "name": "exceljs-renewed",
+  "version": "1.0.0",
+  "description": "Private XLSX/CSV library for rentApp: a fork of exceljs 4.4.0 (via exceljs-hardened) with security patches and ported upstream fixes. Not published to npm.",
+  "private": true,
   "license": "MIT",
-  "author": "mateo@callec.net",
+  "author": "MarcHT",
   "contributors": [
     {
       "name": "Guyon Roche",
-      "email": "guyon@live.com",
-      "note": "original exceljs author — not involved in this fork's security patches"
+      "note": "original exceljs author"
+    },
+    {
+      "name": "Matéo Callec",
+      "note": "exceljs-hardened security patches"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mateocallec/exceljs-hardened.git"
+    "url": "https://github.com/MarcHT91/exceljs.git"
   },
   "engines": {
     "node": "^22.22.1 || ^24.11.0 || ^26.0.0"
@@ -28,7 +31,6 @@
     "excel.js",
     "LICENSE",
     "README.md",
-    "README_zh.md",
     "index.js",
     "exceljs.d.ts"
   ],
@@ -68,31 +70,10 @@
   },
   "keywords": [
     "xlsx",
-    "json",
     "csv",
     "excel",
-    "font",
-    "border",
-    "fill",
-    "number",
-    "format",
-    "number format",
-    "alignment",
-    "office",
     "spreadsheet",
-    "workbook",
-    "defined names",
-    "data validations",
-    "rich text",
-    "in-cell format",
-    "outlineLevel",
-    "views",
-    "frozen",
-    "split",
-    "pageSetup",
-    "security",
-    "hardened",
-    "patched"
+    "workbook"
   ],
   "dependencies": {
     "archiver": "^8.0.0",
@@ -149,9 +130,9 @@
     "fsevents@2.3.3": true
   },
   "bugs": {
-    "url": "https://github.com/mateocallec/exceljs-hardened/issues"
+    "url": "https://github.com/MarcHT91/exceljs/issues"
   },
-  "homepage": "https://github.com/mateocallec/exceljs-hardened#readme",
+  "homepage": "https://github.com/MarcHT91/exceljs#readme",
   "directories": {
     "lib": "lib",
     "test": "test"

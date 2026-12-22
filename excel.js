@@ -12,7 +12,7 @@ const supportedNode =
 
 if (!supportedNode) {
   throw new Error(
-    `ExcelJS requires Node.js ^22.22.1 || ^24.11.0 || ^26.0.0; received ${process.versions.node}`
+    `exceljs-renewed requires Node.js ^22.22.1 || ^24.11.0 || ^26.0.0; received ${process.versions.node}`
   );
 }
 

@@ -1,15 +1,19 @@
 # Changelog
 
-All notable changes to `exceljs-hardened` are documented here. This fork
-starts from upstream `exceljs@4.4.0`; see the
+## exceljs-renewed 1.0.0
+
+- Renamed to `exceljs-renewed` and marked private; not published to npm.
+- Documented the origin of the code in `README.md` and `CHANGES-FROM-UPSTREAM.md`.
+- The entries below this one belong to `exceljs-hardened`, with its own version numbers.
+
+That project starts from upstream `exceljs@4.4.0`; see the
 [upstream changelog](https://github.com/exceljs/exceljs) for history
 before that point.
 
 ## 5.0.0 — Security hardening release
 
 First release of this fork. Patches all four vulnerabilities identified
-in the audit of upstream `exceljs@4.4.0`, none of which could be
-reported upstream — see [`SECURITY.md`](./SECURITY.md) for why.
+in the audit of upstream `exceljs@4.4.0`.
 
 Released as a major version bump, not a patch, because closing these
 issues changes behavior for a few narrow but real inputs that used to be
@@ -33,14 +37,14 @@ updating.
   user input was exposed to classic `../` traversal.
 
   Two layers were needed to actually close this, in this order:
-  1. `assertSafeMediaPath()` rejects any *raw* path containing a `..`
+  1. `assertSafeMediaPath()` rejects any _raw_ path containing a `..`
      segment handed directly to `addImage()`/`addMedia()`.
   2. `ExcelJS.utils.safeJoin(baseDir, userInput)` (new) — the fix that
      matters for the realistic exploit chain. A first draft of this
      patch shipped with only (1) and was re-tested against the original
      live PoC: it did nothing, because the demo app's own
      `path.join(baseDir, userInput)` already resolves and strips `..`
-     *before* `addImage()` ever sees the string (7/9 test paths,
+     _before_ `addImage()` ever sees the string (7/9 test paths,
      including `.env`, were still exfiltrated). `safeJoin()` does
      resolution and containment-checking as a single operation instead
      of two separate steps, and is what application code needs to adopt

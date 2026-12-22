@@ -1,0 +1,216 @@
+# Changes from upstream exceljs
+
+Generated from the git history (`upstream/master..HEAD`) when the project was renamed
+to `exceljs-renewed`. The base is `exceljs` 4.4.0.
+
+## Summary
+
+- Security patches from `exceljs-hardened` (see `CHANGELOG.md`).
+- Ported or merged upstream pull requests: 163 referenced in commit messages.
+- Reading fixes: non-standard file layouts, Strict OpenXML dates, rich text, shared strings, streaming reader.
+- Writing fixes: files that Excel reported as corrupted (comments, page setup, print titles, conditional formatting).
+- Features: pivot tables, pivot table and chart preservation, form checkboxes, column page breaks, images from URL with placeholder, streamed media writing.
+- Tooling: updated dependencies, esbuild-based build, current Node versions only.
+
+## Upstream pull requests referenced
+
+[1061](https://github.com/exceljs/exceljs/pull/1061), [1345](https://github.com/exceljs/exceljs/pull/1345), [1378](https://github.com/exceljs/exceljs/pull/1378), [1383](https://github.com/exceljs/exceljs/pull/1383), [1448](https://github.com/exceljs/exceljs/pull/1448), [1457](https://github.com/exceljs/exceljs/pull/1457), [1516](https://github.com/exceljs/exceljs/pull/1516), [1531](https://github.com/exceljs/exceljs/pull/1531), [1563](https://github.com/exceljs/exceljs/pull/1563), [1570](https://github.com/exceljs/exceljs/pull/1570), [1596](https://github.com/exceljs/exceljs/pull/1596), [1600](https://github.com/exceljs/exceljs/pull/1600), [1664](https://github.com/exceljs/exceljs/pull/1664), [1665](https://github.com/exceljs/exceljs/pull/1665), [1688](https://github.com/exceljs/exceljs/pull/1688), [1743](https://github.com/exceljs/exceljs/pull/1743), [1746](https://github.com/exceljs/exceljs/pull/1746), [1767](https://github.com/exceljs/exceljs/pull/1767), [1789](https://github.com/exceljs/exceljs/pull/1789), [1869](https://github.com/exceljs/exceljs/pull/1869), [1885](https://github.com/exceljs/exceljs/pull/1885), [1886](https://github.com/exceljs/exceljs/pull/1886), [1889](https://github.com/exceljs/exceljs/pull/1889), [1901](https://github.com/exceljs/exceljs/pull/1901), [1922](https://github.com/exceljs/exceljs/pull/1922), [1929](https://github.com/exceljs/exceljs/pull/1929), [1933](https://github.com/exceljs/exceljs/pull/1933), [1936](https://github.com/exceljs/exceljs/pull/1936), [1938](https://github.com/exceljs/exceljs/pull/1938), [1971](https://github.com/exceljs/exceljs/pull/1971), [2001](https://github.com/exceljs/exceljs/pull/2001), [2002](https://github.com/exceljs/exceljs/pull/2002), [2009](https://github.com/exceljs/exceljs/pull/2009), [2049](https://github.com/exceljs/exceljs/pull/2049), [2061](https://github.com/exceljs/exceljs/pull/2061), [2077](https://github.com/exceljs/exceljs/pull/2077), [2079](https://github.com/exceljs/exceljs/pull/2079), [2080](https://github.com/exceljs/exceljs/pull/2080), [2089](https://github.com/exceljs/exceljs/pull/2089), [2090](https://github.com/exceljs/exceljs/pull/2090), [2095](https://github.com/exceljs/exceljs/pull/2095), [2102](https://github.com/exceljs/exceljs/pull/2102), [2116](https://github.com/exceljs/exceljs/pull/2116), [2127](https://github.com/exceljs/exceljs/pull/2127), [2148](https://github.com/exceljs/exceljs/pull/2148), [2201](https://github.com/exceljs/exceljs/pull/2201), [2264](https://github.com/exceljs/exceljs/pull/2264), [2278](https://github.com/exceljs/exceljs/pull/2278), [2341](https://github.com/exceljs/exceljs/pull/2341), [2558](https://github.com/exceljs/exceljs/pull/2558), [2562](https://github.com/exceljs/exceljs/pull/2562), [2563](https://github.com/exceljs/exceljs/pull/2563), [2577](https://github.com/exceljs/exceljs/pull/2577), [2578](https://github.com/exceljs/exceljs/pull/2578), [2587](https://github.com/exceljs/exceljs/pull/2587), [2588](https://github.com/exceljs/exceljs/pull/2588), [2596](https://github.com/exceljs/exceljs/pull/2596), [2601](https://github.com/exceljs/exceljs/pull/2601), [2602](https://github.com/exceljs/exceljs/pull/2602), [2614](https://github.com/exceljs/exceljs/pull/2614), [2625](https://github.com/exceljs/exceljs/pull/2625), [2630](https://github.com/exceljs/exceljs/pull/2630), [2633](https://github.com/exceljs/exceljs/pull/2633), [2651](https://github.com/exceljs/exceljs/pull/2651), [2655](https://github.com/exceljs/exceljs/pull/2655), [2663](https://github.com/exceljs/exceljs/pull/2663), [2664](https://github.com/exceljs/exceljs/pull/2664), [2671](https://github.com/exceljs/exceljs/pull/2671), [2672](https://github.com/exceljs/exceljs/pull/2672), [2680](https://github.com/exceljs/exceljs/pull/2680), [2685](https://github.com/exceljs/exceljs/pull/2685), [2688](https://github.com/exceljs/exceljs/pull/2688), [2691](https://github.com/exceljs/exceljs/pull/2691), [2697](https://github.com/exceljs/exceljs/pull/2697), [2698](https://github.com/exceljs/exceljs/pull/2698), [2702](https://github.com/exceljs/exceljs/pull/2702), [2710](https://github.com/exceljs/exceljs/pull/2710), [2720](https://github.com/exceljs/exceljs/pull/2720), [2736](https://github.com/exceljs/exceljs/pull/2736), [2737](https://github.com/exceljs/exceljs/pull/2737), [2744](https://github.com/exceljs/exceljs/pull/2744), [2752](https://github.com/exceljs/exceljs/pull/2752), [2767](https://github.com/exceljs/exceljs/pull/2767), [2779](https://github.com/exceljs/exceljs/pull/2779), [2781](https://github.com/exceljs/exceljs/pull/2781), [2783](https://github.com/exceljs/exceljs/pull/2783), [2791](https://github.com/exceljs/exceljs/pull/2791), [2800](https://github.com/exceljs/exceljs/pull/2800), [2803](https://github.com/exceljs/exceljs/pull/2803), [2807](https://github.com/exceljs/exceljs/pull/2807), [2809](https://github.com/exceljs/exceljs/pull/2809), [2812](https://github.com/exceljs/exceljs/pull/2812), [2846](https://github.com/exceljs/exceljs/pull/2846), [2847](https://github.com/exceljs/exceljs/pull/2847), [2849](https://github.com/exceljs/exceljs/pull/2849), [2851](https://github.com/exceljs/exceljs/pull/2851), [2852](https://github.com/exceljs/exceljs/pull/2852), [2867](https://github.com/exceljs/exceljs/pull/2867), [2869](https://github.com/exceljs/exceljs/pull/2869), [2874](https://github.com/exceljs/exceljs/pull/2874), [2876](https://github.com/exceljs/exceljs/pull/2876), [2883](https://github.com/exceljs/exceljs/pull/2883), [2885](https://github.com/exceljs/exceljs/pull/2885), [2891](https://github.com/exceljs/exceljs/pull/2891), [2894](https://github.com/exceljs/exceljs/pull/2894), [2903](https://github.com/exceljs/exceljs/pull/2903), [2912](https://github.com/exceljs/exceljs/pull/2912), [2915](https://github.com/exceljs/exceljs/pull/2915), [2920](https://github.com/exceljs/exceljs/pull/2920), [2924](https://github.com/exceljs/exceljs/pull/2924), [2930](https://github.com/exceljs/exceljs/pull/2930), [2956](https://github.com/exceljs/exceljs/pull/2956), [2962](https://github.com/exceljs/exceljs/pull/2962), [2973](https://github.com/exceljs/exceljs/pull/2973), [2977](https://github.com/exceljs/exceljs/pull/2977), [2978](https://github.com/exceljs/exceljs/pull/2978), [2983](https://github.com/exceljs/exceljs/pull/2983), [2989](https://github.com/exceljs/exceljs/pull/2989), [2991](https://github.com/exceljs/exceljs/pull/2991), [2995](https://github.com/exceljs/exceljs/pull/2995), [2996](https://github.com/exceljs/exceljs/pull/2996), [2997](https://github.com/exceljs/exceljs/pull/2997), [2998](https://github.com/exceljs/exceljs/pull/2998), [2999](https://github.com/exceljs/exceljs/pull/2999), [3002](https://github.com/exceljs/exceljs/pull/3002), [3003](https://github.com/exceljs/exceljs/pull/3003), [3011](https://github.com/exceljs/exceljs/pull/3011), [3019](https://github.com/exceljs/exceljs/pull/3019), [3020](https://github.com/exceljs/exceljs/pull/3020), [3031](https://github.com/exceljs/exceljs/pull/3031), [3048](https://github.com/exceljs/exceljs/pull/3048), [3051](https://github.com/exceljs/exceljs/pull/3051), [3057](https://github.com/exceljs/exceljs/pull/3057), [3061](https://github.com/exceljs/exceljs/pull/3061), [3070](https://github.com/exceljs/exceljs/pull/3070), [3071](https://github.com/exceljs/exceljs/pull/3071), [3081](https://github.com/exceljs/exceljs/pull/3081), [3083](https://github.com/exceljs/exceljs/pull/3083), [3085](https://github.com/exceljs/exceljs/pull/3085), [3086](https://github.com/exceljs/exceljs/pull/3086), [3087](https://github.com/exceljs/exceljs/pull/3087), [3088](https://github.com/exceljs/exceljs/pull/3088), [3089](https://github.com/exceljs/exceljs/pull/3089), [3091](https://github.com/exceljs/exceljs/pull/3091), [3092](https://github.com/exceljs/exceljs/pull/3092), [3094](https://github.com/exceljs/exceljs/pull/3094), [3095](https://github.com/exceljs/exceljs/pull/3095), [3097](https://github.com/exceljs/exceljs/pull/3097), [3100](https://github.com/exceljs/exceljs/pull/3100), [3101](https://github.com/exceljs/exceljs/pull/3101), [3102](https://github.com/exceljs/exceljs/pull/3102), [3103](https://github.com/exceljs/exceljs/pull/3103), [3105](https://github.com/exceljs/exceljs/pull/3105), [3111](https://github.com/exceljs/exceljs/pull/3111), [3113](https://github.com/exceljs/exceljs/pull/3113), [3114](https://github.com/exceljs/exceljs/pull/3114), [3118](https://github.com/exceljs/exceljs/pull/3118), [3119](https://github.com/exceljs/exceljs/pull/3119), [3121](https://github.com/exceljs/exceljs/pull/3121), [3122](https://github.com/exceljs/exceljs/pull/3122), [3123](https://github.com/exceljs/exceljs/pull/3123), [3127](https://github.com/exceljs/exceljs/pull/3127), [3129](https://github.com/exceljs/exceljs/pull/3129)
+
+## All commits (merge commits omitted)
+
+- `34866c35` bump: Bumping unzipper
+- `1a8fd683` exceljs`@`4.4.1
+- `c95bb924` Preserve literal OOXML escape sequences in shared strings
+- `6971e3d3` feat: add addRows() to streaming worksheet writer
+- `72aa656e` fix: give each picture its own creationId
+- `97f2ed33` Preserve line breaks in XLSX table headers
+- `7a42a872` fix(stream-reader): read entries buffered after unzipper emits 'end'
+- `80cf460b` fix: remove U+FFFE and U+FFFF when writing XML
+- `e3feef51` Preserve boolean and error formula results in streaming reader
+- `ea34a467` Declare WorksheetReader.name for TypeScript consumers
+- `05ccdcb9` fix: handle missing comment metadata
+- `4111cf5a` fix: read the entries unzipper still buffers when it ends early (#2790)
+- `81df5dae` Fix workbook corruption when print titles or print areas reference sheet names containing apostrophes
+- `918c741a` fix: parse wrapText/shrinkToFit as booleans, not truthy strings
+- `3c987c45` fix: prevent prototype pollution during note serialization
+- `32da6863` Fix incorrect addRow function description
+- `41624ae5` fix: exclude worksheet itself from duplicate name checks
+- `8d974348` fix: Prototype pollution vulnerability in deepMerge
+- `a1eec26c` Port upstream PR #3061: zero npm warnings/vulnerabilities, toolchain modernization
+- `3810ee42` fix: preserve prototype-named CSV text fields
+- `917dbfcd` Write streaming worksheets in schema order
+- `42104a99` fix: read a shared string that mixes plain text and rich text
+- `5d04b554` fix: keep a formula's string or boolean result in a date-formatted cell
+- `e0e27f88` Port upstream PR #3100: Stream media into xlsx zip instead of buffering
+- `7d45b6b0` Preserve hyperlinks shared by a range of worksheet cells
+- `57800f5e` fix: reject invalid cell addresses instead of silently mangling them
+- `319f4df8` Fix workbook corruption when comments exist on multiple worksheets
+- `c1d14e91` Bump unzipper to ^0.12.5 (CVE-2026-59972)
+- `f0bfcb15` fix: preserve UTF-8 text in streaming reader
+- `72373e21` fix: compare column widths with the worksheet default
+- `f18428bc` chore: upgrade uuid to v11
+- `ea04de3f` fix: reject oversized merge ranges instead of OOMing
+- `1c5c5c98` Fix wrong image when the same image is placed consecutively (#1804)
+- `5a5c8b3f` fix: streamline parsing by directly piping the stream to unzip
+- `776281a8` Fix #3014: Add support for HAN CELL Excel files
+- `007043e5` Fix error of adding image in certain situations
+- `43155408` fix: tolerate non-canonical refs in worksheet rels and drawing parts
+- `5e2c0537` fix typo in comment: definde -> defined
+- `0e4c2107` fix: inefficient merge check for large amount of merged cells
+- `55e24a46` Fix parsing error for dynamicFilter nodes in Excel tables
+- `2ed9d471` fix: guard against missing formulae in expression conditional formatting rules
+- `d5d82c95` Fix parse-sax.js broke utf8 string bug
+- `75381a42` Fix getTable().addRow() workflow for loaded tables
+- `0b5510bd` fix: handle missing r attribute in row and cell elements
+- `c1131194` feat: Support multiple pivot tables from same source data
+- `b83cac31` Fix the return value from dateToExcel() when it's passed a non-numeric value.
+- `08197654` Fix large validation ranges by clamping range to highest row in actual data
+- `0d380dfe` Fix #3015: Add default values for data bar conditional formatting
+- `41f902d1` Fix a constant identifier naming error in the Chinese documentation
+- `63dcdf51` feat: add getFirstWorksheet() and getFirstVisibleWorksheet() methods
+- `4d631491` README.md: Formulas: Add note about not including '='
+- `1c476065` feat: Add applyWidthHeightFormats option for pivot table column widths
+- `09b8c2c3` Port upstream PR #2978: Fix undefined column assignment autofilter
+- `6b454f0b` fix: preserve falsy formula results
+- `09c07079` fix: Handle XML special characters and null values in pivot tables
+- `f33684c4` fix: iterate-stream terminates early on macOS with Node.js 22, causing xlsx parsing to fail when worksheets precede workbook.xml in ZIP
+- `0c2f1994` feat: add 'count' metric for pivot table
+- `23323c22` fix(anchor): correct colWidth and rowHeight scaling to match Excel defaults
+- `e1c72e19` Add ImageEditAs type and update addImage method to support 'twoCell' option
+- `1e2b6505` Update content-types.01.xml
+- `2b43aefb` Add support for removing images from Worksheet
+- `36f3e1db` Port upstream PR #2999: Remove critical vulnerabilities from dependencies
+- `196114e8` feat: emit mergeCell events from streaming worksheet reader
+- `af5be1b8` build: update archiver from ^5.0.0 to ^7.0.1
+- `a1ffa9ca` Port upstream PR #2891: dependencies bump and code fix
+- `ce554fbf` Complete upstream PR #3119 diff
+- `891562b4` Complete upstream PR #3095 diff
+- `026c67d4` Complete upstream PR #3087 diff
+- `d3d1ed75` Complete upstream PR #3071 diff
+- `4f6320f1` Complete upstream PR #3092 diff
+- `5f65584a` Complete upstream PR #3100 diff
+- `82995aee` Complete upstream PR #3102 diff
+- `e1114933` Complete upstream PR #3094 diff
+- `9c35028e` Complete upstream PR #3085 diff
+- `ea490499` Don't render empty rich text substrings.
+- `4644126a` Port upstream PR exceljs/exceljs#2767: validate table name before creation
+- `9d764ee3` fix: add logs to help developers troubleshoot issues
+- `19e8b07f` :memo: Fix errors in document about image embedding
+- `c5507e45` Fix type mismatch in Address interface (exceljs/exceljs#2720)
+- `9ab872ce` fix: write conditional formatting before hyperlinks in stream worksheet writer
+- `70de75a9` fix boolean read val error like as : &lt;strike val="0"/>
+- `85460bac` fix: place pageSetUpPr at end of sheetPr to fix broken xlsx document
+- `8cbb410d` Improve conditional formatting settings
+- `bb4e66fd` fix: setting cell style attribute clones style object
+- `e77671bf` fix: csv trim cell data before check number casting
+- `9b91dd60` Port upstream PR exceljs/exceljs#2846: Update xlsx.js to allow compat with non office generated files.
+- `c22df709` Bump got from ^9.0.0 to ^14.4.2 (devDependencies)
+- `4df16724` fix: xlsx stream reader missing worksheets with large worksheet count
+- `05d1a4d3` Introducing styleCacheMode. Up to 3x performance improvements on xlsx writer with useStyles=true.
+- `c260bcc1` bump: Bumping unzipper to ^0.11.2
+- `ce2b423c` feat: support web-native streams for read/write methods
+- `a7484343` Fix: Changed error-prone race conditions in iterate-stream
+- `cc523b5f` fix: add check for empty target on worksheet-xform reconcile
+- `43eabbb9` Port upstream PR exceljs/exceljs#2869: Bumping unzipper
+- `6c021146` Port exceljs/exceljs#2809: Added quote prefix feature
+- `e84e80e3` fix: worksheet-reader hidden prop (exceljs/exceljs#2800)
+- `8cd90631` Port upstream PR #2847: Shuntagami patch 1
+- `1358e96a` Fix issue #2547
+- `13fca6f8` fix: Fix the problem of displaying more than 255 characters in formulae
+- `70598964` fix: updated dimensions type
+- `f1529689` Port upstream PR #2633: WorksheetWriter.addImage
+- `90b54ce0` Add type DataValidationType (port of exceljs/exceljs#2697)
+- `ae9fb682` Port upstream PR #2578: PivotTable support multiple values
+- `cbc592be` Port upstream PR #2688: update package name
+- `d5609942` Port upstream PR #2672: Fix 'unsafe-eval' CSP issue
+- `35d144ab` Port exceljs/exceljs#2680: Fix for Bug 2678 - Table creation allows empty array of rows
+- `e88ff0d8` Fixed tabColor example and documented hexadecimal format
+- `191fa842` add: add color field in data bar cf in typescript
+- `91dd5643` Fix types of Row and Column values
+- `211b851f` Downgrade regenerator-runtime to ^0.13.1 for CSP strict-src compliance
+- `508ad3be` Port upstream PR #2625: Fix spliceColumns merged cells
+- `4385da99` Fix shared strings and richText (exceljs/exceljs#2588)
+- `b9cf3082` fix: inefficient merge check for large amount of merged cells within a worksheet
+- `d04aca8d` fix: fixes typescript and intellisense (port of exceljs/exceljs#2562)
+- `ba206edb` Fix date parsing for Strict OpenXML spreadsheets
+- `dd15d8e4` Fix error saving files when streaming using autofilter and sheet protection
+- `4e02edc6` fix: make iterate-stream more resilient
+- `9852da7f` fix: add proper version control to deps
+- `3a7ff7f8` Port upstream PR #2698: fix style.xml [Object object] formatCode
+- `23759b8e` Port upstream PR #2602: Parse page breaks
+- `9f876ae6` Port upstream PR #2341: tests: Add test with a third party exported excel file
+- `779f8efb` feat: header and footer support image (port of exceljs/exceljs#2563)
+- `2ad4f0f5` Port upstream PR #2664: Worksheet protect(): fix types
+- `a1c49bbf` feat: Support shapes and text boxes (port of exceljs/exceljs#2601)
+- `b2016ba1` fix: addImage position is wrong
+- `f0a8817f` Port upstream exceljs/exceljs#2201: WorksheetWriter.addImage (streaming)
+- `06c60eec` Port upstream PR #2630: Add additional Media types for worksheet and workbook
+- `c2ba0f88` Port exceljs/exceljs#2558: fix stream writing to not buffer in RAM
+- `a7f4dccb` Port exceljs/exceljs#2148: cleanup temp files in stream.xlsx.WorkbookReader.parse() when not fully iterated
+- `8ce35782` Fix addThemes
+- `69abb4c8` fix: saving a worksheet with conditional formatting breaks the font styles
+- `82b7fd92` Fix Row.values type definition
+- `21496969` Port exceljs/exceljs#2061: add 'None' as a table theme option in TableStyleProperties
+- `3478ec8c` Port upstream PR #1929: Release large values early for GC
+- `0ce2b8b3` Port upstream PR #2080: fix issue #1695, #1130 reading csv files with headers
+- `4975aa33` Port upstream PR #2077: Basic shape support added
+- `b6c3ea5e` Fix worksheet reader type definitions
+- `a47e03be` Port upstream PR #1938: Fix loading of table rows and ref from xlsx file
+- `27f6b512` Port exceljs/exceljs#1746: Add removeNote method
+- `0d1f10fc` fix: make WorkbookReader options optional (port of exceljs/exceljs#1922)
+- `0e9a6f8f` Port upstream PR #1889: Support nested columns feature
+- `082f8fff` fix: allow boolean quote in FastCsvParserOptionsArgs (exceljs/exceljs#2127)
+- `19c9ed10` Port upstream PR exceljs/exceljs#2079: Fix Unable to specify a note in a cell within a table
+- `18648441` Port upstream PR #1767: Add expression support for x14:cfRule
+- `1ae43d33` Fix #1959 Corrupted file generating by reading and modifing an existing XLSX file with tables
+- `13617a6b` Port upstream PR #1971: fix multiple print area defined names
+- `33e06bab` fix: CSV reading large number (port of exceljs/exceljs#1743)
+- `ade17726` Port upstream PR #2002: fix hyperlink hash
+- `77130141` Fix loading of tables with calculated columns
+- `bb7612bf` Port exceljs/exceljs#1885: Add table support for streaming mode
+- `fe5444c6` Port upstream PR #2001: fix xlsx parser for unclosed rich text tags
+- `1a0f25c1` Port upstream PR #2102: fix worksheet.properties.outlineProperties does not exist
+- `6ee7dcfb` feat: add image accessibility support (title, description, decorative)
+- `9544b93c` Port upstream PR exceljs/exceljs#1933: Add automatic size for comment box
+- `cfa6b937` Port upstream exceljs/exceljs#2116: Add duplicate multiple rows feature
+- `4a494e85` Port upstream PR #2090: Tables and media update functions when inserting or deleting rows/columns in a worksheet
+- `89946d69` Port upstream PR exceljs/exceljs#1869 "Lint fixes" (bno1/lint-fix)
+- `b15781c3` Port upstream exceljs/exceljs#2049: improved media properties with rotation, extent, offset
+- `493798a2` return destination stream when piping in StreamBuf
+- `f215da57` docs: fix default options for streaming xlsx reader
+- `603739a5` Port exceljs/exceljs#1448: Add addImage method validation
+- `35f770e7` Port exceljs/exceljs#1516: correctly serialize and deserialize multiple print areas on one worksheet
+- `7144984d` fix: correct image anchor position for non-integer coordinates (exceljs/exceljs#1688)
+- `a9e90049` Port exceljs/exceljs#1378: add Cell.setStyle() to merge style partially
+- `77a19555` Port upstream PR #1563: col listed in different order in the excel xml breaks props load
+- `fdf0a6ab` Port upstream PR #1457: browser: add streaming xlsx reader for blob
+- `ae1d9b7e` Port upstream PR #1383: Add support for excluding AutoFilter columns
+- `97daeea4` fix: parse-sax distructs multi-byte char (port of exceljs/exceljs#1665)
+- `59336bd1` Port exceljs/exceljs#1664: Remove 'use strict' strings from builds to enable module packaging
+- `b8562e78` Port upstream PR #1600: Fix spliceRows() issues with delete
+- `92b65685` Port upstream PR #1061: Add ability to set fill style for a range
+- `4d8fefdf` Port upstream PR exceljs/exceljs#1570: fix a handful of streaming parser bugs
+- `f7ceb959` Port upstream PR exceljs/exceljs#1345: Improved table handling
+- `52707273` chore: modernize ExcelJS and update all dependencies
+- `111d01fa` Restore exceljs/exceljs#2691 byte-faithful isMerged() call semantics
+- `9d125299` Add minimal README_zh.md carrier for exceljs/exceljs#2783 zh hunks (tip correction)
+- `32491df9` Apply exceljs/exceljs#2809 package metadata and test:escape script (tip correction)
+- `b52179c4` Apply exceljs/exceljs#2847 author and repository metadata (tip correction)
+- `b8a7b985` Additive tip for exceljs/exceljs#2849: implement the index.d.ts -> exceljs.d.ts rename
+- `1160997b` Additive tip for exceljs/exceljs#2852: apply the upstream it -> it.skip test changes
+- `4c6887cd` Additive tip for exceljs/exceljs#2867: add the benchmark:styles script
+- `91f939e2` Additive tip for exceljs/exceljs#2903: minimal README_zh.md carrier with the PR's Chinese Remove Image section
+- `ca8e3a00` Additive tip for exceljs/exceljs#2912: move the corrected WorkbookReader example into the README_zh.md carrier
+- `038cd4b4` chore: reconcile package-lock with hardened package metadata
+- `7003a9cd` fix: resolve base-xform via relative require in drawing ext/off xforms
+- `765db5d9` fix: restore hyperlink model contract broken by PR #2002 port
+- `49b5fe26` fix: restore duplicateRow API removed by PR #2116 port
+- `71012218` fix: restore default picture spPr rendering regressed by PR #2049 port
+- `ca762a94` fix: repair truncated and stale test fixtures from PR ports
+- `8e34933a` fix: hash richText shared strings by rendered XML
+- `850e6708` feat: full column page-break (colBreaks) support in XLSX reader/writer
+- `e4d3a988` feat: multiple pivot tables, page fields, case-insensitive pivot values
+- `10897b4e` feat: pivot table and chart round-trip preservation
+- `9041ff5e` feat: Form Control checkbox support
+- `b748f69a` test: repair stale sheet-properties fixture
+- `ee2bcfdb` style: fix all 40 lint errors

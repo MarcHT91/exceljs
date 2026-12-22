@@ -61,7 +61,7 @@ async function bundle(entry, output, minify = false) {
     .replaceAll('/', '-');
 
   await esbuild({
-    banner: minify ? {js: `/*! ExcelJS ${date} */`} : undefined,
+    banner: minify ? {js: `/*! exceljs-renewed (ExcelJS fork) ${date} */`} : undefined,
     bundle: true,
     entryPoints: [resolve(entry)],
     format: 'iife',
@@ -97,7 +97,7 @@ async function minifyBundle(input, output) {
     .replaceAll('/', '-');
 
   await esbuild({
-    banner: {js: `/*! ExcelJS ${date} */`},
+    banner: {js: `/*! exceljs-renewed (ExcelJS fork) ${date} */`},
     entryPoints: [resolve(input)],
     logLevel: 'warning',
     minify: true,
@@ -127,10 +127,7 @@ await bundle('lib/exceljs.bare.js', 'dist/exceljs.bare.js');
 await bundle('lib/exceljs.bare.js', 'dist/exceljs.bare.min.js', true);
 
 await cp(path.join(buildDir, 'lib'), path.join(distDir, 'es5'), {recursive: true});
-await copyFile(
-  path.join(buildDir, 'lib/exceljs.nodejs.js'),
-  path.join(distDir, 'es5/index.js')
-);
+await copyFile(path.join(buildDir, 'lib/exceljs.nodejs.js'), path.join(distDir, 'es5/index.js'));
 await copyFile(resolve('exceljs.d.ts'), path.join(distDir, 'es5/exceljs.d.ts'));
 // generated compatibility copy: existing dist/es5/index.js consumers keep their types
 await copyFile(resolve('exceljs.d.ts'), path.join(distDir, 'es5/index.d.ts'));
