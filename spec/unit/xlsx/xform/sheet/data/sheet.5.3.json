@@ -4,7 +4,8 @@
     "defaultRowHeight": 14.4,
     "dyDescent": 0.55,
     "outlineLevelRow": 2,
-    "outlineLevelCol": 0
+    "outlineLevelCol": 0,
+    "customHeight": "1"
   },
   "pageSetup": {
     "fitToPage": false,
@@ -25,8 +26,15 @@
           "result": 1,
           "si": "0"
         },
-        {"address": "B1", "type": 6, "shareType": "shared", "si": "0", "result": 1}
-      ]
+        {
+          "address": "B1",
+          "type": 6,
+          "shareType": "shared",
+          "si": "0",
+          "result": 1
+        }
+      ],
+      "dyDescent": 0.25
     }
   ],
   "background": null,

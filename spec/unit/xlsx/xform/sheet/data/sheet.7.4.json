@@ -4,7 +4,8 @@
     "defaultRowHeight": 14.4,
     "dyDescent": 0.55,
     "outlineLevelRow": 2,
-    "outlineLevelCol": 0
+    "outlineLevelCol": 0,
+    "customHeight": "1"
   },
   "pageSetup": {
     "margins": {
@@ -24,9 +25,18 @@
       "max": 3,
       "style": {},
       "cells": [
-        {"address": "A1", "type": 3, "value": "Name"},
-        {"address": "C1", "type": 3, "value": "Tom"}
-      ]
+        {
+          "address": "A1",
+          "type": 3,
+          "value": "Name"
+        },
+        {
+          "address": "C1",
+          "type": 3,
+          "value": "Tom"
+        }
+      ],
+      "dyDescent": 0.25
     },
     {
       "number": 2,
@@ -34,7 +44,14 @@
       "max": 3,
       "outlineLevel": 1,
       "style": {},
-      "cells": [{"address": "C2", "type": 3, "value": "Dick"}]
+      "cells": [
+        {
+          "address": "C2",
+          "type": 3,
+          "value": "Dick"
+        }
+      ],
+      "dyDescent": 0.25
     },
     {
       "number": 3,
@@ -43,14 +60,28 @@
       "outlineLevel": 2,
       "collapsed": true,
       "style": {},
-      "cells": [{"address": "C3", "type": 3, "value": "Harry"}]
+      "cells": [
+        {
+          "address": "C3",
+          "type": 3,
+          "value": "Harry"
+        }
+      ],
+      "dyDescent": 0.25
     },
     {
       "number": 5,
       "min": 1,
       "max": 3,
       "style": {},
-      "cells": [{"address": "A5", "type": 3, "value": "Inline"}]
+      "cells": [
+        {
+          "address": "A5",
+          "type": 3,
+          "value": "Inline"
+        }
+      ],
+      "dyDescent": 0.25
     },
     {
       "number": 7,
@@ -58,9 +89,18 @@
       "max": 3,
       "style": {},
       "cells": [
-        {"address": "A7", "type": 3, "value": "Between"},
-        {"address": "B7", "type": 2, "value": 5}
-      ]
+        {
+          "address": "A7",
+          "type": 3,
+          "value": "Between"
+        },
+        {
+          "address": "B7",
+          "type": 2,
+          "value": 5
+        }
+      ],
+      "dyDescent": 0.25
     }
   ],
   "cols": null,
@@ -86,8 +126,18 @@
     }
   ],
   "rowBreaks": [
-    {"id": 2, "max": 2, "min": 0, "man": 1},
-    {"id": 5, "max": 2, "min": 0, "man": 1}
+    {
+      "id": 2,
+      "max": 2,
+      "min": 0,
+      "man": 1
+    },
+    {
+      "id": 5,
+      "max": 2,
+      "min": 0,
+      "man": 1
+    }
   ],
   "colBreaks": null,
   "tables": [],

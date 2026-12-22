@@ -1,8 +1,6 @@
 const testXformHelper = require('../test-xform-helper');
 
-const SheetFormatPropertiesXform = verquire(
-  'xlsx/xform/sheet/sheet-format-properties-xform'
-);
+const SheetFormatPropertiesXform = verquire('xlsx/xform/sheet/sheet-format-properties-xform');
 
 const expectations = [
   {
@@ -21,6 +19,7 @@ const expectations = [
     parsedModel: {
       defaultRowHeight: 14.4,
       defaultColWidth: 2.17,
+      customHeight: '1',
       dyDescent: 0.55,
       outlineLevelRow: 5,
       outlineLevelCol: 2,
@@ -36,6 +35,7 @@ const expectations = [
     xml: '<sheetFormatPr defaultRowHeight="14.4" customHeight="1" x14ac:dyDescent="0.55"/>',
     parsedModel: {
       defaultRowHeight: 14.4,
+      customHeight: '1',
       dyDescent: 0.55,
       outlineLevelRow: 0,
       outlineLevelCol: 0,
