@@ -63,10 +63,9 @@
     "benchmark:styles": "node --expose-gc benchmark-styles",
     "build": "node scripts/build.mjs",
     "install-build": "npm install && npm run build",
-    "prepare": "husky",
+    "prepare": "patch-package && husky",
     "preversion": "npm run clean && npm run build && npm run test:version",
-    "postversion": "git push --no-verify && git push --tags --no-verify",
-    "postinstall": "patch-package"
+    "postversion": "git push --no-verify && git push --tags --no-verify"
   },
   "keywords": [
     "xlsx",

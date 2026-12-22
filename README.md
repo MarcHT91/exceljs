@@ -20,8 +20,15 @@ To keep existing imports, install it under the alias `exceljs`.
 
 Requires Node.js `^22.22.1`, `^24.11.0` or `^26.0.0`.
 
-**Known limitation:** installing it as a dependency of another project currently fails,
-because `postinstall` runs `patch-package`, which is only a development dependency.
+To use it from another project, pack it and commit the tarball there:
+
+```shell
+npm run build && npm pack
+```
+
+```json
+"dependencies": {"exceljs": "file:vendor/exceljs-renewed-1.0.0.tgz"}
+```
 
 ## Working on it
 
@@ -238,7 +245,7 @@ missing, unreadable, fails to download, or is not an image (for example an
 HTML error page saved as `.png`), it is replaced by a placeholder and the write
 carries on.
 
-- The default placeholder is `lib/xlsx/media/placeholder.png`, a grey
+- The default placeholder is built into the library, a grey
   "Image not available" image.
 - Any known image format is accepted whatever the `extension` says, because
   callers often label PNGs as `jpg` and Excel displays them anyway.

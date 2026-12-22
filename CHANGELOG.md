@@ -3,6 +3,8 @@
 ## exceljs-renewed 1.0.0
 
 - Renamed to `exceljs-renewed` and marked private; not published to npm.
+- Fixed: the browser bundle threw `__dirname is not defined` on load.
+- Fixed: installing it as a dependency failed because `postinstall` needed `patch-package`.
 - Documented the origin of the code in `README.md` and `CHANGES-FROM-UPSTREAM.md`.
 - The entries below this one belong to `exceljs-hardened`, with its own version numbers.
 

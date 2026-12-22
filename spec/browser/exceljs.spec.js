@@ -104,13 +104,31 @@ describe('ExcelJS', () => {
     wb.csv
       .writeBuffer()
       .then(buffer => {
-        expect(buffer.toString()).toEqual(
-          '"Hello, World!",What time is it?\n7,12pm'
-        );
+        expect(buffer.toString()).toEqual('"Hello, World!",What time is it?\n7,12pm');
         done();
       })
       .catch(error => {
         throw error;
+      })
+      .catch(unexpectedError(done));
+  });
+
+  it('should replace an invalid image with the placeholder', done => {
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('blort');
+    const image = wb.addImage({
+      base64: btoa('not an image'),
+      extension: 'png',
+    });
+    ws.addImage(image, 'A1:B2');
+
+    wb.xlsx
+      .writeBuffer()
+      .then(buffer => new ExcelJS.Workbook().xlsx.load(buffer))
+      .then(wb2 => {
+        const {buffer} = wb2.getImage(0);
+        expect(Array.from(buffer.slice(1, 4))).toEqual([80, 78, 71]);
+        done();
       })
       .catch(unexpectedError(done));
   });
