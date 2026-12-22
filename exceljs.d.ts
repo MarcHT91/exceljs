@@ -1084,6 +1084,19 @@ export interface RowBreak {
   max: number;
   min: number;
   man: number;
+  pt?: number;
+}
+
+/**
+ * Column page break, serialized as a `brk` element inside `colBreaks`.
+ * Same shape as {@link RowBreak}.
+ */
+export interface ColBreak {
+  id: number;
+  max: number;
+  min: number;
+  man: number;
+  pt?: number;
 }
 
 /**
@@ -1111,6 +1124,7 @@ export interface WorksheetModel {
   pageSetup: Partial<PageSetup>;
   headerFooter: Partial<HeaderFooter>;
   rowBreaks: RowBreak[];
+  colBreaks: ColBreak[];
   views: WorksheetView[];
   autoFilter: AutoFilter;
   media: WorksheetMedia[];
@@ -1291,6 +1305,16 @@ export interface Worksheet {
    * Worksheet Properties
    */
   properties: WorksheetProperties;
+
+  /**
+   * Row page breaks, serialized as worksheet `rowBreaks`
+   */
+  rowBreaks: RowBreak[];
+
+  /**
+   * Column page breaks, serialized as worksheet `colBreaks`
+   */
+  colBreaks: ColBreak[];
 
   /**
    * Open panes representing the sheet
