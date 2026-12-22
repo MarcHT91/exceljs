@@ -35,4 +35,47 @@ describe('SharedStrings', () => {
 
     expect(ss.count).to.equal(2);
   });
+
+  it('Deduplicates richText values by their XML representation', () => {
+    // regression: richText objects previously collapsed to the hash key
+    // "[object Object]", deduping every richText cell into one entry
+    const ss = new SharedStrings();
+
+    const a = {richText: [{text: 'Hello'}]};
+    const b = {richText: [{text: 'Hello'}]};
+    const c = {richText: [{text: 'Goodbye'}]};
+
+    const iA = ss.add(a);
+    const iB = ss.add(b);
+    const iC = ss.add(c);
+
+    expect(iA).to.equal(iB);
+    expect(iC).to.not.equal(iA);
+    expect(ss.count).to.equal(2);
+    expect(ss.totalRefs).to.equal(3);
+  });
+
+  it('Distinguishes richText entries that differ only in formatting', () => {
+    const ss = new SharedStrings();
+
+    const plain = {richText: [{text: 'Hello'}]};
+    const bold = {richText: [{font: {bold: true}, text: 'Hello'}]};
+
+    const iPlain = ss.add(plain);
+    const iBold = ss.add(bold);
+
+    expect(iPlain).to.not.equal(iBold);
+    expect(ss.count).to.equal(2);
+  });
+
+  it('Deduplicates richText values regardless of object key order', () => {
+    // XML-based hashing canonicalizes key order, unlike JSON.stringify
+    const ss = new SharedStrings();
+
+    const a = {richText: [{text: 'Hello', font: {bold: true}}]};
+    const b = {richText: [{font: {bold: true}, text: 'Hello'}]};
+
+    expect(ss.add(a)).to.equal(ss.add(b));
+    expect(ss.count).to.equal(1);
+  });
 });
