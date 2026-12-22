@@ -10,6 +10,27 @@ const TEST_CSV_FILE_NAME = './spec/out/wb.test.csv';
 
 describe('Workbook', () => {
   describe('Serialise', () => {
+    it('preserves whitespace in table column names and their header cells', async () => {
+      const workbook = new ExcelJS.Workbook();
+      const sheet = workbook.addWorksheet('Inventory');
+      const names = ['Price\n(USD)', 'Shipped\r\nunits', 'Rack\tID'];
+      sheet.addTable({
+        name: 'Stock',
+        ref: 'A1',
+        columns: names.map(name => ({name})),
+        rows: [[12, 20, 'A2']],
+      });
+
+      const copy = new ExcelJS.Workbook();
+      await copy.xlsx.load(await workbook.xlsx.writeBuffer());
+      const loaded = copy.getWorksheet('Inventory');
+      const table = loaded.getTable('Stock');
+      names.forEach((name, index) => {
+        expect(table.getColumn(index).name).to.equal(name);
+        expect(loaded.getRow(1).getCell(index + 1).value).to.equal(name);
+      });
+    });
+
     it('xlsx file', async () => {
       const wb = await testUtils.createTestBook(new ExcelJS.Workbook(), 'xlsx');
 
@@ -401,6 +422,25 @@ describe('Workbook', () => {
           expect(ws2.getCell('A1').value).to.equal('Foo');
           expect(ws2.getCell('A2').value).to.equal('');
           expect(ws2.getCell('A3').value).to.equal('Baz');
+        });
+    });
+
+    it('strings with U+FFFE and U+FFFF, which XML does not allow', () => {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('Hello');
+      ws.getCell('A1').value = 'Foo\ufffeBar';
+      ws.getCell('A2').value = 'Foo\uffffBar';
+      return wb.xlsx
+        .writeFile(TEST_XLSX_FILE_NAME)
+        .then(() => {
+          const wb2 = new ExcelJS.Workbook();
+          return wb2.xlsx.readFile(TEST_XLSX_FILE_NAME);
+        })
+        .then(wb2 => {
+          const ws2 = wb2.getWorksheet('Hello');
+
+          expect(ws2.getCell('A1').value).to.equal('FooBar');
+          expect(ws2.getCell('A2').value).to.equal('FooBar');
         });
     });
 
