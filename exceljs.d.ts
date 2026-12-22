@@ -1580,16 +1580,24 @@ export interface XlsxReadOptions {
 	 * [exceljs-hardened] CVE fix — decompression bomb / memory exhaustion
 	 * (CWE-409). Maximum declared uncompressed size (in bytes) allowed for
 	 * any single zip entry before load() refuses to decompress it.
-	 * @default 134217728 (128MB)
+	 * Alias for maxEntrySize when the canonical option is not set.
+	 * @default 104857600 (100MB)
 	 */
 	maxEntryUncompressedSize: number;
 	/**
 	 * [exceljs-hardened] CVE fix — decompression bomb / memory exhaustion
 	 * (CWE-409). Maximum cumulative declared uncompressed size (in bytes)
 	 * allowed across all zip entries before load() refuses to continue.
-	 * @default 536870912 (512MB)
+	 * Alias for maxTotalSize when the canonical option is not set.
+	 * @default 524288000 (500MB)
 	 */
 	maxTotalUncompressedSize: number;
+	/** Maximum uncompressed size of a single ZIP entry in bytes. */
+	maxEntrySize: number;
+	/** Maximum total uncompressed size of all ZIP entries in bytes. */
+	maxTotalSize: number;
+	/** Maximum allowed uncompressed-to-compressed size ratio. */
+	maxCompressionRatio: number;
 }
 
 export interface XlsxWriteOptions extends stream.xlsx.WorkbookWriterOptions {

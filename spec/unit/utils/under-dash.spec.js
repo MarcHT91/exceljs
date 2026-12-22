@@ -13,6 +13,16 @@ describe('under-dash', () => {
       expect(Object.prototype.polluted).to.equal(undefined);
       expect(mergedValue).to.deep.equal({});
     });
+
+    it('does not pollute object prototypes', () => {
+      const source = JSON.parse(
+        '{"__proto__":{"exceljsPolluted":true},"constructor":{"prototype":{"exceljsPolluted":true}}}'
+      );
+      const target = _.deepMerge({}, source);
+
+      expect(target.exceljsPolluted).to.equal(undefined);
+      expect(Object.prototype.exceljsPolluted).to.equal(undefined);
+    });
   });
 
   describe('isEqual', () => {
